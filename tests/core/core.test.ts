@@ -169,4 +169,14 @@ describe("shortcuts", () => {
     key("k", { metaKey: true });
     expect(calls).toEqual([]);
   });
+
+  it("opens the launcher with Control+Option+Space", () => {
+    const onSearch = vi.fn();
+    const cleanup = installGlobalShortcuts({ onSearch });
+    document.body.dispatchEvent(new KeyboardEvent("keydown", {
+      key: " ", code: "Space", ctrlKey: true, altKey: true, bubbles: true, cancelable: true,
+    }));
+    expect(onSearch).toHaveBeenCalledTimes(1);
+    cleanup();
+  });
 });

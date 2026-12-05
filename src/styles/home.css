@@ -1,5 +1,57 @@
 /* Home: editorial hero, workbench canvas, drop, stats, quick actions, recent, folder covers, privacy. */
 
+.mac-launcher {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) minmax(240px, 1.2fr);
+  gap: 14px 24px;
+  align-items: center;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--card) 92%, var(--local-soft));
+}
+.mac-launcher__copy { min-width: 0; }
+.mac-launcher__copy .micro { margin-bottom: 4px; color: var(--local-ink); }
+.mac-launcher__copy p:last-child { margin-top: 4px; font-size: 12px; }
+.mac-launcher__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--field-line);
+  border-radius: 11px;
+  color: var(--ink-2);
+  background: var(--card);
+  text-align: start;
+  font-size: 13px;
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.mac-launcher__search:hover { border-color: var(--field-line-hover); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.mac-launcher__search > span:nth-child(2) { flex: 1; }
+.mac-launcher__search kbd { color: var(--ink-3); background: var(--inset); }
+.mac-launcher__search-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: var(--local-ink); background: var(--local-soft); }
+.mac-launcher__search-icon svg { width: 15px; height: 15px; }
+.mac-launcher__categories { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
+.mac-launcher__category {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: var(--card-2);
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.mac-launcher__category:hover { color: var(--ink); background: var(--card); transform: translateY(-1px); }
+.mac-launcher__category svg { color: var(--local-ink); }
+.mac-launcher__category small { color: var(--ink-3); font: 10px var(--font-mono); }
+
 .hero {
   display: grid;
   min-height: 60vh;
@@ -355,6 +407,8 @@
   .folder-grid, .showcase-grid { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
 }
 @media (max-width: 900px) {
+  .mac-launcher { grid-template-columns: 1fr; }
+  .mac-launcher__categories { grid-column: auto; }
   .hero { grid-template-columns: 1fr; padding-top: 28px; }
   .hero__workbench img { height: 190px; }
   .universal-drop__main { grid-template-columns: 1fr; }

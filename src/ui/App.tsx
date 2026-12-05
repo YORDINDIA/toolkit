@@ -7,7 +7,7 @@ import { initCore, installShortcuts, registry, storage, t as translate } from ".
 import { AppContext, type Handoff } from "./lib/context";
 import { collectDroppedFiles } from "./lib/recommend";
 import { pageTitle } from "./lib/pageTitle";
-import { Rail, TopBar, MobileBar, Drawer } from "./components/Shell";
+import { MacTitlebar, Rail, TopBar, MobileBar, Drawer } from "./components/Shell";
 import { CommandPalette } from "./components/CommandPalette";
 import { readClipboard } from "./components/UniversalDrop";
 import { Home } from "./pages/Home";
@@ -309,31 +309,34 @@ export default function App() {
 
   return (
     <AppContext.Provider value={context}>
-      <div className={`app-shell${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
-        <Rail />
-        <main className="main-content" id="main">
-          <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
-          <div className="content-wrap" data-qa="content">
-            <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")} locale={locale}>
-              {content}
-            </RouteErrorBoundary>
-          </div>
-        </main>
-        <MobileBar onOpenDrawer={() => setDrawerOpen(true)} />
-        <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-        {paletteOpen && <CommandPalette />}
-        {shortcutsOpen && <ShortcutsDialog />}
-        {notice && (
-          <div className="shell-toast" role="status" data-qa="shell-toast">
-            <span>{notice}</span>
-            <button className="icon-btn" onClick={() => setNotice(null)} aria-label={translate("action.close", locale)}><X size={14} /></button>
-          </div>
-        )}
-        {dragging && (
-          <div className="global-drop" aria-hidden="true">
-            <div className="global-drop__inner card"><UploadCloud size={34} /><strong>{t("app.dropTitle")}</strong><span>{t("app.dropBody")}</span></div>
-          </div>
-        )}
+      <div className="mac-app-window">
+        <MacTitlebar />
+        <div className={`app-shell${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
+          <Rail />
+          <main className="main-content" id="main">
+            <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
+            <div className="content-wrap" data-qa="content">
+              <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")} locale={locale}>
+                {content}
+              </RouteErrorBoundary>
+            </div>
+          </main>
+          <MobileBar onOpenDrawer={() => setDrawerOpen(true)} />
+          <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+          {paletteOpen && <CommandPalette />}
+          {shortcutsOpen && <ShortcutsDialog />}
+          {notice && (
+            <div className="shell-toast" role="status" data-qa="shell-toast">
+              <span>{notice}</span>
+              <button className="icon-btn" onClick={() => setNotice(null)} aria-label={translate("action.close", locale)}><X size={14} /></button>
+            </div>
+          )}
+          {dragging && (
+            <div className="global-drop" aria-hidden="true">
+              <div className="global-drop__inner card"><UploadCloud size={34} /><strong>{t("app.dropTitle")}</strong><span>{t("app.dropBody")}</span></div>
+            </div>
+          )}
+        </div>
       </div>
     </AppContext.Provider>
   );

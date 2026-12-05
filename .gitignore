@@ -10,3 +10,5 @@ tests/e2e/.results/
 !.env.example
 .impeccable/
 agnes-out/
+dist-mac/
+macapp/.build/

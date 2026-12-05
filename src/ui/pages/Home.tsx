@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyhole, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyhole, Search as SearchIcon, ShieldCheck, Star } from "lucide-react";
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { asset } from "../../core/routes";
 import { registry } from "../lib/bridge";
 import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
-import { toolIcon } from "../lib/categoryMeta";
+import { categoryIcon, toolIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
 import { bytes, fileExtension, timeAgo } from "../lib/format";
+import { searchShortcut } from "../lib/platform";
 import { AccentHeading, CategoryBadge, CoverArt, SectionHead, StatStrip, ToolRow } from "../components/Primitives";
 import { UniversalDrop } from "../components/UniversalDrop";
 
@@ -15,7 +16,7 @@ export function Home() {
   // Categories with no tools (Career) are hidden until they have tools.
   const categories = visibleCategories(api.CATEGORY_META);
   const toolCount = publicToolCount(api.TOOLS);
-  const { t, navigate, favorites, recentFiles, locale, openTool, toggleFavorite } = useApp();
+  const { t, navigate, favorites, recentFiles, locale, openTool, openCategory, setPaletteOpen, toggleFavorite } = useApp();
   const resolve = (id: string) => api.findTool(id) ?? api.TOOLS.find((tool) => tool.id === id);
   const quick = (api.FEATURED_IDS.length ? api.FEATURED_IDS : ["image-compress", "json-studio", "regex-tester", "pdf-merge", "word-counter", "qr-generator", "color-tools", "unit-converter"])
     .map(resolve).filter(Boolean) as ToolSpec[];
@@ -25,6 +26,9 @@ export function Home() {
     "pdf-to-text", "image-to-pdf", "case-converter", "url-encoder",
   ]).map(resolve).filter(Boolean) as ToolSpec[];
   const favoriteTools = favorites.map(resolve).filter(Boolean) as ToolSpec[];
+  const launchCategories = ["media", "images", "pdf", "data", "developer", "files", "utilities"]
+    .map((id) => categories.find((category) => category.id === id))
+    .filter(Boolean);
 
   return (
     <>
@@ -54,6 +58,30 @@ export function Home() {
           <UniversalDrop />
         </div>
       </section>
+
+      <div className="mac-launcher card">
+        <div className="mac-launcher__copy">
+          <p className="micro">Toolkit Love</p>
+        </div>
+        <button className="mac-launcher__search" onClick={() => setPaletteOpen(true)}>
+          <span className="mac-launcher__search-icon"><SearchIcon /></span>
+          <span>{t("palette.placeholder")}</span>
+          <kbd>{searchShortcut()}</kbd>
+        </button>
+        <div className="mac-launcher__categories" role="group" aria-label={t("nav.categories")}>
+          {launchCategories.map((category) => {
+            if (!category) return null;
+            const Icon = categoryIcon(category.id);
+            return (
+              <button key={category.id} className="mac-launcher__category" onClick={() => openCategory(category.id)}>
+                <Icon size={15} />
+                <span>{category.label}</span>
+                <small>{folderToolCount(api.toolsForCategory, category.id)}</small>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <section className="section section--tight" aria-label={t("home.workspaceNumbers")}>
         <StatStrip items={[

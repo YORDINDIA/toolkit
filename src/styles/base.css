@@ -335,7 +335,8 @@ select.field { appearance: none; padding-inline-end: 32px; background-image: lin
   .surface-actions button:hover, .surface-actions button:active,
   .feature-surface__controls button:hover, .feature-surface__controls button:active,
   .surface-head button:hover, .surface-head button:active,
-  .view-toggle button:hover, .view-toggle button:active { transform: none !important; }
+  .view-toggle button:hover, .view-toggle button:active,
+  .mac-launcher__search:hover, .mac-launcher__category:hover { transform: none !important; }
   /* Ready mark stays still with no ring. Progress bar stays visible and does not move. */
   .pulse-dot--once { animation: none !important; box-shadow: none; }
   .progress-fill.is-indeterminate { animation: none !important; }

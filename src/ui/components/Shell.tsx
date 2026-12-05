@@ -14,6 +14,25 @@ import { visibleCategories } from "../lib/catalogCounts";
 import { useApp } from "../lib/context";
 import { searchShortcut } from "../lib/platform";
 
+/** macOS-style title bar that keeps the web build visually native on a Mac. The whole bar is decorative, so screen readers skip it. */
+export function MacTitlebar() {
+  const { t } = useApp();
+  return (
+    <div className="mac-titlebar" aria-hidden="true">
+      <div className="mac-titlebar__traffic" aria-hidden="true">
+        <span className="mac-titlebar__light mac-titlebar__light--close" />
+        <span className="mac-titlebar__light mac-titlebar__light--minimize" />
+        <span className="mac-titlebar__light mac-titlebar__light--maximize" />
+      </div>
+      <div className="mac-titlebar__title">
+        <span className="mac-titlebar__appmark">t</span>
+        <strong>Toolkit Love</strong>
+      </div>
+      <span className="mac-titlebar__status"><span className="pulse-dot" /> {t("status.local")}</span>
+    </div>
+  );
+}
+
 function usePopover() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

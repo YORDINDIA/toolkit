@@ -291,7 +291,10 @@ export function installShortcuts(handlers: ShortcutHandlers): () => void {
     const typing = !!target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
     const mod = event.metaKey || event.ctrlKey;
     const key = event.key.toLowerCase();
-    if (mod && key === "k") { event.preventDefault(); handlers.onSearch?.(); }
+    // OneMacApp uses Control+Option+Space as a launcher from any app. The web build
+    // keeps the same chord when the page has focus, alongside the standard Cmd/Ctrl+K.
+    if (event.ctrlKey && event.altKey && event.code === "Space") { event.preventDefault(); handlers.onSearch?.(); }
+    else if (mod && key === "k") { event.preventDefault(); handlers.onSearch?.(); }
     else if (mod && key === "o") { event.preventDefault(); handlers.onOpen?.(); }
     else if (mod && key === "e") { event.preventDefault(); handlers.onExport?.(); }
     else if (mod && event.key === "Enter") { event.preventDefault(); handlers.onRun?.(); }

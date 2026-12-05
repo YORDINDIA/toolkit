@@ -69,6 +69,11 @@ export function installGlobalShortcuts(handlers: GlobalShortcutHandlers): () => 
     const typing = isTypingTarget(event.target);
     const key = event.key.toLowerCase();
 
+    // Match OneMacApp's launcher chord when the page has focus.
+    if (event.ctrlKey && event.altKey && event.code === "Space") {
+      return invoke(handlers.onSearch ?? handlers.onFocusSearch, event);
+    }
+
     if (mod) {
       // mod+V must not steal a native paste inside a text field.
       if (key === "v" && !typing) return invoke(handlers.onPaste, event);

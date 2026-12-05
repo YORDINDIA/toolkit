@@ -8,7 +8,7 @@ import { asset } from "../../core/routes";
 import { registry, storage } from "../lib/bridge";
 import { useApp } from "../lib/context";
 import { bytes, count, timeAgo } from "../lib/format";
-import { modifierKey } from "../lib/platform";
+import { isApplePlatform, modifierKey } from "../lib/platform";
 import { AccentHeading, EmptyState, SectionHead, ToolRow } from "../components/Primitives";
 
 /* ------------------------------- saved pages ------------------------------- */
@@ -380,8 +380,12 @@ export function ContactPage() {
 
 // MOD is replaced at render time by the platform modifier: Command on Apple, Ctrl elsewhere.
 const MOD = "MOD";
+// Launcher chord: Control and Option on Apple platforms, Ctrl and Alt elsewhere. Labels come from keyLabel.
+const CTRL = "CTRL";
+const ALT = "ALT";
 const SHORTCUTS: Array<{ keys: string[]; label: string; scope: "global" | "workspace" }> = [
   { keys: [MOD, "K"], label: "p5a.sc.palette", scope: "global" },
+  { keys: [CTRL, ALT, "Space"], label: "p5a.sc.palette", scope: "global" },
   { keys: ["/"], label: "p5a.sc.search", scope: "global" },
   { keys: ["⇧", "?"], label: "p5a.sc.shortcuts", scope: "global" },
   { keys: ["↑", "↓"], label: "p5a.sc.moveResults", scope: "global" },
@@ -392,14 +396,21 @@ const SHORTCUTS: Array<{ keys: string[]; label: string; scope: "global" | "works
   { keys: [MOD, "E"], label: "p5a.sc.export", scope: "workspace" },
 ];
 
+function keyLabel(key: string): string {
+  if (key === MOD) return modifierKey();
+  if (key === CTRL) return isApplePlatform() ? "⌃" : "Ctrl";
+  if (key === ALT) return isApplePlatform() ? "⌥" : "Alt";
+  return key;
+}
+
 export function ShortcutTable() {
   const { t } = useApp();
   return (
     <div className="shortcut-table card">
       {SHORTCUTS.map((shortcut) => (
-        <div className="shortcut-row" key={shortcut.label}>
+        <div className="shortcut-row" key={shortcut.keys.join(" ")}>
           <span>{t(shortcut.label)}</span>
-          <span className="shortcut-keys">{shortcut.keys.map((key) => <kbd key={key}>{key === MOD ? modifierKey() : key}</kbd>)}</span>
+          <span className="shortcut-keys">{shortcut.keys.map((key) => <kbd key={key}>{keyLabel(key)}</kbd>)}</span>
         </div>
       ))}
     </div>

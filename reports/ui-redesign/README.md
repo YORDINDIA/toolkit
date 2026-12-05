@@ -25,4 +25,4 @@ Archived copies of the audit reports from `reports/`. The originals stay in `rep
 ## Known stale figures
 
 - `audit-existing.md` line 14 says 750 tools. The current count is 546. See `catalog-count.md`. The archived files are not edited.
-- `README.md` test counts: fixed in P7. The root README now states 320 unit tests and 1,745 browser tests. Both counts were measured on the final P7 build.
+- `README.md` test counts: fixed in P7. The root README now states 333 unit tests and 1,745 browser tests. Both counts were measured on the final P7 build.
