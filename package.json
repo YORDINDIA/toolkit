@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "build": "npm run generate:impls && tsc -b && vite build && npm run generate:routes",
+    "build:mac": "./macapp/build-mac-app.sh",
     "verify": "npm run check:catalog && npm run typecheck && npm run test && npm run build && npm run test:e2e",
     "preview": "vite preview"
   },

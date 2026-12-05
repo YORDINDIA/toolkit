@@ -27,6 +27,15 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+Build the native macOS app bundle:
+
+```bash
+npm run build:mac
+open "dist-mac/Toolkit Love.app"
+```
+
+The bundle uses the same Vite build in a SwiftUI/WKWebView window and keeps tool processing local to the Mac.
+
 Production check:
 
 ```bash
@@ -34,7 +43,7 @@ npm run verify
 npm run preview
 ```
 
-`npm run verify` runs catalog validation, TypeScript, 332 unit tests, a production build, 4,528 static route pages, and 1,745 Playwright browser tests. It also checks that no external network request is made, that offline routes render, and that axe reports zero WCAG A/AA violations.
+`npm run verify` runs catalog validation, TypeScript, 333 unit tests, a production build, 4,528 static route pages, and 1,745 Playwright browser tests. It also checks that no external network request is made, that offline routes render, and that axe reports zero WCAG A/AA violations.
 
 ## Structure
 
