@@ -2,6 +2,7 @@ import AVFoundation
 import AppKit
 import Combine
 import NaturalLanguage
+import QuartzCore
 import Speech
 @preconcurrency import Translation
 import UniformTypeIdentifiers
@@ -47,6 +48,41 @@ final class NativeMacTools: NSObject, ObservableObject {
         }
     }
 
+    func cleanUpAudio() {
+        chooseFile(contentTypes: [.audio], title: "Clean Up Audio") { [weak self] url in
+            self?.runAudioCleanup(url)
+        }
+    }
+
+    func mergeVideos() {
+        chooseFiles(contentTypes: [.movie], title: "Merge Videos") { [weak self] urls in
+            guard urls.count >= 2 else { self?.showMessage("Merge Videos", "Select at least two video files."); return }
+            self?.runVideoMerge(urls)
+        }
+    }
+
+    func replaceVideoAudio() {
+        chooseFiles(contentTypes: [.movie, .audio], title: "Replace Video Audio") { [weak self] urls in
+            guard let video = urls.first(where: { UTType(filenameExtension: $0.pathExtension)?.conforms(to: .movie) == true }),
+                  let audio = urls.first(where: { UTType(filenameExtension: $0.pathExtension)?.conforms(to: .audio) == true }) else {
+                self?.showMessage("Replace Video Audio", "Select one video and one audio file.")
+                return
+            }
+            self?.runAudioReplacement(video: video, audio: audio)
+        }
+    }
+
+    func burnSubtitles() {
+        chooseFiles(contentTypes: [.movie, .plainText], title: "Burn In Subtitles") { [weak self] urls in
+            guard let video = urls.first(where: { UTType(filenameExtension: $0.pathExtension)?.conforms(to: .movie) == true }),
+                  let subtitles = urls.first(where: { $0.pathExtension.lowercased() == "srt" }) else {
+                self?.showMessage("Burn In Subtitles", "Select one video and one SRT subtitle file.")
+                return
+            }
+            self?.runSubtitleBurnIn(video: video, subtitles: subtitles)
+        }
+    }
+
     func toggleDictation() {
         if dictating {
             stopDictation()
@@ -58,7 +94,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     func searchFiles() {
         let alert = NSAlert()
         alert.messageText = "Search Files"
-        alert.informativeText = "Search file names and indexed text on this Mac."
+        alert.informativeText = "Search file names and indexed text. macOS 14+ ranks results by meaning when its local language model is installed."
         let field = NSTextField(string: "")
         field.placeholderString = "Search for a file or phrase"
         field.frame = NSRect(x: 0, y: 0, width: 320, height: 24)
@@ -119,6 +155,16 @@ final class NativeMacTools: NSObject, ObservableObject {
         completion(url)
     }
 
+    private func chooseFiles(contentTypes: [UTType], title: String, completion: @escaping ([URL]) -> Void) {
+        let panel = NSOpenPanel()
+        panel.title = title
+        panel.allowedContentTypes = contentTypes
+        panel.allowsMultipleSelection = true
+        panel.canChooseDirectories = false
+        guard panel.runModal() == .OK else { return }
+        completion(panel.urls)
+    }
+
     private func runOCR(_ url: URL) {
         guard let image = NSImage(contentsOf: url), let tiff = image.tiffRepresentation,
               let bitmap = NSBitmapImageRep(data: tiff), let cgImage = bitmap.cgImage else {
@@ -168,6 +214,231 @@ final class NativeMacTools: NSObject, ObservableObject {
                 }
             }
         }
+    }
+
+    private func runAudioCleanup(_ url: URL) {
+        do {
+            let input = try AVAudioFile(forReading: url)
+            guard let format = AVAudioFormat(
+                commonFormat: .pcmFormatFloat32,
+                sampleRate: input.fileFormat.sampleRate,
+                channels: input.fileFormat.channelCount,
+                interleaved: false
+            ) else { throw NSError(domain: "ToolkitLove", code: 1, userInfo: [NSLocalizedDescriptionKey: "The audio format is not supported."]) }
+            guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(input.length)) else {
+                throw NSError(domain: "ToolkitLove", code: 2, userInfo: [NSLocalizedDescriptionKey: "The audio file is too large to process."])
+            }
+            try input.read(into: buffer)
+
+            let engine = AVAudioEngine()
+            let player = AVAudioPlayerNode()
+            let equalizer = AVAudioUnitEQ(numberOfBands: 2)
+            let highPass = equalizer.bands[0]
+            highPass.filterType = .highPass
+            highPass.frequency = 80
+            highPass.bandwidth = 0.5
+            highPass.bypass = false
+            let lowPass = equalizer.bands[1]
+            lowPass.filterType = .lowPass
+            lowPass.frequency = 16_000
+            lowPass.bandwidth = 0.5
+            lowPass.bypass = false
+            engine.attach(player)
+            engine.attach(equalizer)
+            engine.connect(player, to: equalizer, format: format)
+            engine.connect(equalizer, to: engine.mainMixerNode, format: format)
+            try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 4096)
+            try engine.start()
+            player.scheduleBuffer(buffer)
+            player.play()
+
+            let destination = audioCleanupDestination(for: url)
+            let output = try AVAudioFile(forWriting: destination, settings: format.settings, commonFormat: .pcmFormatFloat32, interleaved: false)
+            guard let renderedBuffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4096) else {
+                throw NSError(domain: "ToolkitLove", code: 3, userInfo: [NSLocalizedDescriptionKey: "The output buffer could not be created."])
+            }
+            var remaining = AVAudioFramePosition(buffer.frameLength)
+            while remaining > 0 {
+                let frames = AVAudioFrameCount(min(Int64(renderedBuffer.frameCapacity), remaining))
+                let status = try engine.renderOffline(frames, to: renderedBuffer)
+                guard status == .success else {
+                    if status == .insufficientDataFromInputNode { break }
+                    throw NSError(domain: "ToolkitLove", code: 4, userInfo: [NSLocalizedDescriptionKey: "Audio processing stopped before the output was complete."])
+                }
+                try output.write(from: renderedBuffer)
+                remaining -= Int64(frames)
+            }
+            engine.stop()
+            showMessage("Audio cleaned", "Saved a new WAV file in Downloads/Toolkit Love.")
+        } catch {
+            showMessage("Audio cleanup failed", error.localizedDescription)
+        }
+    }
+
+    private func audioCleanupDestination(for source: URL) -> URL {
+        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        let folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let stem = source.deletingPathExtension().lastPathComponent
+        return folder.appendingPathComponent("\(stem)-cleaned-\(UUID().uuidString.prefix(8)).wav")
+    }
+
+    private func runVideoMerge(_ urls: [URL]) {
+        let composition = AVMutableComposition()
+        var cursor = CMTime.zero
+        var insertedVideo = false
+        do {
+            for url in urls {
+                let asset = AVAsset(url: url)
+                guard let video = asset.tracks(withMediaType: .video).first else { continue }
+                let range = CMTimeRange(start: .zero, duration: asset.duration)
+                let videoTrack = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)
+                try videoTrack?.insertTimeRange(range, of: video, at: cursor)
+                insertedVideo = true
+                if let audio = asset.tracks(withMediaType: .audio).first {
+                    let audioTrack = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)
+                    try audioTrack?.insertTimeRange(range, of: audio, at: cursor)
+                }
+                cursor = CMTimeAdd(cursor, asset.duration)
+            }
+            guard insertedVideo else {
+                showMessage("Video merge failed", "No usable video tracks were selected.")
+                return
+            }
+            exportVideo(composition, source: urls[0], suffix: "merged")
+        } catch {
+            showMessage("Video merge failed", error.localizedDescription)
+        }
+    }
+
+    private func runAudioReplacement(video: URL, audio: URL) {
+        let videoAsset = AVAsset(url: video)
+        let audioAsset = AVAsset(url: audio)
+        guard let videoTrack = videoAsset.tracks(withMediaType: .video).first,
+              let audioTrack = audioAsset.tracks(withMediaType: .audio).first else {
+            showMessage("Audio replacement failed", "The selected files do not contain usable tracks.")
+            return
+        }
+        let composition = AVMutableComposition()
+        do {
+            let videoRange = CMTimeRange(start: .zero, duration: videoAsset.duration)
+            try composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(videoRange, of: videoTrack, at: .zero)
+            let audioDuration = CMTimeMinimum(videoAsset.duration, audioAsset.duration)
+            try composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(CMTimeRange(start: .zero, duration: audioDuration), of: audioTrack, at: .zero)
+            exportVideo(composition, source: video, suffix: "new-audio")
+        } catch {
+            showMessage("Audio replacement failed", error.localizedDescription)
+        }
+    }
+
+    private func runSubtitleBurnIn(video: URL, subtitles: URL) {
+        let asset = AVAsset(url: video)
+        guard let sourceTrack = asset.tracks(withMediaType: .video).first,
+              let text = try? String(contentsOf: subtitles, encoding: .utf8) else {
+            showMessage("Subtitle burn-in failed", "The video or SRT file could not be read.")
+            return
+        }
+        let composition = AVMutableComposition()
+        do {
+            let range = CMTimeRange(start: .zero, duration: asset.duration)
+            try composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(range, of: sourceTrack, at: .zero)
+            if let audio = asset.tracks(withMediaType: .audio).first {
+                try composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)?.insertTimeRange(range, of: audio, at: .zero)
+            }
+            let size = sourceTrack.naturalSize.applying(sourceTrack.preferredTransform)
+            let renderSize = CGSize(width: abs(size.width), height: abs(size.height))
+            let videoLayer = CALayer()
+            videoLayer.frame = CGRect(origin: .zero, size: renderSize)
+            let parentLayer = CALayer()
+            parentLayer.frame = videoLayer.frame
+            parentLayer.addSublayer(videoLayer)
+            for cue in parseSRT(text) {
+                let layer = CATextLayer()
+                layer.string = cue.text
+                layer.font = NSFont.systemFont(ofSize: 30, weight: .semibold)
+                layer.fontSize = 30
+                layer.alignmentMode = .center
+                layer.foregroundColor = NSColor.white.cgColor
+                layer.backgroundColor = NSColor.black.withAlphaComponent(0.65).cgColor
+                layer.contentsScale = 2
+                layer.frame = CGRect(x: 40, y: 32, width: max(100, renderSize.width - 80), height: 70)
+                layer.opacity = 0
+                let animation = CAKeyframeAnimation(keyPath: "opacity")
+                animation.values = [0, 1, 1, 0]
+                animation.keyTimes = [0, 0.01, 0.99, 1]
+                animation.beginTime = cue.start.seconds + AVCoreAnimationBeginTimeAtZero
+                animation.duration = max(0.1, cue.end.seconds - cue.start.seconds)
+                animation.isRemovedOnCompletion = false
+                animation.fillMode = .both
+                layer.add(animation, forKey: "subtitle")
+                parentLayer.addSublayer(layer)
+            }
+            let videoComposition = AVMutableVideoComposition()
+            videoComposition.renderSize = renderSize
+            videoComposition.frameDuration = CMTime(value: 1, timescale: 30)
+            let instruction = AVMutableVideoCompositionInstruction()
+            instruction.timeRange = range
+            let layerInstruction = AVMutableVideoCompositionLayerInstruction(assetTrack: composition.tracks(withMediaType: .video)[0])
+            instruction.layerInstructions = [layerInstruction]
+            videoComposition.instructions = [instruction]
+            videoComposition.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer: videoLayer, in: parentLayer)
+            exportVideo(composition, source: video, suffix: "subtitled", videoComposition: videoComposition)
+        } catch {
+            showMessage("Subtitle burn-in failed", error.localizedDescription)
+        }
+    }
+
+    private struct SubtitleCue { let start: CMTime; let end: CMTime; let text: String }
+
+    private func parseSRT(_ source: String) -> [SubtitleCue] {
+        source.replacingOccurrences(of: "\r\n", with: "\n")
+            .components(separatedBy: "\n\n")
+            .compactMap { block in
+                let lines = block.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+                guard let timing = lines.first(where: { $0.contains(" --> ") }) else { return nil }
+                let parts = timing.components(separatedBy: " --> ")
+                guard parts.count == 2, let start = parseSRTTime(parts[0]), let end = parseSRTTime(parts[1]) else { return nil }
+                let textStart = (lines.firstIndex(of: timing) ?? 0) + 1
+                return SubtitleCue(start: start, end: end, text: lines.dropFirst(textStart).joined(separator: "\n"))
+            }
+    }
+
+    private func parseSRTTime(_ value: String) -> CMTime? {
+        let parts = value.replacingOccurrences(of: ",", with: ".").split(separator: ":")
+        guard parts.count == 3, let hours = Double(parts[0]), let minutes = Double(parts[1]), let seconds = Double(parts[2]) else { return nil }
+        return CMTime(seconds: hours * 3600 + minutes * 60 + seconds, preferredTimescale: 600)
+    }
+
+    private func exportVideo(_ asset: AVAsset, source: URL, suffix: String, videoComposition: AVVideoComposition? = nil) {
+        let destination = mediaDestination(for: source, suffix: suffix)
+        guard let exporter = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetHighestQuality) else {
+            showMessage("Export failed", "This media format cannot be exported on this Mac.")
+            return
+        }
+        exporter.outputURL = destination
+        exporter.outputFileType = .mp4
+        exporter.videoComposition = videoComposition
+        exporter.exportAsynchronously { [weak self] in
+            let completed = exporter.status == .completed
+            let errorMessage = exporter.error?.localizedDescription ?? "The media export did not complete."
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if completed {
+                    self.showMessage("Export complete", "Saved the new video in Downloads/Toolkit Love.")
+                } else {
+                    self.showMessage("Export failed", errorMessage)
+                }
+            }
+        }
+    }
+
+    private func mediaDestination(for source: URL, suffix: String) -> URL {
+        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
+        let folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let stem = source.deletingPathExtension().lastPathComponent
+        return folder.appendingPathComponent("\(stem)-\(suffix)-\(UUID().uuidString.prefix(8)).mp4")
     }
 
     private func startDictation() {
@@ -222,8 +493,12 @@ final class NativeMacTools: NSObject, ObservableObject {
         query.stop()
         if let metadataObserver { NotificationCenter.default.removeObserver(metadataObserver) }
         metadataObserver = nil
-        let urls = (0..<min(query.resultCount, 10)).compactMap { query.result(at: $0) as? NSMetadataItem }
-            .compactMap { $0.value(forAttribute: kMDItemPath as String) as? String }
+        let items = (0..<min(query.resultCount, 100)).compactMap { query.result(at: $0) as? NSMetadataItem }
+        if #available(macOS 14.0, *), let body = semanticSearchBody(items, term: term) {
+            showMessage("Smart search results", body)
+            return
+        }
+        let urls = items.prefix(10).compactMap { $0.value(forAttribute: kMDItemPath as String) as? String }
         let body = urls.isEmpty ? "No indexed files matched \"\(term)\"." : urls.joined(separator: "\n")
         showMessage("Search results", body)
     }
@@ -271,5 +546,53 @@ extension NativeMacTools {
         } catch {
             showMessage("Translation failed", error.localizedDescription)
         }
+    }
+}
+
+@available(macOS 14.0, *)
+private extension NativeMacTools {
+    func semanticSearchBody(_ items: [NSMetadataItem], term: String) -> String? {
+        guard let model = NLContextualEmbedding(language: .english), model.hasAvailableAssets else { return nil }
+        do {
+            try model.load()
+            defer { model.unload() }
+            guard let queryVector = embeddingVector(for: term, model: model) else { return nil }
+            let ranked = items.compactMap { item -> (path: String, score: Double)? in
+                guard let path = item.value(forAttribute: kMDItemPath as String) as? String else { return nil }
+                let text = (item.value(forAttribute: kMDItemTextContent as String) as? String) ?? URL(fileURLWithPath: path).lastPathComponent
+                guard let vector = embeddingVector(for: text, model: model) else { return nil }
+                return (path, cosineSimilarity(queryVector, vector))
+            }
+            guard !ranked.isEmpty else { return nil }
+            return ranked.sorted { $0.score > $1.score }
+                .prefix(10)
+                .map { String(format: "%.2f  %@", $0.score, $0.path) }
+                .joined(separator: "\n")
+        } catch {
+            return nil
+        }
+    }
+
+    func embeddingVector(for text: String, model: NLContextualEmbedding) -> [Double]? {
+        let result = try? model.embeddingResult(for: String(text.prefix(2_000)), language: .english)
+        guard let result else { return nil }
+        var vector = Array(repeating: 0.0, count: model.dimension)
+        var count = 0
+        result.enumerateTokenVectors(in: result.string.startIndex..<result.string.endIndex) { token, _ in
+            guard token.count == vector.count else { return true }
+            for index in token.indices { vector[index] += token[index] }
+            count += 1
+            return true
+        }
+        guard count > 0 else { return nil }
+        return vector.map { $0 / Double(count) }
+    }
+
+    func cosineSimilarity(_ lhs: [Double], _ rhs: [Double]) -> Double {
+        guard lhs.count == rhs.count else { return 0 }
+        let dot = zip(lhs, rhs).reduce(0) { $0 + $1.0 * $1.1 }
+        let left = sqrt(lhs.reduce(0) { $0 + $1 * $1 })
+        let right = sqrt(rhs.reduce(0) { $0 + $1 * $1 })
+        return left > 0 && right > 0 ? dot / (left * right) : 0
     }
 }
