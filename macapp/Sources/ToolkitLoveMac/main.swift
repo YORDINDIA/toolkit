@@ -335,6 +335,12 @@ struct ToolkitLoveMacApp: App {
                 Button(nativeTools.dictating ? "Stop Dictation" : "Dictate") { nativeTools.toggleDictation() }
                 Button("Search Files…") { nativeTools.searchFiles() }
                 Button("Summarize Clipboard") { nativeTools.summarizeClipboard() }
+                Divider()
+                Button("Choose Output Folder…") { nativeTools.chooseOutputFolder() }
+                Button("Install FFmpeg with Homebrew…") { nativeTools.installFFmpeg() }
+                if #available(macOS 14.0, *) {
+                    Button("Download Local AI Models…") { nativeTools.downloadAIModels() }
+                }
                 if #available(macOS 15.0, *) {
                     Button("Translate Clipboard…") { nativeTools.translateClipboard() }
                 }

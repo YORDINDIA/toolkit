@@ -21,6 +21,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     private var metadataQuery: NSMetadataQuery?
     private var metadataObserver: NSObjectProtocol?
     private var pendingTranslationText: String?
+    private let outputFolderKey = "ToolkitLove.outputFolder"
 
     func toggleKeepAwake() {
         if let activity {
@@ -90,7 +91,12 @@ final class NativeMacTools: NSObject, ObservableObject {
         let field = NSTextField(string: "")
         field.placeholderString = "https://…"
         field.frame = NSRect(x: 0, y: 0, width: 380, height: 24)
-        alert.accessoryView = field
+        let subtitles = NSButton(checkboxWithTitle: "Download and embed available subtitles", target: nil, action: nil)
+        let accessory = NSStackView(views: [field, subtitles])
+        accessory.orientation = .vertical
+        accessory.alignment = .leading
+        accessory.spacing = 8
+        alert.accessoryView = accessory
         alert.addButton(withTitle: "Download")
         alert.addButton(withTitle: "Cancel")
         guard alert.runModal() == .alertFirstButtonReturn,
@@ -108,17 +114,20 @@ final class NativeMacTools: NSObject, ObservableObject {
         let pipe = Pipe()
         let process = Process()
         process.executableURL = executable
-        process.arguments = [
+        var arguments = [
             "--no-playlist",
             "--no-overwrites",
             "--restrict-filenames",
-            "--merge-output-format", "mp4",
-            "-o", template,
-            url.absoluteString
         ]
-        if let ffmpeg = findExecutable(named: "ffmpeg") {
-            process.arguments?.insert(contentsOf: ["--ffmpeg-location", ffmpeg.deletingLastPathComponent().path], at: 6)
+        if subtitles.state == .on {
+            arguments += ["--write-subs", "--sub-langs", "all", "--embed-subs"]
         }
+        arguments += ["--merge-output-format", "mp4"]
+        if let ffmpeg = findExecutable(named: "ffmpeg") {
+            arguments += ["--ffmpeg-location", ffmpeg.deletingLastPathComponent().path]
+        }
+        arguments += ["-o", template, url.absoluteString]
+        process.arguments = arguments
         process.standardOutput = pipe
         process.standardError = pipe
         process.terminationHandler = { [weak self] process in
@@ -126,7 +135,7 @@ final class NativeMacTools: NSObject, ObservableObject {
             let status = process.terminationStatus
             DispatchQueue.main.async {
                 if status == 0 {
-                    self?.showMessage("Download complete", "The video was saved in Downloads/Toolkit Love.")
+                    self?.showMessage("Download complete", "The video was saved in \(self?.downloadsFolder().path ?? "the selected output folder").")
                 } else {
                     let detail = output.split(whereSeparator: { $0.isNewline }).last.map(String.init) ?? "yt-dlp could not download this URL."
                     self?.showMessage("Download failed", detail)
@@ -138,6 +147,31 @@ final class NativeMacTools: NSObject, ObservableObject {
         } catch {
             showMessage("Download failed", error.localizedDescription)
         }
+    }
+
+    func chooseOutputFolder() {
+        let panel = NSOpenPanel()
+        panel.title = "Choose Output Folder"
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        UserDefaults.standard.set(url.path, forKey: outputFolderKey)
+        showMessage("Output folder updated", "New native results will be saved in \(url.path).")
+    }
+
+    func installFFmpeg() {
+        let alert = NSAlert()
+        alert.messageText = "Install FFmpeg with Homebrew?"
+        alert.informativeText = "Homebrew will download and install FFmpeg for native video and audio tools."
+        alert.addButton(withTitle: "Install")
+        alert.addButton(withTitle: "Cancel")
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        guard findExecutable(named: "brew") != nil else {
+            showMessage("Homebrew unavailable", "Install Homebrew first, then use this command again.")
+            return
+        }
+        runHomebrew(arguments: ["install", "ffmpeg"])
     }
 
     func toggleDictation() {
@@ -223,8 +257,13 @@ final class NativeMacTools: NSObject, ObservableObject {
     }
 
     private func downloadsFolder() -> URL {
-        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
-        let folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
+        let folder: URL
+        if let path = UserDefaults.standard.string(forKey: outputFolderKey), !path.isEmpty {
+            folder = URL(fileURLWithPath: path, isDirectory: true)
+        } else {
+            let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
+            folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
+        }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }
@@ -241,6 +280,32 @@ final class NativeMacTools: NSObject, ObservableObject {
             URL(fileURLWithPath: "/usr/bin/\(name)")
         ].compactMap { $0 }
         return candidates.first { FileManager.default.isExecutableFile(atPath: $0.path) }
+    }
+
+    private func runHomebrew(arguments: [String]) {
+        guard let brew = findExecutable(named: "brew") else { return }
+        let pipe = Pipe()
+        let process = Process()
+        process.executableURL = brew
+        process.arguments = arguments
+        process.standardOutput = pipe
+        process.standardError = pipe
+        process.terminationHandler = { [weak self] process in
+            let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            let detail = output.split(whereSeparator: { $0.isNewline }).last.map(String.init) ?? "Homebrew did not return a status."
+            DispatchQueue.main.async {
+                if process.terminationStatus == 0 {
+                    self?.showMessage("FFmpeg installed", "FFmpeg is ready for native media tools.")
+                } else {
+                    self?.showMessage("FFmpeg install failed", detail)
+                }
+            }
+        }
+        do {
+            try process.run()
+        } catch {
+            showMessage("FFmpeg install failed", error.localizedDescription)
+        }
     }
 
     private func runOCR(_ url: URL) {
@@ -295,6 +360,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     }
 
     private func runAudioCleanup(_ url: URL) {
+        // shortcut: fixed EQ cleanup, replace with a neural denoiser when a supported macOS model API is available.
         do {
             let input = try AVAudioFile(forReading: url)
             guard let format = AVAudioFormat(
@@ -347,17 +413,14 @@ final class NativeMacTools: NSObject, ObservableObject {
                 remaining -= Int64(frames)
             }
             engine.stop()
-            showMessage("Audio cleaned", "Saved a new WAV file in Downloads/Toolkit Love.")
+            showMessage("Audio cleaned", "Saved a new WAV file in \(downloadsFolder().path).")
         } catch {
             showMessage("Audio cleanup failed", error.localizedDescription)
         }
     }
 
     private func audioCleanupDestination(for source: URL) -> URL {
-        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
-        let folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let folder = downloadsFolder()
         let stem = source.deletingPathExtension().lastPathComponent
         return folder.appendingPathComponent("\(stem)-cleaned-\(UUID().uuidString.prefix(8)).wav")
     }
@@ -503,7 +566,7 @@ final class NativeMacTools: NSObject, ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 if completed {
-                    self.showMessage("Export complete", "Saved the new video in Downloads/Toolkit Love.")
+                    self.showMessage("Export complete", "Saved the new video in \(self.downloadsFolder().path).")
                 } else {
                     self.showMessage("Export failed", errorMessage)
                 }
@@ -512,9 +575,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     }
 
     private func mediaDestination(for source: URL, suffix: String) -> URL {
-        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
-        let folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let folder = downloadsFolder()
         let stem = source.deletingPathExtension().lastPathComponent
         return folder.appendingPathComponent("\(stem)-\(suffix)-\(UUID().uuidString.prefix(8)).mp4")
     }
@@ -628,7 +689,36 @@ extension NativeMacTools {
 }
 
 @available(macOS 14.0, *)
-private extension NativeMacTools {
+extension NativeMacTools {
+    func downloadAIModels() {
+        let alert = NSAlert()
+        alert.messageText = "Download Local AI Models?"
+        alert.informativeText = "macOS will download the local language model used for semantic file search. The model stays on this Mac after setup."
+        alert.addButton(withTitle: "Download")
+        alert.addButton(withTitle: "Cancel")
+        guard alert.runModal() == .alertFirstButtonReturn,
+              let model = NLContextualEmbedding(language: .english) else { return }
+        if model.hasAvailableAssets {
+            showMessage("Model ready", "The local semantic search model is already installed.")
+            return
+        }
+        Task { @MainActor [weak self] in
+            do {
+                let result = try await model.requestAssets()
+                switch result {
+                case .available:
+                    self?.showMessage("Model ready", "The local semantic search model is installed.")
+                case .notAvailable, .error:
+                    self?.showMessage("Model download failed", "macOS could not download the local language model.")
+                @unknown default:
+                    self?.showMessage("Model download failed", "macOS returned an unknown model status.")
+                }
+            } catch {
+                self?.showMessage("Model download failed", error.localizedDescription)
+            }
+        }
+    }
+
     func semanticSearchBody(_ items: [NSMetadataItem], term: String) -> String? {
         guard let model = NLContextualEmbedding(language: .english), model.hasAvailableAssets else { return nil }
         do {
