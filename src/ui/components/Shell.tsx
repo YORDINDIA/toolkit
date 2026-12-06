@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
-  BookOpen, ChevronDown, Heart, Home, Keyboard, Languages, Mail,
+  BookOpen, ChevronDown, Coffee, Heart, Home, Keyboard, Languages, Mail,
   Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Settings, ShieldCheck,
   Sun, X, Globe2,
 } from "lucide-react";
@@ -241,12 +241,61 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
             </div>
           )}
         </div>
+        <KeepAwakeButton />
         <button className="icon-btn" onClick={toggleThemeSafe} aria-label={t("shell.toggleTheme")} title={t("shell.toggleTheme")} data-qa="theme-toggle">
           <ThemeIcon />
         </button>
         <button className="icon-btn topbar__shortcuts" onClick={() => setShortcutsOpen(true)} aria-label={t("shell.shortcuts")} title={t("shell.shortcutsTitle")}><Keyboard size={17} /></button>
       </div>
     </header>
+  );
+}
+
+type ScreenWakeLock = { release: () => Promise<void>; addEventListener: (type: "release", listener: () => void) => void };
+type NativeKeepAwakeBridge = { postMessage: (message: boolean) => void };
+
+function KeepAwakeButton() {
+  const [active, setActive] = useState(false);
+  const lock = useRef<ScreenWakeLock | null>(null);
+
+  useEffect(() => () => {
+    void lock.current?.release();
+    const native = (window as Window & { webkit?: { messageHandlers?: { keepAwake?: NativeKeepAwakeBridge } } }).webkit?.messageHandlers?.keepAwake;
+    native?.postMessage(false);
+  }, []);
+
+  const toggle = async () => {
+    const native = (window as Window & { webkit?: { messageHandlers?: { keepAwake?: NativeKeepAwakeBridge } } }).webkit?.messageHandlers?.keepAwake;
+    if (native) {
+      native.postMessage(!active);
+      setActive((value) => !value);
+      return;
+    }
+    if (lock.current) {
+      await lock.current.release();
+      lock.current = null;
+      setActive(false);
+      return;
+    }
+    const wakeLock = (navigator as Navigator & { wakeLock?: { request: (type: "screen") => Promise<ScreenWakeLock> } }).wakeLock;
+    if (!wakeLock) return;
+    try {
+      const next = await wakeLock.request("screen");
+      lock.current = next;
+      setActive(true);
+      next.addEventListener("release", () => {
+        lock.current = null;
+        setActive(false);
+      });
+    } catch {
+      setActive(false);
+    }
+  };
+
+  return (
+    <button className={`icon-btn${active ? " is-active" : ""}`} onClick={() => void toggle()} aria-pressed={active} aria-label={active ? "Allow display to sleep" : "Keep display awake"} title={active ? "Allow display to sleep" : "Keep display awake"}>
+      <Coffee size={17} />
+    </button>
   );
 }
 

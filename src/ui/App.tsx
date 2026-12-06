@@ -229,10 +229,13 @@ export default function App() {
 
   useEffect(() => {
     const onToggle = () => toggleTheme();
+    const onOpenSearch = () => setPaletteOpen(true);
     window.addEventListener("lk:toggle-theme", onToggle);
+    window.addEventListener("lk:open-search", onOpenSearch);
     window.addEventListener("lk:paste", handlePasteShortcut);
     return () => {
       window.removeEventListener("lk:toggle-theme", onToggle);
+      window.removeEventListener("lk:open-search", onOpenSearch);
       window.removeEventListener("lk:paste", handlePasteShortcut);
     };
   }, [toggleTheme, handlePasteShortcut]);

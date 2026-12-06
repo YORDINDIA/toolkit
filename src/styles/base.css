@@ -155,6 +155,7 @@ h1 i, h2 i, h3 i, .tile-title i {
 .icon-btn:hover { color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-1); }
 .icon-btn:active { transform: translateY(0) scale(0.97); }
 .icon-btn[aria-expanded="true"] { color: var(--accent-ink); border-color: var(--accent); }
+.icon-btn.is-active { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
 
 .kbd, kbd {
   display: inline-flex;

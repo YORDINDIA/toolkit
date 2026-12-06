@@ -15,7 +15,7 @@ local.kit edits images, PDFs, CSV and JSON, code, text, files, audio, video, and
 - **Private by design.** Zero uploads. Only optional local metadata is stored in IndexedDB.
 - **Broad coverage.** 546 tools across 12 categories, with cross-listed tools and 8 locales.
 - **Works offline.** The service worker caches the static site and every tool route after the first visit.
-- **Keyboard fast.** `Cmd/Ctrl+K` search, `Cmd/Ctrl+O` open, `Cmd/Ctrl+V` paste, `Shift+?` shortcuts.
+- **Keyboard fast.** `Cmd/Ctrl+K` search, `Ctrl+Option+Space` launcher, `Cmd/Ctrl+O` open, `Cmd/Ctrl+V` paste, `Shift+?` shortcuts.
 - **Accessible.** WCAG A/AA checked in light and dark themes, with reduced-motion support.
 
 ## Quick start
@@ -35,6 +35,7 @@ open "dist-mac/Toolkit Love.app"
 ```
 
 The bundle uses the same Vite build in a SwiftUI/WKWebView window and keeps tool processing local to the Mac.
+The native `Mac Tools` menu adds Keep Awake, Vision OCR, on-device audio transcription, live dictation, Spotlight file search, clipboard summaries, and macOS 15+ Translation clipboard support.
 
 Production check:
 
@@ -66,7 +67,8 @@ Some browser and library limits are surfaced as explicit errors instead of silen
 
 - HTTP Client builds and previews request code; it sends no network request. This keeps the no-upload guarantee absolute.
 - `pdf-protect`, `pdf-change-password`, and `pdf-restrict` throw a specific unsupported error because `pdf-lib` has no write-side encryption. `pdf-unlock` handles empty-password documents and reports other passwords honestly.
-- No offline OCR. Text extraction reads the existing PDF text layer only.
+- The browser build has no offline OCR. PDF text extraction reads the existing text layer. The native macOS bundle adds Vision OCR for image files.
+- Native file search uses Spotlight filename and indexed-text matching. It does not provide semantic embedding search.
 - JWT signing and verification are HMAC-only; RS/PS/ES/EdDSA tokens are decoded but not verified.
 - Video re-encoding uses `MediaRecorder` with codec probing; browsers without the requested encoder get a clear error. Camera, microphone, and screen tools request permission only after a click.
 - Very large inputs are limited by the memory available to the browser tab.

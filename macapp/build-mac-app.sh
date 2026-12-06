@@ -13,6 +13,7 @@ rm -rf "$project_root/dist-mac"
 mkdir -p "$app_dir/Contents/MacOS" "$app_dir/Contents/Resources"
 cp "$bin_dir/ToolkitLoveMac" "$app_dir/Contents/MacOS/ToolkitLoveMac"
 cp -R "$project_root/dist" "$app_dir/Contents/Resources/dist"
+cp "$project_root/macapp/AppIcon.icns" "$app_dir/Contents/Resources/AppIcon.icns"
 
 # The app copy does not report page views. Remove any Cloudflare Web Analytics script tag from its HTML.
 # The CSP meta tag also names the beacon host, so match script tags only.
@@ -36,10 +37,15 @@ cat > "$app_dir/Contents/Info.plist" <<'PLIST'
   <key>CFBundleIdentifier</key><string>love.toolkit.mac</string>
   <key>CFBundleName</key><string>Toolkit Love</string>
   <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>AppIcon.icns</string>
   <key>CFBundleVersion</key><string>1.0.0</string>
   <key>CFBundleShortVersionString</key><string>1.0.0</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSCameraUsageDescription</key><string>Toolkit Love uses the camera for local webcam tools.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Toolkit Love uses the microphone for local dictation.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Toolkit Love captures your screen only when you start a recording tool.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Toolkit Love transcribes audio on this Mac.</string>
 </dict>
 </plist>
 PLIST

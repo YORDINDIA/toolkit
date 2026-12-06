@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import Translation
 import UniformTypeIdentifiers
 import WebKit
 
@@ -95,9 +96,47 @@ private final class ToolkitSchemeHandler: NSObject, WKURLSchemeHandler {
 /// Answers the WebKit callbacks that a bare web view leaves open: file pickers, downloads, and
 /// links that leave the app. Without these, a file input or a download link does nothing.
 @MainActor
-private final class WebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
+private final class WebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, WKScriptMessageHandler {
     private static let developmentHost = "127.0.0.1"
     private static let developmentPort = 5190
+    private var launcherMonitor: Any?
+    private weak var launcherWebView: WKWebView?
+    private var keepAwakeActivity: NSObjectProtocol?
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "keepAwake", let enabled = message.body as? Bool else { return }
+        if enabled {
+            keepAwakeActivity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "Toolkit Love Keep Awake")
+        } else if let activity = keepAwakeActivity {
+            ProcessInfo.processInfo.endActivity(activity)
+            keepAwakeActivity = nil
+        }
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+        initiatedByFrame frame: WKFrameInfo,
+        type: WKMediaCaptureType,
+        decisionHandler: @escaping @MainActor (WKPermissionDecision) -> Void
+    ) {
+        let isBundledApp = origin.protocol == "toolkit"
+        let isLocalDevelopment = origin.protocol == "http" && origin.host == Self.developmentHost && origin.port == Self.developmentPort
+        decisionHandler(isBundledApp || isLocalDevelopment ? .prompt : .deny)
+    }
+
+    func installLauncher(on webView: WKWebView) {
+        launcherWebView = webView
+        launcherMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            let modifiers = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            guard event.keyCode == 49, modifiers.contains([.control, .option]) else { return }
+            Task { @MainActor [weak self] in
+                NSApp.activate(ignoringOtherApps: true)
+                guard let webView = self?.launcherWebView else { return }
+                _ = try? await webView.evaluateJavaScript("window.dispatchEvent(new Event('lk:open-search'))")
+            }
+        }
+    }
 
     func webView(
         _ webView: WKWebView,
@@ -245,10 +284,12 @@ private struct ToolkitWebView: NSViewRepresentable {
         ))
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
+        configuration.userContentController.add(context.coordinator, name: "keepAwake")
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
         webView.customUserAgent = "ToolkitLoveMac/1.0 macOS"
+        context.coordinator.installLauncher(on: webView)
         webView.load(URLRequest(url: hasBundledBuild ? Self.appURL : Self.developmentURL))
         return webView
     }
@@ -258,11 +299,41 @@ private struct ToolkitWebView: NSViewRepresentable {
 
 @main
 struct ToolkitLoveMacApp: App {
+    @StateObject private var nativeTools = NativeMacTools()
+
     var body: some Scene {
         WindowGroup("Toolkit Love") {
-            ToolkitWebView()
-                .frame(minWidth: 1080, minHeight: 700)
+            if #available(macOS 15.0, *) {
+                ToolkitWebView()
+                    .translationTask(nativeTools.translationConfiguration) { session in
+                        await nativeTools.translate(using: session)
+                    }
+                    .frame(minWidth: 1080, minHeight: 700)
+                    .environmentObject(nativeTools)
+            } else {
+                ToolkitWebView()
+                    .frame(minWidth: 1080, minHeight: 700)
+                    .environmentObject(nativeTools)
+            }
         }
-        .windowResizability(.contentSize)
+        .defaultSize(width: 1280, height: 820)
+        .windowResizability(.contentMinSize)
+        .commands {
+            CommandMenu("Mac Tools") {
+                Button(nativeTools.keepAwake ? "Stop Keeping Awake" : "Keep Awake") {
+                    nativeTools.toggleKeepAwake()
+                }
+                .keyboardShortcut("k", modifiers: [.control, .option])
+                Divider()
+                Button("Extract Text from Image…") { nativeTools.extractTextFromImage() }
+                Button("Transcribe Audio…") { nativeTools.transcribeAudio() }
+                Button(nativeTools.dictating ? "Stop Dictation" : "Dictate") { nativeTools.toggleDictation() }
+                Button("Search Files…") { nativeTools.searchFiles() }
+                Button("Summarize Clipboard") { nativeTools.summarizeClipboard() }
+                if #available(macOS 15.0, *) {
+                    Button("Translate Clipboard…") { nativeTools.translateClipboard() }
+                }
+            }
+        }
     }
 }
