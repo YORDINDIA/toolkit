@@ -1,6 +1,7 @@
 import AVFoundation
 import AppKit
 import Combine
+@preconcurrency import FoundationModels
 import NaturalLanguage
 import QuartzCore
 import Speech
@@ -87,7 +88,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     func downloadVideo() {
         let alert = NSAlert()
         alert.messageText = "Download Video"
-        alert.informativeText = "The URL is sent to yt-dlp and the source site. The downloaded file is saved in Downloads/Toolkit Love."
+        alert.informativeText = "The URL is sent to yt-dlp and the source site. The downloaded file is saved in the selected output folder."
         let field = NSTextField(string: "")
         field.placeholderString = "https://…"
         field.frame = NSRect(x: 0, y: 0, width: 380, height: 24)
@@ -223,6 +224,22 @@ final class NativeMacTools: NSObject, ObservableObject {
             showMessage("Summarize Clipboard", "Copy some text first.")
             return
         }
+        if #available(macOS 26.0, *), SystemLanguageModel.default.isAvailable {
+            Task { @MainActor [weak self] in
+                do {
+                    let response = try await LanguageModelSession().respond(to: "Summarize this text in three concise sentences:\n\n\(text)")
+                    self?.copyToClipboard(response.content)
+                    self?.showMessage("Summary copied", "Apple Intelligence created a local summary and copied it to the clipboard.")
+                } catch {
+                    self?.copySimpleSummary(text)
+                }
+            }
+            return
+        }
+        copySimpleSummary(text)
+    }
+
+    private func copySimpleSummary(_ text: String) {
         let tagger = NLTagger(tagSchemes: [.tokenType])
         tagger.string = text
         var sentences: [String] = []
