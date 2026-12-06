@@ -331,6 +331,7 @@ struct ToolkitLoveMacApp: App {
                 Button("Merge Videos…") { nativeTools.mergeVideos() }
                 Button("Replace Video Audio…") { nativeTools.replaceVideoAudio() }
                 Button("Burn In Subtitles…") { nativeTools.burnSubtitles() }
+                Button("Download Video from URL…") { nativeTools.downloadVideo() }
                 Button(nativeTools.dictating ? "Stop Dictation" : "Dictate") { nativeTools.toggleDictation() }
                 Button("Search Files…") { nativeTools.searchFiles() }
                 Button("Summarize Clipboard") { nativeTools.summarizeClipboard() }

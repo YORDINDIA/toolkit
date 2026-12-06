@@ -83,6 +83,63 @@ final class NativeMacTools: NSObject, ObservableObject {
         }
     }
 
+    func downloadVideo() {
+        let alert = NSAlert()
+        alert.messageText = "Download Video"
+        alert.informativeText = "The URL is sent to yt-dlp and the source site. The downloaded file is saved in Downloads/Toolkit Love."
+        let field = NSTextField(string: "")
+        field.placeholderString = "https://…"
+        field.frame = NSRect(x: 0, y: 0, width: 380, height: 24)
+        alert.accessoryView = field
+        alert.addButton(withTitle: "Download")
+        alert.addButton(withTitle: "Cancel")
+        guard alert.runModal() == .alertFirstButtonReturn,
+              let url = URL(string: field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)),
+              url.host != nil,
+              ["http", "https"].contains(url.scheme?.lowercased()) else {
+            return
+        }
+        guard let executable = findExecutable(named: "yt-dlp") else {
+            showMessage("Download unavailable", "yt-dlp is not installed. Install yt-dlp and try again.")
+            return
+        }
+        let folder = downloadsFolder()
+        let template = folder.appendingPathComponent("%(title)s-%(id)s.%(ext)s").path
+        let pipe = Pipe()
+        let process = Process()
+        process.executableURL = executable
+        process.arguments = [
+            "--no-playlist",
+            "--no-overwrites",
+            "--restrict-filenames",
+            "--merge-output-format", "mp4",
+            "-o", template,
+            url.absoluteString
+        ]
+        if let ffmpeg = findExecutable(named: "ffmpeg") {
+            process.arguments?.insert(contentsOf: ["--ffmpeg-location", ffmpeg.deletingLastPathComponent().path], at: 6)
+        }
+        process.standardOutput = pipe
+        process.standardError = pipe
+        process.terminationHandler = { [weak self] process in
+            let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            let status = process.terminationStatus
+            DispatchQueue.main.async {
+                if status == 0 {
+                    self?.showMessage("Download complete", "The video was saved in Downloads/Toolkit Love.")
+                } else {
+                    let detail = output.split(whereSeparator: { $0.isNewline }).last.map(String.init) ?? "yt-dlp could not download this URL."
+                    self?.showMessage("Download failed", detail)
+                }
+            }
+        }
+        do {
+            try process.run()
+        } catch {
+            showMessage("Download failed", error.localizedDescription)
+        }
+    }
+
     func toggleDictation() {
         if dictating {
             stopDictation()
@@ -163,6 +220,27 @@ final class NativeMacTools: NSObject, ObservableObject {
         panel.canChooseDirectories = false
         guard panel.runModal() == .OK else { return }
         completion(panel.urls)
+    }
+
+    private func downloadsFolder() -> URL {
+        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
+        let folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+
+    private func findExecutable(named name: String) -> URL? {
+        let pathCandidates = (ProcessInfo.processInfo.environment["PATH"] ?? "")
+            .split(separator: ":")
+            .map { URL(fileURLWithPath: String($0)).appendingPathComponent(name) }
+        let candidates = pathCandidates + [
+            Bundle.main.resourceURL?.appendingPathComponent("Runtime", isDirectory: true).appendingPathComponent(name),
+            URL(fileURLWithPath: "/opt/homebrew/bin/\(name)"),
+            URL(fileURLWithPath: "/usr/local/bin/\(name)"),
+            FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".local/bin/\(name)"),
+            URL(fileURLWithPath: "/usr/bin/\(name)")
+        ].compactMap { $0 }
+        return candidates.first { FileManager.default.isExecutableFile(atPath: $0.path) }
     }
 
     private func runOCR(_ url: URL) {
