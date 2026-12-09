@@ -1,8 +1,9 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 // Quality check for the eight video tools.
-// Input: a 3-second high-motion clip recorded in the page (full-frame noise, 30 fps, MediaRecorder).
+// Input: three seconds of seeded motion, 90 frames at 30 fps, made offline with the ffmpeg CLI.
 // Per tool, two runs: quality low (expect 1,500,000 bps) and quality high (expect 12,000,000 bps).
 // Assertions: the bitrate spy (wiring), then the high output at least 2x the low output. Medium is not checked.
 
@@ -21,38 +22,18 @@ const RECORDER_SPY = () => {
   } as typeof MediaRecorder;
 };
 
-async function recordMotionClip(page: Page): Promise<Buffer> {
-  const base64 = await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 320;
-    canvas.height = 240;
-    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
-    const stream = canvas.captureStream(30);
-    const recorder = new MediaRecorder(stream, { videoBitsPerSecond: 8000000 });
-    const chunks: Blob[] = [];
-    recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
-    const stopped = new Promise<void>((resolve) => { recorder.onstop = () => resolve(); });
-    const timer = setInterval(() => {
-      const frame = ctx.createImageData(320, 240);
-      for (let i = 0; i < frame.data.length; i += 4) {
-        frame.data[i] = Math.random() * 255;
-        frame.data[i + 1] = Math.random() * 255;
-        frame.data[i + 2] = Math.random() * 255;
-        frame.data[i + 3] = 255;
-      }
-      ctx.putImageData(frame, 0, 0);
-    }, 33);
-    recorder.start(100);
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-    clearInterval(timer);
-    recorder.stop();
-    await stopped;
-    const bytes = new Uint8Array(await new Blob(chunks, { type: "video/webm" }).arrayBuffer());
-    let binary = "";
-    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-    return btoa(binary);
-  });
-  return Buffer.from(base64, "base64");
+// Generate a seekable source outside wall-clock capture. A loaded CI worker used to
+// drop input frames while Math.random() populated a canvas and MediaRecorder ran.
+let cachedClip: Buffer | undefined;
+function motionClip(path: string): Buffer {
+  if (cachedClip) return cachedClip;
+  execFileSync("ffmpeg", [
+    "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=640x360:r=30:d=3,noise=alls=60:allf=t+u:all_seed=91",
+    "-an", "-c:v", "libvpx", "-b:v", "6M", "-threads", "1", "-deadline", "realtime", "-cpu-used", "5",
+    "-fflags", "+bitexact", "-flags:v", "+bitexact", "-map_metadata", "-1", "-f", "webm", path,
+  ]);
+  cachedClip = readFileSync(path);
+  return cachedClip;
 }
 
 async function runAt(page: Page, id: string, quality: "low" | "high", clip: Buffer): Promise<{ bps: unknown[]; size: number }> {
@@ -74,11 +55,10 @@ for (const id of VIDEO_TOOLS) {
   test(id + ": quality reaches the encoder and high output is at least 2x low", async ({ page }, testInfo) => {
     test.setTimeout(480000);
     await page.addInitScript(RECORDER_SPY);
-    await page.goto("/tools/" + id + "/", { waitUntil: "domcontentloaded" });
-    const clip = await recordMotionClip(page);
+    const clip = motionClip(testInfo.outputPath("quality-motion.webm"));
     const low = await runAt(page, id, "low", clip);
     const high = await runAt(page, id, "high", clip);
-    testInfo.annotations.push({ type: "reached", description: "quality-check" });
+    testInfo.annotations.push({ type: "reached", description: `quality-check: low=${low.size}, high=${high.size}` });
     expect(low.bps, "low preset must reach MediaRecorder as 1.5 Mbps").toEqual([1500000]);
     expect(high.bps, "high preset must reach MediaRecorder as 12 Mbps").toEqual([12000000]);
     expect(high.size, "high " + high.size + " bytes must be >= 2 x low " + low.size + " bytes").toBeGreaterThanOrEqual(2 * low.size);

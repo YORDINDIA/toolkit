@@ -93,9 +93,17 @@ function navigation(event) {
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.allSettled(
-      PRECACHE.filter(sameOrigin).map((url) => cache.add(new Request(url, { cache: "reload" }))),
-    );
+    // Keep installation memory and connection bursts bounded even for thousands
+    // of prerendered pages. A missing optional entry must not halt other workers.
+    const urls = PRECACHE.filter(sameOrigin);
+    let index = 0;
+    const worker = async () => {
+      while (index < urls.length) {
+        const url = urls[index++];
+        try { await cache.add(new Request(url, { cache: "reload" })); } catch { /* best effort */ }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(12, urls.length) }, worker));
     await self.skipWaiting();
   })());
 });

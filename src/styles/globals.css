@@ -618,7 +618,8 @@ html[dir="rtl"] { --dir: -1; }
   .feature-surface__controls button:hover, .feature-surface__controls button:active,
   .surface-head button:hover, .surface-head button:active,
   .view-toggle button:hover, .view-toggle button:active { transform: none !important; }
-  .pulse-dot--once { animation: none !important; box-shadow: none; }
+  /* The global .01ms duration otherwise transitions the ready ring away. */
+  .pulse-dot--once { animation: none !important; transition: none !important; box-shadow: none; }
   .progress-fill.is-indeterminate { animation: none !important; }
 }
 
