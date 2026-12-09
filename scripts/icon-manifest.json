@@ -1099,7 +1099,7 @@
   },
   {
     "id": "yaml-json",
-    "name": "YAML â JSON",
+    "name": "YAML ⇄ JSON",
     "category": "data",
     "subject": "a branching tree diagram shape of rounded blocks connected by plain connector lines, nested blocks branching outward"
   },
@@ -1351,19 +1351,19 @@
   },
   {
     "id": "binary-converter",
-    "name": "Text â Binary",
+    "name": "Text ⇄ Binary",
     "category": "developer",
     "subject": "one wide horizontal rounded panel holding two rows of large round toggle knobs, filled solid blue circles alternating with pale empty circles with blue outlines, evenly spaced like a row of switches, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
   },
   {
     "id": "ascii-converter",
-    "name": "Text â ASCII Codes",
+    "name": "Text ⇄ ASCII Codes",
     "category": "developer",
     "subject": "two stacked rounded rectangle cards with thick blue outlines and white interiors separated by a wide white gap, top card interior shows only three rows of thick short rounded rectangles and large solid dots with wide spacing, bottom card interior shows only three rows of large squares with wide spacing, one thick circular double-headed arrow outside both cards on the right side connecting them, no thin lines anywhere, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
   },
   {
     "id": "octal-converter",
-    "name": "Text â Octal",
+    "name": "Text ⇄ Octal",
     "category": "developer",
     "subject": "eight solid dots arranged in a circle around one short horizontal bar in the centre, bold dot ring, no numbers"
   },
@@ -1375,7 +1375,7 @@
   },
   {
     "id": "code-point-converter",
-    "name": "Text â Unicode Code Points",
+    "name": "Text ⇄ Unicode Code Points",
     "category": "developer",
     "subject": "four very large solid circles in a row on the left half of the frame and four very large four-point star shapes in a row on the right half, stars the same height as the circles, one very thick curved double-headed arrow above the row, all shapes filling most of the frame height, circles deep blue and stars light blue, no small shapes, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
   },
@@ -1747,7 +1747,7 @@
   },
   {
     "id": "px-to-rem",
-    "name": "px â rem / em Converter",
+    "name": "px ⇄ rem / em Converter",
     "category": "developer",
     "subject": "one large rounded square block with a bold double-headed horizontal arrow above it, and one much smaller rounded square below the arrow, showing scale change, no numbers"
   },
@@ -1819,7 +1819,7 @@
   },
   {
     "id": "og-image-maker",
-    "name": "Open Graph Image (1200Ã630)",
+    "name": "Open Graph Image (1200×630)",
     "category": "developer",
     "subject": "one wide landscape picture frame containing a mountain triangle and a circle sun inside it, four small corner crop marks outside the frame corners"
   },
@@ -2785,7 +2785,7 @@
   },
   {
     "id": "salary-calculator",
-    "name": "Hourly â Annual Salary",
+    "name": "Hourly ↔ Annual Salary",
     "category": "utilities",
     "subject": "one green briefcase with a completely blank round coin standing beside it, coin face smooth with no symbol and no markings"
   },
@@ -2947,49 +2947,49 @@
   },
   {
     "id": "instagram-post-image",
-    "name": "Instagram Post (1080Ã1080)",
+    "name": "Instagram Post (1080×1080)",
     "category": "social",
     "subject": "one single square picture frame containing one bold heart shape in its centre"
   },
   {
     "id": "instagram-story-image",
-    "name": "Instagram Story (1080Ã1920)",
+    "name": "Instagram Story (1080×1920)",
     "category": "social",
     "subject": "one single tall vertical rounded rectangle phone shape containing a simple mountain and sun picture inside"
   },
   {
     "id": "x-post-image",
-    "name": "X / Twitter Post Image (1600Ã900)",
+    "name": "X / Twitter Post Image (1600×900)",
     "category": "social",
     "subject": "one single wide horizontal rounded rectangle card containing one speech bubble with three round dots"
   },
   {
     "id": "x-header-image",
-    "name": "X / Twitter Header (1500Ã500)",
+    "name": "X / Twitter Header (1500×500)",
     "category": "social",
     "subject": "one single very wide horizontal banner rectangle with a thick dark outline border filling most of the frame width, filled completely edge to edge with solid deep pink flat landscape shapes: solid mountain silhouettes filling the bottom half and one solid sun circle in the top right corner, no pale empty areas inside the banner"
   },
   {
     "id": "linkedin-post-image",
-    "name": "LinkedIn Post (1200Ã627)",
+    "name": "LinkedIn Post (1200×627)",
     "category": "social",
     "subject": "one single rectangular card showing a simple person silhouette made of one head circle and shoulder shape"
   },
   {
     "id": "linkedin-banner-image",
-    "name": "LinkedIn Banner (1584Ã396)",
+    "name": "LinkedIn Banner (1584×396)",
     "category": "social",
     "subject": "one single very wide horizontal banner rectangle with a simple city skyline building shapes along its bottom edge"
   },
   {
     "id": "youtube-thumbnail-image",
-    "name": "YouTube Thumbnail (1280Ã720)",
+    "name": "YouTube Thumbnail (1280×720)",
     "category": "social",
     "subject": "one single wide horizontal rounded rectangle containing one bold play triangle in a smaller rounded rectangle"
   },
   {
     "id": "youtube-banner-image",
-    "name": "YouTube Banner (2560Ã1440)",
+    "name": "YouTube Banner (2560×1440)",
     "category": "social",
     "subject": "one single very wide horizontal banner rectangle with one play triangle in a rounded rectangle and two star sparkle shapes beside it"
   },
@@ -3223,7 +3223,7 @@
   },
   {
     "id": "stereo-to-mono",
-    "name": "Stereo â Mono",
+    "name": "Stereo ↔ Mono",
     "category": "media",
     "subject": "two speaker shapes on the left merging through a funnel shape into one single speaker shape on the right"
   },

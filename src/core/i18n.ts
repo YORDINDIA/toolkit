@@ -493,7 +493,7 @@ const EN: Record<string, string> = {
   "p5a.cap.clipboard": "Async paste & copy access",
   "p5a.cap.webaudio": "Audio decoding & waveforms",
   // P5-B
-  "notFound.artAlt": "A torn sheet of paper with a dashed outline where a page would sit",
+  "notFound.artAlt": "A wavy sheet of paper with a compass on it",
   "notFound.title": "Page not found",
   "notFound.detail": "This address does not match a page in ToolKit. Check the spelling, or start again from home.",
   "notFound.home": "Back to home",
@@ -1983,7 +1983,7 @@ const ZH: Record<string, string> = {
   "p5a.cap.clipboard": "异步粘贴与复制访问",
   "p5a.cap.webaudio": "音频解码与波形",
   // P5-B
-  "notFound.artAlt": "一张撕角的纸，虚线框标示页面原本的位置",
+  "notFound.artAlt": "一张波浪边的纸，上面有一个指南针",
   "notFound.title": "找不到页面",
   "notFound.detail": "此地址与 ToolKit 中的任何页面都不匹配。请检查拼写，或从首页重新开始。",
   "notFound.home": "返回首页",
@@ -3473,7 +3473,7 @@ const JA: Record<string, string> = {
   "p5a.cap.clipboard": "非同期の貼り付けとコピー",
   "p5a.cap.webaudio": "音声デコードと波形",
   // P5-B
-  "notFound.artAlt": "角が破れた紙に、ページがあるはずの位置を示す破線の枠",
+  "notFound.artAlt": "縁が波打った紙の上にコンパス",
   "notFound.title": "ページが見つかりません",
   "notFound.detail": "このアドレスに対応するページは ToolKit にありません。綴りを確認するか、ホームから移動してください。",
   "notFound.home": "ホームに戻る",
@@ -4963,7 +4963,7 @@ const ES: Record<string, string> = {
   "p5a.cap.clipboard": "Acceso asíncrono a pegar y copiar",
   "p5a.cap.webaudio": "Decodificación de audio y formas de onda",
   // P5-B
-  "notFound.artAlt": "Una hoja de papel con una esquina rasgada y un contorno discontinuo donde iría una página",
+  "notFound.artAlt": "Una hoja de papel ondulada con una brújula",
   "notFound.title": "Página no encontrada",
   "notFound.detail": "Esta dirección no coincide con ninguna página de ToolKit. Revise la escritura o vuelva al inicio.",
   "notFound.home": "Volver al inicio",
@@ -6453,7 +6453,7 @@ const FR: Record<string, string> = {
   "p5a.cap.clipboard": "Accès asynchrone au collage et à la copie",
   "p5a.cap.webaudio": "Décodage audio et formes d'onde",
   // P5-B
-  "notFound.artAlt": "Une feuille de papier déchirée avec un contour en pointillés à l'emplacement d'une page",
+  "notFound.artAlt": "Une feuille de papier ondulée avec une boussole",
   "notFound.title": "Page introuvable",
   "notFound.detail": "Cette adresse ne correspond à aucune page de ToolKit. Vérifiez l'orthographe ou revenez à l'accueil.",
   "notFound.home": "Retour à l'accueil",
@@ -7943,7 +7943,7 @@ const DE: Record<string, string> = {
   "p5a.cap.clipboard": "Asynchrones Einfügen und Kopieren",
   "p5a.cap.webaudio": "Audiodekodierung und Wellenformen",
   // P5-B
-  "notFound.artAlt": "Ein eingerissenes Blatt Papier mit gestrichelter Umrandung, wo eine Seite fehlt",
+  "notFound.artAlt": "Ein Blatt Papier mit gewelltem Rand und einem Kompass",
   "notFound.title": "Seite nicht gefunden",
   "notFound.detail": "Diese Adresse passt zu keiner Seite von ToolKit. Prüfen Sie die Schreibweise oder starten Sie auf der Startseite neu.",
   "notFound.home": "Zur Startseite",
@@ -9433,7 +9433,7 @@ const HI: Record<string, string> = {
   "p5a.cap.clipboard": "अतुल्यकालिक पेस्ट और कॉपी एक्सेस",
   "p5a.cap.webaudio": "ऑडियो डिकोडिंग और वेवफ़ॉर्म",
   // P5-B
-  "notFound.artAlt": "फटे किनारे वाला एक कागज़, जहाँ पेज होना चाहिए वहाँ बिंदीदार रेखा",
+  "notFound.artAlt": "एक लहरदार कागज़ जिस पर एक कंपास बना है",
   "notFound.title": "पेज नहीं मिला",
   "notFound.detail": "यह पता ToolKit के किसी पेज से मेल नहीं खाता। स्पेलिंग जाँचें या होम से फिर शुरू करें।",
   "notFound.home": "होम पर वापस जाएँ",
@@ -10923,7 +10923,7 @@ const AR: Record<string, string> = {
   "p5a.cap.clipboard": "لصق ونسخ غير متزامنين",
   "p5a.cap.webaudio": "فك ترميز الصوت والأشكال الموجية",
   // P5-B
-  "notFound.artAlt": "ورقة ممزقة الزاوية، وإطار متقطع يحدد موضع الصفحة",
+  "notFound.artAlt": "ورقة ذات حافة متموجة عليها بوصلة",
   "notFound.title": "الصفحة غير موجودة",
   "notFound.detail": "لا يطابق هذا العنوان أي صفحة في ToolKit. تحقق من الكتابة أو ارجع إلى الصفحة الرئيسية.",
   "notFound.home": "العودة إلى الرئيسية",

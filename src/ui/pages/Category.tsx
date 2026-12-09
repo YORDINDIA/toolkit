@@ -5,6 +5,7 @@ import { registry } from "../lib/bridge";
 import { visibleInputKinds } from "../lib/catalogCounts";
 import { useApp } from "../lib/context";
 import { sortDirectory, type DirectorySort } from "../lib/categorySort";
+import { toolIcon } from "../lib/categoryMeta";
 import { AccentHeading, CoverArt, EmptyState, kindLabel, SectionHead, ToolRow } from "../components/Primitives";
 import { cn } from "../../lib/utils";
 import { asset } from "../../core/routes";
@@ -55,7 +56,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
               {t("category.toolsInFolder", { count: tools.length })}
             </div>
           </div>
-          <CoverArt category={id} label={meta?.label ?? id} className="folder--large size-20 rounded-xl md:hidden [&_svg]:size-10" />
+          <CoverArt category={id} label={meta?.label ?? id} className="size-20 rounded-xl md:hidden [&_svg]:size-10" />
           <figure className="hidden w-[220px] shrink-0 md:block">
             <img className="aspect-[4/3] w-full rounded-xl border border-border bg-card object-cover" src={asset(`/art/category-${id}.webp`)} alt="" width={1200} height={900} loading="lazy" decoding="async" />
           </figure>
@@ -153,7 +154,7 @@ function FeaturedCard({ tool, index }: { tool: ToolSpec; index: number }) {
     <button data-qa="card-lift" className="featured-card card card--lift group flex flex-col items-start gap-2 border-primary/30 p-5 text-start" onClick={() => openTool(tool.id)}>
       <span className="flex w-full items-center justify-between">
         <span className="micro tnum">{String(index + 1).padStart(2, "0")}</span>
-        <CoverArt category={tool.category} label={tool.name} toolId={tool.id} className="size-9 [&_svg]:size-[18px]" />
+        <CoverArt category={tool.category} label={tool.name} toolId={tool.id} fallbackIcon={toolIcon(tool)} className="size-9 [&_svg]:size-[18px]" />
       </span>
       <strong className="tile-title">{tool.name}</strong>
       <span className="line-clamp-2 text-sm text-muted-foreground">{tool.description}</span>

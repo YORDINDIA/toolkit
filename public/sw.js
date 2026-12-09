@@ -19,7 +19,7 @@ function hash(value) {
 }
 
 const CACHE = `toolkit-v${hash(PRECACHE.join("|"))}`;
-const ICON_CACHE = "toolkit-icons-v1";
+const ICON_CACHE = "toolkit-icons-v2";
 
 function sameOrigin(url) {
   try {
@@ -77,15 +77,36 @@ function staleWhileRevalidate(event) {
   return caches.match(request).then((cached) => cached || update.then((response) => response || offlineResponse(request)));
 }
 
-async function cacheFirstIcon(request) {
-  const cache = await caches.open(ICON_CACHE);
-  const cached = await cache.match(request);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (response && response.ok && response.type === "basic") {
-    await cache.put(request, response.clone());
+async function staleWhileRevalidateIcon(event) {
+  const request = event.request;
+  let cache;
+  let cached;
+  try {
+    cache = await caches.open(ICON_CACHE);
+    cached = await cache.match(request);
+  } catch {
+    cache = undefined;
+    cached = undefined;
   }
-  return response;
+  const update = (async () => {
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === "basic" && cache) {
+        try {
+          await cache.put(request, response.clone());
+        } catch {
+          // A cache-put failure must never discard the network response.
+        }
+      }
+      return response;
+    } catch {
+      return undefined;
+    }
+  })();
+  event.waitUntil(update);
+  if (cached) return cached;
+  const response = await update;
+  return response || offlineResponse(request);
 }
 
 function navigation(event) {
@@ -124,7 +145,15 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => (key.startsWith("local-kit-") || key.startsWith("toolkit-")) && key !== CACHE && key !== ICON_CACHE)
+        .filter((key) => {
+          // Main caches: purge old precaches (`local-kit-*` / `toolkit-v*`
+          // and any other non-icon `toolkit-*`), exempting the current CACHE.
+          // Icon caches are handled by their own rule below: the main rule
+          // excludes the `toolkit-icons-` prefix so it can neither delete the
+          // current icon cache nor keep stale ones, and vice versa.
+          if (key.startsWith("toolkit-icons-")) return key !== ICON_CACHE;
+          return (key.startsWith("local-kit-") || key.startsWith("toolkit-")) && key !== CACHE;
+        })
         .map((key) => caches.delete(key)),
     );
     await self.clients.claim();
@@ -147,7 +176,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(navigation(event));
   } else if (url.pathname.includes("/icons/")) {
-    event.respondWith(cacheFirstIcon(request).catch(() => offlineResponse(request)));
+    event.respondWith(staleWhileRevalidateIcon(event).catch(() => offlineResponse(request)));
   } else if (isHashedAsset(url.pathname)) {
     event.respondWith(staleWhileRevalidate(event));
   } else {

@@ -72,3 +72,33 @@ test("offline tool reload works when that tool route was the last online navigat
   await expect(page.locator("h1").first()).toBeVisible();
   await context.setOffline(false);
 });
+
+test("offline reload serves tool icons from the runtime icon cache", async ({ page, context }) => {
+  test.setTimeout(180000);
+  await waitForPrecache(page);
+  await page.goto("/images/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("h1").first()).toBeVisible();
+  const icons = page.locator('img[src*="/icons/"]');
+  await icons.first().scrollIntoViewIfNeeded();
+  await expect.poll(
+    () => page.evaluate(async () => {
+      const keys = await caches.keys();
+      const key = keys.find((name) => name.startsWith("toolkit-icons-"));
+      if (!key) return 0;
+      const entries = await (await caches.open(key)).keys();
+      return entries.filter((request) => new URL(request.url).pathname.includes("/icons/")).length;
+    }),
+    { timeout: 60000, intervals: [500, 1000] },
+  ).toBeGreaterThan(0);
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator('[data-qa="app-shell"]')).toBeVisible({ timeout: 15000 });
+  await expect.poll(async () => icons.count(), { timeout: 15000 }).toBeGreaterThan(0);
+  await icons.first().scrollIntoViewIfNeeded();
+  await expect.poll(
+    () => icons.first().evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0),
+    { timeout: 15000 },
+  ).toBe(true);
+  await context.setOffline(false);
+});

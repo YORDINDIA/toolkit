@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, Check, Star } from "lucide-react";
+import { ArrowUpRight, Check, Star, type LucideIcon } from "lucide-react";
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { asset } from "../../core/routes";
 import { useApp } from "../lib/context";
 import { count } from "../lib/format";
 import { registry } from "../lib/bridge";
-import { categoryVisual, categoryIcon } from "../lib/categoryMeta";
+import { categoryVisual, categoryIcon, toolIcon } from "../lib/categoryMeta";
 import { cn } from "../../lib/utils";
 import iconFallbacks from "../../../scripts/icon-fallbacks.json";
 
@@ -46,20 +46,21 @@ export function StatusPulse({ once = false, label }: { once?: boolean; label?: s
 }
 
 /** Watermelon-style category tile: tinted rounded square with the category icon. */
-export function CoverArt({ category, label, className = "", pinned = false, toolId }: {
+export function CoverArt({ category, label, className = "", pinned = false, toolId, fallbackIcon }: {
   category: CategoryId;
   label: string;
   className?: string;
   pinned?: boolean;
   toolId?: string;
+  fallbackIcon?: LucideIcon;
 }) {
   const visual = categoryVisual(category);
-  const Icon = categoryIcon(category);
   const { effectiveTheme } = useApp();
   const dark = effectiveTheme === "dark";
   const tileAccent = dark ? visual.darkAccent : visual.accent;
   const [imgErrorFor, setImgErrorFor] = useState<string | null>(null);
   const showIconImg = toolId !== undefined && !ICON_FALLBACK_IDS.has(toolId) && imgErrorFor !== toolId;
+  const Icon = showIconImg ? categoryIcon(category) : fallbackIcon ?? categoryIcon(category);
   return (
     <span
       className={cn("folder__face inline-grid size-12 shrink-0 place-items-center rounded-lg border", pinned && "is-pinned", toolId && "relative overflow-hidden", className)}
@@ -77,7 +78,6 @@ export function CoverArt({ category, label, className = "", pinned = false, tool
           onError={() => setImgErrorFor(toolId ?? null)}
         />
       )}
-      <span className="sr-only">{label}</span>
     </span>
   );
 }
@@ -131,7 +131,7 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
   return (
     <div className={cn("tool-row st-li group flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 hover:bg-secondary/60", pinned && "is-pinned")}>
       {index !== undefined && <span className="tnum w-7 shrink-0 font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>}
-      <CoverArt category={tool.category} label={tool.name} toolId={tool.id} pinned={pinned} className="size-10 [&_svg]:size-5" />
+      <CoverArt category={tool.category} label={tool.name} toolId={tool.id} fallbackIcon={toolIcon(tool)} pinned={pinned} className="size-10 [&_svg]:size-5" />
       <button className="tool-row__main min-w-0 flex-1 text-start" onClick={() => openTool(tool.id)}>
         <span className="tool-row__title flex flex-wrap items-center gap-2 text-[15px] font-medium tracking-[-0.01em]">
           {tool.name}
@@ -174,7 +174,7 @@ export function EmptyState({ icon, title, detail, action, art, artSrc = "/art/em
 }) {
   return (
     <div className="empty-state card flex flex-col items-center gap-2.5 px-6 py-10 text-center">
-      {art && <img className="mb-2 w-full max-w-[220px] rounded-lg" src={asset(artSrc)} alt="" />}
+      {art && <img className="mb-2 aspect-[4/3] w-full max-w-[220px] rounded-lg object-cover" src={asset(artSrc)} alt="" width={1152} height={864} loading="lazy" decoding="async" />}
       <span className="grid size-11 place-items-center rounded-lg bg-primary/15 text-accent-ink">{icon}</span>
       <strong role={heading ? "heading" : undefined} aria-level={heading ? 2 : undefined} className="text-[15px] font-semibold">{title}</strong>
       <p className="max-w-[42ch] text-[13px] text-muted-foreground">{detail}</p>

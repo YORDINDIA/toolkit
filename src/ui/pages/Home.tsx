@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyh
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { registry } from "../lib/bridge";
 import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
-import { categoryIcon } from "../lib/categoryMeta";
+import { categoryIcon, toolIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
 import { bytes, fileExtension, timeAgo } from "../lib/format";
 import { searchShortcut } from "../lib/platform";
@@ -50,7 +50,7 @@ export function Home() {
             </div>
           </div>
           <figure className="hidden w-[320px] shrink-0 lg:block xl:w-[360px]">
-            <img className="aspect-[3/2] w-full rounded-xl border border-border bg-card object-cover" src={asset("/art/home-hero.webp")} alt="" width={1200} height={800} loading="eager" decoding="async" />
+            <img className="aspect-[3/2] w-full rounded-xl border border-border bg-card object-cover" src={asset("/art/home-hero.webp")} alt="" width={1200} height={800} loading="lazy" decoding="async" />
           </figure>
         </div>
         <div className="mt-8 max-w-3xl">
@@ -101,7 +101,7 @@ export function Home() {
               >
                 <span className="flex w-full items-center justify-between">
                   <span className="micro">{String(index + 1).padStart(2, "0")}</span>
-                  <CoverArt category={tool.category} label={tool.name} toolId={tool.id} className="size-9 [&_svg]:size-[17px]" />
+                  <CoverArt category={tool.category} label={tool.name} toolId={tool.id} fallbackIcon={toolIcon(tool)} className="size-9 [&_svg]:size-[17px]" />
                 </span>
                 <strong className="tile-title">{tool.name}</strong>
                 <span className="line-clamp-2 text-sm text-muted-foreground">{tool.description}</span>
