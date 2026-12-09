@@ -111,16 +111,21 @@ test("Cmd+O opens a chooser on file tools but not on text-only tools", async ({ 
   if (chooser) await chooser.setFiles({ name: "resize.txt", mimeType: "text/plain", buffer: Buffer.from("unused") });
 });
 
-test("Shift+? opens the shortcut dialog and Escape closes it", async ({ page }) => {
-  const watch = await gotoClean(page, "/");
-  await page.keyboard.press("Shift+Slash");
-  const dialog = page.getByRole("dialog", { name: /keyboard shortcuts/i });
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("⌘K");
-  await page.keyboard.press("Escape");
-  await expect(dialog).toHaveCount(0);
-  expectClean(watch, "shortcut dialog");
-});
+for (const [platform, modifier] of [["MacIntel", "⌘"], ["Linux x86_64", "Ctrl"]]) {
+  test(`Shift+? shows the ${platform} palette shortcut and Escape closes help`, async ({ page }) => {
+    await page.addInitScript((value) => Object.defineProperty(navigator, "platform", { get: () => value }), platform);
+    const watch = await gotoClean(page, "/");
+    await page.keyboard.press("Shift+Slash");
+    const dialog = page.getByRole("dialog", { name: /keyboard shortcuts/i });
+    await expect(dialog).toBeVisible();
+    const paletteRow = dialog.locator(".shortcut-row").filter({ hasText: "Open the command palette" })
+      .filter({ has: page.locator("kbd", { hasText: /^K$/ }) });
+    await expect(paletteRow.locator("kbd")).toHaveText([modifier, "K"]);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    expectClean(watch, "shortcut dialog");
+  });
+}
 
 test("favorites and recent tools persist across reload", async ({ page }) => {
   const watch = await gotoClean(page, "/tools/json-studio/");
