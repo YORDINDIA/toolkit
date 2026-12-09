@@ -6,6 +6,8 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { loadRegistry } from "./validate-catalog.mjs";
 
+import { guideMarkup } from "../src/core/tool-guides.mjs";
+
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("index.html", DIST);
 const SITE_URL = (process.env.SITE_URL || "https://toolkit.love").replace(/\/+$/, "");
@@ -91,7 +93,7 @@ function metaFor(route, registry) {
 function rewriteHtml(template, routePath, locale, meta, { indexable = true } = {}) {
   // The generator also writes dist/index.html. Strip generated metadata when
   // that file is reused as the template, rather than appending a second set.
-  let html = template.replace(/^[ \t]*<(?:link rel="canonical"|link rel="alternate" hreflang=|meta property="og:)[^\n]*>\r?\n/gm, "");
+  let html = template.replace(/(<div id="tool-guide">)[\s\S]*?<\/div>/, "$1</div>").replace(/^[ \t]*<(?:link rel="canonical"|link rel="alternate" hreflang=|meta property="og:)[^\n]*>\r?\n/gm, "");
 
   // Point built asset and public paths at the site root so they resolve at every depth.
   // This runs before metadata is injected so absolute canonical URLs are untouched.
@@ -186,7 +188,7 @@ async function main() {
           : route.kind === "tool" ? `/tools/${route.id}/`
             : `/${route.id}/`;
       const fullPath = localePath(locale, routePath);
-      const html = rewriteHtml(template, routePath, locale, metaFor(route, registry));
+      const html = rewriteHtml(template, routePath, locale, metaFor(route, registry)).replace('<div id="tool-guide"></div>', () => '<div id="tool-guide">' + guideMarkup(locale, route.kind, route.id, BASE_PATH) + '</div>');
       if (!dryRun) {
         const target = new URL(fileUrl(fullPath), DIST);
         await mkdir(new URL("./", target), { recursive: true });
