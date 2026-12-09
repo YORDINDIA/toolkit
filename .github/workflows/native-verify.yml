@@ -61,7 +61,20 @@ jobs:
             simulator="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime, devices in sorted(data.items(),reverse=True) if ".iOS-" in runtime for device in devices if device["name"].startswith("iPhone")))')"
             destination="platform=iOS Simulator,id=$simulator"
           fi
-          xcodebuild test -scheme "ToolKit-$PLATFORM" -destination "$destination" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+          xcodebuild test -scheme "ToolKit-$PLATFORM" -destination "$destination" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            -resultBundlePath "$RUNNER_TEMP/toolkit-$PLATFORM.xcresult"
+          mkdir -p "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots"
+          xcrun xcresulttool export attachments \
+            --path "$RUNNER_TEMP/toolkit-$PLATFORM.xcresult" \
+            --output-path "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots"
+          find "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots" -name '*.png' -print | grep .
+      - name: Upload native Apple screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-${{ matrix.platform }}-screenshots
+          path: ${{ runner.temp }}/toolkit-${{ matrix.platform }}-screenshots
+          if-no-files-found: error
 
   android:
     # This image includes the Android SDK and emulator support. ubuntu-latest
@@ -100,19 +113,68 @@ jobs:
             exit 1
           fi
           sudo chmod a+rw /dev/kvm
-          sdkmanager "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
-          printf 'no\n' | avdmanager create avd --name toolkit-ci --package "system-images;android-35;google_apis;x86_64" --force
-          "$ANDROID_HOME/emulator/emulator" -avd toolkit-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect >"$RUNNER_TEMP/toolkit-emulator.log" 2>&1 &
-          emulator_pid=$!
-          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          # No app flow depends on Google Play services. Use the standard image
+          # and a fixed serial so a stray adb transport cannot satisfy this gate.
+          image="system-images;android-35;default;x86_64"
+          sdkmanager "emulator" "platform-tools" "$image"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/toolkit-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --name toolkit-ci --package "$image" --device pixel_6 --force
           adb_bin="$ANDROID_HOME/platform-tools/adb"
-          timeout 300 "$adb_bin" wait-for-device
-          for _ in {1..120}; do
-            [[ "$("$adb_bin" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]] && break
-            sleep 2
+          emulator="$ANDROID_HOME/emulator/emulator"
+          export ANDROID_SERIAL=emulator-5554
+          "$adb_bin" start-server
+          "$emulator" -accel-check
+          "$emulator" -version
+          "$emulator" -avd toolkit-ci -port 5554 -accel on -no-window -no-audio \
+            -no-snapshot -no-boot-anim -no-metrics -gpu swiftshader >"$RUNNER_TEMP/toolkit-emulator.log" 2>&1 &
+          emulator_pid=$!
+          cleanup() {
+            local status=$?
+            if (( status != 0 )); then
+              timeout 10 "$adb_bin" devices -l || true
+              tail -n 160 "$RUNNER_TEMP/toolkit-emulator.log" || true
+            fi
+            kill "$emulator_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          deadline=$((SECONDS + 360))
+          booted=false
+          while (( SECONDS < deadline )); do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then
+              echo "::error::Android emulator exited before boot"
+              exit 1
+            fi
+            if [[ "$(timeout 8 "$adb_bin" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+              booted=true
+              break
+            fi
+            sleep 3
           done
-          [[ "$("$adb_bin" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
+          if [[ "$booted" != true ]]; then
+            echo "::error::Android emulator did not boot within six minutes"
+            exit 1
+          fi
           "$adb_bin" shell input keyevent 82
           "$adb_bin" shell svc wifi disable
           "$adb_bin" shell svc data disable
           ./gradlew --no-daemon connectedDebugAndroidTest
+          mkdir -p "$RUNNER_TEMP/toolkit-android-screenshots"
+          for name in 01-catalog 02-editor 03-validation 04-result; do
+            output="$RUNNER_TEMP/toolkit-android-screenshots/$name.png"
+            "$adb_bin" exec-out run-as dev.yord.toolkit cat "files/$name.png" >"$output"
+            test "$(od -An -tx1 -N8 "$output" | tr -d ' \n')" = '89504e470d0a1a0a'
+          done
+      - name: Upload native Android screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-Android-screenshots
+          path: ${{ runner.temp }}/toolkit-android-screenshots
+          if-no-files-found: error
+      - name: Preserve emulator diagnostics after a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-android-emulator-log
+          path: ${{ runner.temp }}/toolkit-emulator.log
+          if-no-files-found: ignore

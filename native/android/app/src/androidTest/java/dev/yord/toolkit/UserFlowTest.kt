@@ -1,7 +1,10 @@
 package dev.yord.toolkit
 
+import android.graphics.Bitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
 import org.junit.Rule
 import org.junit.Test
 
@@ -9,17 +12,34 @@ class UserFlowTest {
     @get:Rule val app = createAndroidComposeRule<MainActivity>()
 
     @Test fun searchRunRecoverAndReturn() {
+        screenshot("01-catalog")
         app.onNodeWithTag("catalog-query").performTextInput("decoder")
         app.onNodeWithText("URL Decoder").performClick()
+        screenshot("02-editor")
         app.onNodeWithTag("tool-source").performTextInput("bad%")
         app.onNodeWithText("Run tool").performClick()
         app.waitUntil { app.onAllNodesWithText("Invalid percent-encoding.").fetchSemanticsNodes().isNotEmpty() }
+        screenshot("03-validation")
         app.onNodeWithTag("tool-source").performTextReplacement("a+b%20c")
         app.onNodeWithText("Run tool").performClick()
         app.waitUntil { app.onAllNodesWithText("a+b c").fetchSemanticsNodes().isNotEmpty() }
+        screenshot("04-result")
         app.onNodeWithText("Save text file").assertExists()
         app.onNodeWithText("Back to tools").performClick()
         app.onNodeWithText("URL Decoder").assertExists()
         app.onNodeWithText("Character Counter").assertDoesNotExist()
+    }
+
+    private fun screenshot(name: String) {
+        app.waitForIdle()
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val bitmap = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+        try {
+            File(instrumentation.targetContext.filesDir, "$name.png").outputStream().use {
+                check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+        } finally {
+            bitmap.recycle()
+        }
     }
 }

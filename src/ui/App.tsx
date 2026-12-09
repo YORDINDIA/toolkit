@@ -1,4 +1,5 @@
-import { Component, useCallback, useEffect, useMemo, useRef, useState, type ErrorInfo, type ReactNode } from "react";
+import { guideMarkup } from "../core/tool-guides.mjs";
+import { Component, useCallback, useEffect, useMemo, useLayoutEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { RotateCcw, UploadCloud, X } from "lucide-react";
 import { DEFAULT_PREFERENCES, type CategoryId, type Preferences, type RecentFileRecord } from "../core/types";
 import { parsePath, navigate as routeNavigate, type Locale, type ParsedLocation } from "../core/routes";
@@ -77,6 +78,16 @@ export default function App() {
   const [systemDark, setSystemDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   const locale = location.locale;
+  const routeKind = location.route.kind;
+  const routeId = "id" in location.route ? location.route.id : undefined;
+  // The visible guide is outside the React root: do not remove it during core startup.
+  // SPA navigation must still replace or clear it before the next paint.
+  useLayoutEffect(() => {
+    const host = document.getElementById("tool-guide");
+    if (!host) return;
+    const markup = guideMarkup(locale, routeKind, routeId, import.meta.env.BASE_URL);
+    if (host.innerHTML !== markup) host.innerHTML = markup;
+  }, [locale, routeKind, routeId]);
   const effectiveTheme: "light" | "dark" = prefs.theme === "system" ? (systemDark ? "dark" : "light") : prefs.theme;
 
   useEffect(() => {
