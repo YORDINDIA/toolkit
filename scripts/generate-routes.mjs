@@ -89,7 +89,9 @@ function metaFor(route, registry) {
 }
 
 function rewriteHtml(template, routePath, locale, meta, { indexable = true } = {}) {
-  let html = template;
+  // The generator also writes dist/index.html. Strip generated metadata when
+  // that file is reused as the template, rather than appending a second set.
+  let html = template.replace(/^[ \t]*<(?:link rel="canonical"|link rel="alternate" hreflang=|meta property="og:)[^\n]*>\r?\n/gm, "");
 
   // Point built asset and public paths at the site root so they resolve at every depth.
   // This runs before metadata is injected so absolute canonical URLs are untouched.
@@ -116,9 +118,9 @@ function rewriteHtml(template, routePath, locale, meta, { indexable = true } = {
 
   if (!indexable) return html.replace("</head>", "  <meta name=\"robots\" content=\"noindex\" />\n  </head>");
 
-  const canonical = `${SITE_ROOT}${publicUrl(routePath)}`;
+  const canonical = `${SITE_ROOT}${publicUrl(localePath(locale, routePath))}`;
   const alternates = LOCALES.map((loc) => `<link rel="alternate" hreflang="${loc}" href="${SITE_ROOT}${publicUrl(localePath(loc, routePath))}" />`);
-  alternates.push(`<link rel="alternate" hreflang="x-default" href="${canonical}" />`);
+  alternates.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ROOT}${publicUrl(localePath("en", routePath))}" />`);
   const og = [
     `<meta property="og:type" content="${meta.type}" />`,
     `<meta property="og:site_name" content="ToolKit" />`,
@@ -154,8 +156,8 @@ async function injectServiceWorkerPrecache(routePaths = []) {
     ...assets.sort().map(publicUrl), ...art.sort().map(publicUrl),
     ...routePaths.map((path) => (path === "/" ? "./" : publicUrl(path.replace(/\/*$/, "/")))),
   ])].filter((path) => !path.includes("/icons/"));
-  // Vite copies public/sw.js fresh on every build, so there is no previous injection to strip.
-  await writeFile(swFile, `self.__PRECACHE__ = ${JSON.stringify(precache)};\n${source}`, "utf8");
+  const worker = source.replace(/^(?:self\.__PRECACHE__ = \[[^\n]*\];\r?\n)+/, "");
+  await writeFile(swFile, `self.__PRECACHE__ = ${JSON.stringify(precache)};\n${worker}`, "utf8");
   console.log(`Service worker precache: ${precache.length} same-origin entries.`);
 }
 
@@ -184,13 +186,13 @@ async function main() {
           : route.kind === "tool" ? `/tools/${route.id}/`
             : `/${route.id}/`;
       const fullPath = localePath(locale, routePath);
-      const html = rewriteHtml(template, fullPath, locale, metaFor(route, registry));
+      const html = rewriteHtml(template, routePath, locale, metaFor(route, registry));
       if (!dryRun) {
         const target = new URL(fileUrl(fullPath), DIST);
         await mkdir(new URL("./", target), { recursive: true });
         await writeFile(target, html, "utf8");
       }
-      if (fullPath === "/zh/tools/word-counter/") sample = html;
+      if (locale === "zh" && route.id === "word-counter") sample = html;
       sitemap.push(fullPath);
       routePaths.push(fullPath);
       written++;
@@ -206,14 +208,20 @@ async function main() {
     await writeFile(new URL("sitemap.xml", DIST), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, "utf8");
     await writeFile(new URL("robots.txt", DIST), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ROOT}${publicUrl("/sitemap.xml")}\n`, "utf8");
   }
-  if (dryRun && sample) {
-    for (const expected of [
-      '<html lang="zh" dir="ltr">', "<title>Word Counter", 'rel="canonical" href="https://toolkit.love/zh/tools/word-counter/"',
-      'hreflang="ar" href="https://toolkit.love/ar/tools/word-counter/"', 'hreflang="x-default"',
-      'src="/assets/index-', 'name="description"',
-    ]) {
-      if (!sample.includes(expected)) throw new Error(`Dry-run HTML missing: ${expected}`);
-    }
+  if (!sample) throw new Error("Missing localized word-counter route");
+  if ((sample.match(/rel="canonical"/g) ?? []).length !== 1 ||
+      (sample.match(/rel="alternate" hreflang=/g) ?? []).length !== LOCALES.length + 1) {
+    throw new Error("Generated HTML must have a single set of locale links");
+  }
+  // Check the generated head rather than the pristine source template, on every build.
+  for (const expected of [
+    '<html lang="zh" dir="ltr">', "<title>Word Counter",
+    `rel="canonical" href="${SITE_ROOT}${publicUrl("/zh/tools/word-counter")}"`,
+    ...LOCALES.map((lang) => `hreflang="${lang}" href="${SITE_ROOT}${publicUrl(localePath(lang, "/tools/word-counter"))}"`),
+    `hreflang="x-default" href="${SITE_ROOT}${publicUrl("/tools/word-counter")}"`,
+    'name="description"',
+  ]) {
+    if (!sample.includes(expected)) throw new Error(`Generated HTML missing: ${expected}`);
   }
   console.log(`${dryRun ? "Dry-run" : "Generated"} ${written} static pages, sitemap.xml (${sitemap.length} URLs), robots.txt.`);
   console.log(`Site URL: ${SITE_URL}. Locales: ${LOCALES.join(", ")}.`);
