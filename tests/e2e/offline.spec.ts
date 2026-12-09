@@ -8,7 +8,7 @@ async function waitForPrecache(page: import("@playwright/test").Page) {
       if (!("serviceWorker" in navigator)) return -1;
       await navigator.serviceWorker.ready;
       const keys = await caches.keys();
-      const key = keys.find((name) => name.startsWith("local-kit-v"));
+      const key = keys.find((name) => name.startsWith("toolkit-v"));
       if (!key) return -1;
       return (await (await caches.open(key)).keys()).length;
     }),
@@ -27,11 +27,11 @@ test("service worker precaches the built manifest", async ({ page }) => {
   await waitForPrecache(page);
   const detail = await page.evaluate(async () => {
     const keys = await caches.keys();
-    const key = keys.find((name) => name.startsWith("local-kit-v")) ?? "";
+    const key = keys.find((name) => name.startsWith("toolkit-v")) ?? "";
     const entries = (await (await caches.open(key)).keys()).map((request) => new URL(request.url).pathname);
     return { key, total: entries.length, assets: entries.filter((path) => path.startsWith("/assets/")).length, art: entries.filter((path) => path.startsWith("/art/")).length };
   });
-  expect(detail.key).toMatch(/^local-kit-v/);
+  expect(detail.key).toMatch(/^toolkit-v/);
   expect(detail.total, JSON.stringify(detail)).toBeGreaterThanOrEqual(560);
   expect(detail.assets, JSON.stringify(detail)).toBeGreaterThan(500);
   expect(detail.art, JSON.stringify(detail)).toBeGreaterThan(10);
@@ -70,5 +70,35 @@ test("offline tool reload works when that tool route was the last online navigat
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator('[data-qa="app-shell"]')).toBeVisible({ timeout: 15000 });
   await expect(page.locator("h1").first()).toBeVisible();
+  await context.setOffline(false);
+});
+
+test("offline reload serves tool icons from the runtime icon cache", async ({ page, context }) => {
+  test.setTimeout(180000);
+  await waitForPrecache(page);
+  await page.goto("/images/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("h1").first()).toBeVisible();
+  const icons = page.locator('img[src*="/icons/"]');
+  await icons.first().scrollIntoViewIfNeeded();
+  await expect.poll(
+    () => page.evaluate(async () => {
+      const keys = await caches.keys();
+      const key = keys.find((name) => name.startsWith("toolkit-icons-"));
+      if (!key) return 0;
+      const entries = await (await caches.open(key)).keys();
+      return entries.filter((request) => new URL(request.url).pathname.includes("/icons/")).length;
+    }),
+    { timeout: 60000, intervals: [500, 1000] },
+  ).toBeGreaterThan(0);
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator('[data-qa="app-shell"]')).toBeVisible({ timeout: 15000 });
+  await expect.poll(async () => icons.count(), { timeout: 15000 }).toBeGreaterThan(0);
+  await icons.first().scrollIntoViewIfNeeded();
+  await expect.poll(
+    () => icons.first().evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0),
+    { timeout: 15000 },
+  ).toBe(true);
   await context.setOffline(false);
 });

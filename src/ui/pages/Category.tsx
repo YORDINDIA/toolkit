@@ -7,6 +7,8 @@ import { useApp } from "../lib/context";
 import { sortDirectory, type DirectorySort } from "../lib/categorySort";
 import { toolIcon } from "../lib/categoryMeta";
 import { AccentHeading, CoverArt, EmptyState, kindLabel, SectionHead, ToolRow } from "../components/Primitives";
+import { cn } from "../../lib/utils";
+import { asset } from "../../core/routes";
 
 const SORTS: Array<{ id: DirectorySort; key: string }> = [
   { id: "recommended", key: "category.sort.recommended" },
@@ -40,28 +42,32 @@ export function CategoryPage({ id }: { id: CategoryId }) {
 
   return (
     <>
-      <section className="category-hero card" style={{ "--tint": meta?.tint, "--accent": meta?.accent } as CSSProperties}>
-        <button className="back-link" onClick={() => navigate("/")}><ArrowLeft className="icon-flip" size={15} /> {t("category.allTools")}</button>
-        <div className="category-hero__grid">
-          <div>
-            <p className="micro eyebrow">{t("nav.categories")} / {String((meta?.index ?? 0) + 1).padStart(2, "0")}</p>
-            <AccentHeading as="h1">{t("category.toolsHeading", { label: meta?.label ?? id })}</AccentHeading>
-            <p className="lede">{meta?.description}</p>
-            <div className="category-hero__meta micro">
+      <section className="category-hero card mt-6 p-6 md:p-8" style={{ "--cat-tint": meta?.tint } as CSSProperties}>
+        <button className="link mb-6" onClick={() => navigate("/")}><ArrowLeft className="icon-flip" size={15} /> {t("category.allTools")}</button>
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div className="min-w-0 max-w-[62ch]">
+            <p className="micro flex items-center gap-3">{t("nav.categories")} / {String((meta?.index ?? 0) + 1).padStart(2, "0")}</p>
+            <AccentHeading as="h1" className="mt-3">{t("category.toolsHeading", { label: meta?.label ?? id })}</AccentHeading>
+            <p className="lede mt-3" style={{ color: "inherit", opacity: .8 }}>{meta?.description}</p>
+            <div className="micro mt-5 flex flex-wrap items-center gap-2.5">
               <span className="pulse-dot" />
               {t("category.localProcessing")}
               <span>·</span>
               {t("category.toolsInFolder", { count: tools.length })}
             </div>
           </div>
-          <CoverArt category={id} label={meta?.label ?? id} className="folder--large" />
+          <CoverArt category={id} label={meta?.label ?? id} className="size-20 rounded-xl md:hidden [&_svg]:size-10" />
+          <figure className="hidden w-[220px] shrink-0 md:block">
+            <img className="aspect-[4/3] w-full rounded-xl border border-border bg-card object-cover" src={asset(`/art/category-${id}.webp`)} alt="" width={1200} height={900} loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
 
       {tools.length === 0 ? (
-        <section className="section">
+        <section className="mt-14">
           <EmptyState
             heading
+            art
             icon={<Sparkles size={22} />}
             title={t("category.emptyTitle")}
             detail={t("category.emptyDetail")}
@@ -70,23 +76,28 @@ export function CategoryPage({ id }: { id: CategoryId }) {
         </section>
       ) : (
         <>
-          <section className="section">
+          <section className="mt-14">
             <SectionHead title={t("category.directoryTitle")} detail={t("category.directoryDetail", { count: tools.length })} />
-            <div className="directory card graph-paper">
-              <div className="directory__bar">
-                <label className="filter-input">
+            <div className="directory card overflow-hidden">
+              <div className="directory__bar flex flex-col gap-3 border-b border-border p-4 lg:flex-row lg:items-center">
+                <label className="filter-input flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-md border border-input bg-background px-3 shadow-sm focus-within:border-ring focus-within:ring-2 focus-within:ring-primary/30 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_input]:w-full [&_input]:bg-transparent [&_input]:outline-none">
                   <Search size={16} />
                   <span className="sr-only">{t("category.filter")}</span>
                   <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`${t("category.filterPlaceholder")} (${meta?.label ?? id})`} />
                 </label>
-                <div className="segmented" role="group" aria-label={t("category.sortLabel")}>
+                <div className="segmented flex gap-1 rounded-lg bg-muted p-1" role="group" aria-label={t("category.sortLabel")}>
                   {SORTS.map((option) => (
-                    <button key={option.id} className={sort === option.id ? "is-active" : ""} onClick={() => setSort(option.id)} aria-pressed={sort === option.id}>{t(option.key)}</button>
+                    <button
+                      key={option.id}
+                      className={cn("min-h-8 flex-1 whitespace-nowrap rounded-md px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground lg:flex-none", sort === option.id && "bg-card font-semibold text-foreground shadow-sm")}
+                      onClick={() => setSort(option.id)}
+                      aria-pressed={sort === option.id}
+                    >{t(option.key)}</button>
                   ))}
                 </div>
               </div>
-              <div className="directory__chips">
-                <span className="micro"><SlidersHorizontal size={12} /> {t("category.inputKind")}</span>
+              <div className="directory__chips flex flex-wrap items-center gap-2 border-b border-border px-4 py-3">
+                <span className="micro inline-flex items-center gap-1.5"><SlidersHorizontal size={12} /> {t("category.inputKind")}</span>
                 {shownKinds.map((value) => (
                   <button key={value} className="chip" aria-pressed={kind === value} onClick={() => setKind(value)}>
                     {value === "all" ? t("common.all") : kindLabel(value, t)}
@@ -110,20 +121,20 @@ export function CategoryPage({ id }: { id: CategoryId }) {
             </div>
           </section>
           {featured.length > 0 && (
-            <section className="section">
+            <section className="mt-14">
               <SectionHead title={t("category.featuredTitle")} detail={t("category.featuredDetail")} />
-              <div className="featured-grid">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {featured.map((tool, index) => <FeaturedCard key={tool.id} tool={tool} index={index} />)}
               </div>
             </section>
           )}
 
           {popular.length > 0 && (
-            <section className="section">
+            <section className="mt-14">
               <SectionHead title={t("category.popularTitle")} detail={t("category.popularDetail")} />
-              <div className="popular-links">
+              <div className="flex flex-wrap gap-2">
                 {popular.map((tool) => (
-                  <button key={tool.id} className="popular-link" onClick={() => openTool(tool.id)}>
+                  <button key={tool.id} className="popular-link inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-secondary" onClick={() => openTool(tool.id)}>
                     <span>{tool.name}</span><ArrowUpRight className="icon-flip" size={14} />
                   </button>
                 ))}
@@ -139,16 +150,15 @@ export function CategoryPage({ id }: { id: CategoryId }) {
 
 function FeaturedCard({ tool, index }: { tool: ToolSpec; index: number }) {
   const { openTool, t } = useApp();
-  const Icon = toolIcon(tool);
   return (
-    <button data-qa="card-lift" className="featured-card card card--lift is-featured" onClick={() => openTool(tool.id)}>
-      <span className="featured-card__top">
+    <button data-qa="card-lift" className="featured-card card card--lift group flex flex-col items-start gap-2 border-primary/30 p-5 text-start" onClick={() => openTool(tool.id)}>
+      <span className="flex w-full items-center justify-between">
         <span className="micro tnum">{String(index + 1).padStart(2, "0")}</span>
-        <span className="featured-card__mark"><Icon size={18} /></span>
+        <CoverArt category={tool.category} label={tool.name} toolId={tool.id} fallbackIcon={toolIcon(tool)} className="size-9 [&_svg]:size-[18px]" />
       </span>
       <strong className="tile-title">{tool.name}</strong>
-      <span className="muted">{tool.description}</span>
-      <span className="featured-card__foot micro">{t("action.open")} <ArrowUpRight className="icon-flip" size={12} /></span>
+      <span className="line-clamp-2 text-sm text-muted-foreground">{tool.description}</span>
+      <span className="micro mt-auto inline-flex items-center gap-1 pt-2">{t("action.open")} <ArrowUpRight className="icon-flip" size={12} /></span>
     </button>
   );
 }

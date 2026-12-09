@@ -1,7 +1,1 @@
-@import "./tokens.css";
-@import "./base.css";
-@import "./shell.css";
-@import "./home.css";
-@import "./category.css";
-@import "./workspace.css";
-@import "./pages.css";
+@import "./globals.css";

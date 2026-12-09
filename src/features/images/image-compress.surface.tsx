@@ -70,7 +70,7 @@ async function createSampleImage(): Promise<File> {
     ctx.fill();
     ctx.fillStyle = "#fcfbf8";
     ctx.font = "700 44px system-ui, sans-serif";
-    ctx.fillText("local.kit sample", 64, 540);
+    ctx.fillText("ToolKit sample", 64, 540);
   }
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not create sample image."))), "image/png");

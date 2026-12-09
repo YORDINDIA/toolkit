@@ -33,7 +33,7 @@ function PasswordGeneratorSurface({ t: translate, ...props }: FeatureSurfaceProp
   const strengthPct = Math.min(100, Math.max(8, Math.round((entropyBits / 128) * 100)));
   const strengthColor =
     entropyBits < 40 ? "var(--danger)"
-      : entropyBits < 60 ? "var(--accent)"
+      : entropyBits < 60 ? "var(--primary)"
         : entropyBits < 80 ? "var(--local)"
           : "var(--success)";
 

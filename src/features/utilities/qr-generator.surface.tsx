@@ -43,7 +43,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
 
   const [tab, setTab] = useState<ContentTab>(() => initialTab(spec.id, spec.preset?.kind));
   const [linkVal, setLinkVal] = useState("https://toolkit.love");
-  const [textVal, setTextVal] = useState("Hello from local.kit");
+  const [textVal, setTextVal] = useState("Hello from ToolKit");
   const [ssid, setSsid] = useState("Studio-WiFi");
   const [wifiPass, setWifiPass] = useState("");
   const [encryption, setEncryption] = useState("WPA");

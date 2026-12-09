@@ -126,7 +126,7 @@ export function SettingsPage() {
           <p className="lede">{t("pages.settingsLede")}</p>
         </div>
         <figure className="privacy-hero__art card graph-paper">
-          <img src={asset("/art/settings.webp")} alt={t("p5a.settingsArtAlt")} width={1152} height={864} decoding="async" />
+          <img src={asset("/art/settings.webp")} alt={t("p5a.settingsArtAlt")} width={1152} height={864} loading="lazy" decoding="async" />
         </figure>
       </section>
 
@@ -294,7 +294,7 @@ export function PrivacyPage() {
           </div>
         </div>
         <figure className="privacy-hero__art card graph-paper">
-          <img src={asset("/art/spot-privacy.webp")} alt="" width={1152} height={864} decoding="async" />
+          <img src={asset("/art/spot-privacy.webp")} alt="" width={1152} height={864} loading="lazy" decoding="async" />
         </figure>
       </section>
 
@@ -365,7 +365,7 @@ export function ContactPage() {
           </div>
         </div>
         <figure className="privacy-hero__art card graph-paper">
-          <img src={asset("/art/contact.webp")} alt={t("p5a.contactArtAlt")} width={1152} height={864} decoding="async" />
+          <img src={asset("/art/contact.webp")} alt={t("p5a.contactArtAlt")} width={1152} height={864} loading="lazy" decoding="async" />
         </figure>
       </section>
       <section className="section section--tight contact-grid">

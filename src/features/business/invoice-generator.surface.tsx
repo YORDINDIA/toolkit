@@ -60,7 +60,15 @@ function makeDefaultDraft(specId: string): InvoiceDraft {
 
 function loadSavedDraft(specId: string): InvoiceDraft {
   try {
-    const raw = localStorage.getItem(`lk:doc:${specId}`);
+    let raw = localStorage.getItem(`toolkit:doc:${specId}`);
+    if (!raw) {
+      // One-time migration from the lk:doc: draft prefix.
+      const legacy = localStorage.getItem(`lk:doc:${specId}`);
+      if (legacy) {
+        try { localStorage.setItem(`toolkit:doc:${specId}`, legacy); localStorage.removeItem(`lk:doc:${specId}`); } catch { /* quota */ }
+        raw = legacy;
+      }
+    }
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<InvoiceDraft>;
       if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
@@ -85,7 +93,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
   // Persist locally per tool id and keep ToolWorkspace options synchronized.
   useEffect(() => {
     try {
-      localStorage.setItem(`lk:doc:${spec.id}`, JSON.stringify(draft));
+      localStorage.setItem(`toolkit:doc:${spec.id}`, JSON.stringify(draft));
     } catch {
       /* ignore quota errors */
     }

@@ -140,7 +140,7 @@ export function UniversalDrop() {
           <div className="drop-target__head">
             <span className="drop-target__icon"><Upload size={22} /></span>
             {!hasInput && (
-              <img className="drop-target__spot" src={asset("/art/spot-drop.webp")} alt="" decoding="async" />
+              <img className="drop-target__spot" src={asset("/art/spot-drop.webp")} alt="" width={1152} height={864} loading="lazy" decoding="async" />
             )}
           </div>
           <strong>

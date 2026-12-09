@@ -17,4 +17,4 @@ set -a && . ./.env && set +a
 npx --yes wrangler@4.171.0 deploy
 ```
 
-Pushes to `main` also start the GitHub Pages workflow. Do not push to `main` without approval.
+Do not push to `main` without approval.

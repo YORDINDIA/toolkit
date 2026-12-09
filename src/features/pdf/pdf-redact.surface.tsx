@@ -248,7 +248,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
                           width: `${width}%`,
                           height: `${height}%`,
                           background: "rgba(17, 17, 17, 0.85)",
-                          border: "2px solid var(--accent)",
+                          border: "2px solid var(--primary)",
                           pointerEvents: "none",
                         }}
                       />
@@ -263,7 +263,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
                         width: `${Math.abs(dragBox.curX - dragBox.startX) * 100}%`,
                         height: `${Math.abs(dragBox.curY - dragBox.startY) * 100}%`,
                         background: "rgba(255, 90, 31, 0.3)",
-                        border: "2px dashed var(--accent)",
+                        border: "2px dashed var(--primary)",
                         pointerEvents: "none",
                       }}
                     />

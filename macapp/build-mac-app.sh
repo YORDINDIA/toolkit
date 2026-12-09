@@ -2,7 +2,7 @@
 set -euo pipefail
 
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
-app_name="Toolkit Love.app"
+app_name="ToolKit.app"
 app_dir="$project_root/dist-mac/$app_name"
 
 (cd "$project_root" && npm run build)
@@ -11,8 +11,9 @@ bin_dir="$(swift build --package-path "$project_root/macapp" -c release --show-b
 
 rm -rf "$project_root/dist-mac"
 mkdir -p "$app_dir/Contents/MacOS" "$app_dir/Contents/Resources"
-cp "$bin_dir/ToolkitLoveMac" "$app_dir/Contents/MacOS/ToolkitLoveMac"
+cp "$bin_dir/ToolKitMac" "$app_dir/Contents/MacOS/ToolKitMac"
 cp -R "$project_root/dist" "$app_dir/Contents/Resources/dist"
+cp "$project_root/macapp/AppIcon.icns" "$app_dir/Contents/Resources/AppIcon.icns"
 
 # The app copy does not report page views. Remove any Cloudflare Web Analytics script tag from its HTML.
 # The CSP meta tag also names the beacon host, so match script tags only.
@@ -31,15 +32,20 @@ cat > "$app_dir/Contents/Info.plist" <<'PLIST'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleDisplayName</key><string>Toolkit Love</string>
-  <key>CFBundleExecutable</key><string>ToolkitLoveMac</string>
+  <key>CFBundleDisplayName</key><string>ToolKit</string>
+  <key>CFBundleExecutable</key><string>ToolKitMac</string>
   <key>CFBundleIdentifier</key><string>love.toolkit.mac</string>
-  <key>CFBundleName</key><string>Toolkit Love</string>
+  <key>CFBundleName</key><string>ToolKit</string>
   <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>AppIcon.icns</string>
   <key>CFBundleVersion</key><string>1.0.0</string>
   <key>CFBundleShortVersionString</key><string>1.0.0</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSCameraUsageDescription</key><string>ToolKit uses the camera for local webcam tools.</string>
+  <key>NSMicrophoneUsageDescription</key><string>ToolKit uses the microphone for local dictation.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>ToolKit captures your screen only when you start a recording tool.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>ToolKit transcribes audio on this Mac.</string>
 </dict>
 </plist>
 PLIST

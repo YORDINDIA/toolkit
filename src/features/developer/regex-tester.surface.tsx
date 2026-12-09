@@ -20,7 +20,7 @@ const PATTERN_LIBRARY: PatternPreset[] = [
     name: "tool.regex.preset.email",
     pattern: "([\\p{L}\\p{N}._%+-]+)@([\\p{L}\\p{N}.-]+\\.\\p{L}{2,})",
     flags: "gu",
-    sample: "Contact ada@local.kit or support+urgent@example.co.uk for details.",
+    sample: "Contact ada@toolkit.love or support+urgent@example.co.uk for details.",
     description: "tool.regex.desc.email",
   },
   {
@@ -132,7 +132,7 @@ const ALL_FLAGS: Array<{ flag: string; label: string }> = [
 const DEFAULT_SAMPLE = {
   pattern: "([\\p{L}\\p{N}._%+-]+)@([\\p{L}\\p{N}.-]+\\.\\p{L}{2,})",
   flags: "gu",
-  text: "Team contacts:\n- Ada Lovelace <ada@local.kit>\n- Grace Hopper <grace@compiler.org>\n- Release bot <ci+builds@example.io>",
+  text: "Team contacts:\n- Ada Lovelace <ada@toolkit.love>\n- Grace Hopper <grace@compiler.org>\n- Release bot <ci+builds@example.io>",
 };
 
 const HIGHLIGHT_BG = [
@@ -141,7 +141,7 @@ const HIGHLIGHT_BG = [
   "var(--success-soft)",
 ];
 const HIGHLIGHT_BORDER = [
-  "var(--accent)",
+  "var(--primary)",
   "var(--local)",
   "var(--success)",
 ];

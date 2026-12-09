@@ -8,6 +8,7 @@ import {
   FileUp, FolderUp, Layers, LockKeyhole, Play, RotateCcw, Sparkles, Square, Upload, X,
 } from "lucide-react";
 import { runTool } from "../../core/runner";
+import { asset } from "../../core/routes";
 import { getSurface, surfaceManagesOptions, type FeatureSurface, type FeatureSurfaceProps, type ToolStatus } from "../../core/ui-contract";
 import type {
   ExportFormat, OptionSpec, PreviewKind, ToolResult, ToolSpec,
@@ -317,6 +318,9 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
             </div>
           </div>
           <div className="tool-hero__side">
+            <figure className="hidden w-[160px] shrink-0 lg:block">
+              <img className="aspect-[4/3] w-full rounded-lg border border-border bg-card object-cover" src={asset(`/art/category-${spec.category}.webp`)} alt="" width={1200} height={900} loading="lazy" decoding="async" />
+            </figure>
             <div className="tool-hero__actions">
               <button className={`btn btn--quiet${favorite ? " is-favorite" : ""}`} onClick={() => toggleFavorite(spec.id)} aria-pressed={favorite}>
                 {favorite ? <Check size={15} /> : <Sparkles size={15} />} {favorite ? t("tool.savedTool") : t("tool.saveTool")}
@@ -693,7 +697,7 @@ function OptionField({ option, value, set, accept, toolId, t }: { option: Option
       control = <button id={id} className={`toggle${value ? " is-on" : ""}`} role="switch" aria-checked={Boolean(value)} onClick={() => set(!value)}><span /></button>;
       break;
     case "color":
-      control = <div className="option-color"><input id={id} type="color" value={String(value ?? "#ff5a1f")} onChange={(event) => set(event.target.value)} /><span className="micro">{String(value ?? "#ff5a1f")}</span></div>;
+      control = <div className="option-color"><input id={id} type="color" value={String(value ?? "#80cd00")} onChange={(event) => set(event.target.value)} /><span className="micro">{String(value ?? "#80cd00")}</span></div>;
       break;
     case "multiselect": {
       const selected = Array.isArray(value) ? value as string[] : [];
@@ -811,7 +815,7 @@ function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }
   }
   if (kind === "color") {
     const color = typeof result.preview?.data === "string" ? result.preview.data : text.trim();
-    return <div className="preview preview--color"><span className="color-swatch" style={{ background: /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#ff5a1f" }} /><code>{color || t("tool.preview.noColor")}</code></div>;
+    return <div className="preview preview--color"><span className="color-swatch" style={{ background: /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#80cd00" }} /><code>{color || t("tool.preview.noColor")}</code></div>;
   }
   if (kind === "audio" || kind === "video") {
     const url = urls.find((entry) => entry.type.startsWith(kind));

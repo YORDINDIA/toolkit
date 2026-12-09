@@ -6,7 +6,7 @@ The latest commit on `main` is supported.
 
 ## Privacy model
 
-local.kit has no server component. Files are read by the browser tab and processed in memory or in a Web Worker. The service worker caches same-origin static assets only. IndexedDB stores preferences and optional local metadata; file contents are never stored unless the user enables "Keep copies of recent files".
+ToolKit has no server component. Files are read by the browser tab and processed in memory or in a Web Worker. The service worker caches same-origin static assets only. IndexedDB stores preferences and optional local metadata; file contents are never stored unless the user enables "Keep copies of recent files".
 
 The HTTP Client tool generates request code. It does not send a request. This keeps the no-upload guarantee absolute.
 

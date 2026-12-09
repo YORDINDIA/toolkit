@@ -115,7 +115,7 @@ test.describe("document title follows client-side navigation", () => {
     await openHome(page);
     await enterUnknownPathInApp(page, "/this-route-does-not-exist/");
     await expect(page.locator("h1")).toHaveText("Page not found");
-    expect(notFoundBuildTitle()).toBe("Page not found — local.kit");
+    expect(notFoundBuildTitle()).toBe("Page not found — ToolKit");
     await expectDocumentTitle(page, notFoundBuildTitle());
   });
 

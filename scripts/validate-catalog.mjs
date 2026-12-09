@@ -3,7 +3,7 @@
 // Regenerate: node scripts/validate-catalog.mjs --generate
 // The registry is the single source of truth for feature impl ids.
 
-import { readFile, writeFile, readdir } from "node:fs/promises";
+import { readFile, writeFile, readdir, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const REGISTRY_URL = new URL("../src/core/registry.ts", import.meta.url);
@@ -591,7 +591,7 @@ const OPTIONS = {
     { key: "markup", label: "Sample HTML (CSS playground)", type: "textarea", default: "<h1>Hello</h1><p>Style this text.</p>" },
   ],
   codeImage: [
-    { key: "code", label: "Code or text", type: "textarea", default: "const greeting = 'Hello, local.kit!';\nconsole.log(greeting);", placeholder: "Paste code or text to render" },
+    { key: "code", label: "Code or text", type: "textarea", default: "const greeting = 'Hello, ToolKit!';\nconsole.log(greeting);", placeholder: "Paste code or text to render" },
     { key: "title", label: "Title", type: "text", default: "", placeholder: "Optional title" },
     { key: "width", label: "Width (px)", type: "number", default: 900, min: 320, max: 4096 },
     { key: "height", label: "Height (px)", type: "number", default: 480, min: 200, max: 4096 },
@@ -601,7 +601,7 @@ const OPTIONS = {
     { key: "accent", label: "Accent bar", type: "color", default: "#ff8a5b" },
   ],
   ogImage: [
-    { key: "title", label: "Title", type: "text", default: "local.kit", placeholder: "Open Graph title" },
+    { key: "title", label: "Title", type: "text", default: "ToolKit", placeholder: "Open Graph title" },
     { key: "code", label: "Subtitle or description", type: "textarea", default: "Free, private browser tools. Your files stay on your device.", placeholder: "Card body text" },
     { key: "width", label: "Width (px)", type: "number", default: 1200, min: 320, max: 4096 },
     { key: "height", label: "Height (px)", type: "number", default: 630, min: 200, max: 4096 },
@@ -2449,6 +2449,117 @@ export async function validate() {
   if (featureFiles.length) {
     const present = new Set(featureFiles);
     for (const id of implIds) if (!present.has(id)) warnings.push(`Missing feature module for impl: ${id}`);
+  }
+
+  // Icon completeness gate: every tool needs public/icons/<id>.webp, unless
+  // its id is listed in scripts/icon-fallbacks.json (lucide tile fallback).
+  const ICONS_DIR_URL = new URL("../public/icons/", import.meta.url);
+  let iconFiles = new Set();
+  try {
+    iconFiles = new Set(await readdir(ICONS_DIR_URL));
+  } catch {
+    iconFiles = new Set();
+  }
+  let iconFallbacks = new Set();
+  try {
+    const parsed = JSON.parse(await readFile(new URL("./icon-fallbacks.json", import.meta.url), "utf8"));
+    if (!Array.isArray(parsed)) {
+      check(false, "scripts/icon-fallbacks.json is unreadable or not a JSON array: expected a JSON array of tool id strings", errors);
+    } else if (parsed.some((id) => typeof id !== "string")) {
+      check(false, "scripts/icon-fallbacks.json is unreadable or not a JSON array: every entry must be a tool id string", errors);
+      iconFallbacks = new Set(parsed.filter((id) => typeof id === "string"));
+    } else {
+      iconFallbacks = new Set(parsed);
+    }
+  } catch (err) {
+    check(false, `scripts/icon-fallbacks.json is unreadable or not a JSON array: ${err?.message ?? err}`, errors);
+    iconFallbacks = new Set();
+  }
+  for (const id of iconFallbacks) check(ids.has(id), `Unknown tool id in scripts/icon-fallbacks.json: ${id}`, errors);
+  const missingIcons = TOOLS.map((t) => t.id).filter((id) => !iconFiles.has(`${id}.webp`) && !iconFallbacks.has(id));
+  check(
+    missingIcons.length === 0,
+    `Missing generated icons: ${missingIcons.length} of ${TOOLS.length} tools lack public/icons/<id>.webp and are not in scripts/icon-fallbacks.json (first missing: ${missingIcons.slice(0, 10).join(", ")})`,
+    errors,
+  );
+
+  // A fallback id must not also have an icon file: the UI never requests it.
+  for (const id of iconFallbacks) {
+    check(!iconFiles.has(`${id}.webp`), `Fallback tool has an icon file; remove it from scripts/icon-fallbacks.json or delete the file: ${id}`, errors);
+  }
+
+  // Orphan files: every file in public/icons/ must be <registry-id>.webp.
+  for (const file of [...iconFiles].sort()) {
+    if (!file.endsWith(".webp")) {
+      check(false, `Unexpected non-WebP file in public/icons/: ${file}`, errors);
+    } else {
+      check(ids.has(file.slice(0, -".webp".length)), `Orphan icon file in public/icons/ (id is not a registry tool): ${file}`, errors);
+    }
+  }
+
+  // Every present icon must be non-empty WebP (RIFF....WEBP magic).
+  for (const t of TOOLS) {
+    const file = `${t.id}.webp`;
+    if (!iconFiles.has(file)) continue;
+    const url = new URL(file, ICONS_DIR_URL);
+    let size = 0;
+    try {
+      size = (await stat(url)).size;
+    } catch {
+      size = 0;
+    }
+    check(size > 0, `Icon file is empty or unreadable: public/icons/${file}`, errors);
+    if (size > 0) {
+      const bytes = await readFile(url);
+      const isWebp = bytes.length >= 12
+        && bytes.toString("ascii", 0, 4) === "RIFF"
+        && bytes.toString("ascii", 8, 12) === "WEBP";
+      check(isWebp, `Icon file is not WebP (bad RIFF/WEBP magic): public/icons/${file}`, errors);
+    }
+  }
+
+  // Manifest sync: scripts/icon-manifest.json ids, names, and categories must
+  // equal the registry values (subjects are not checked here).
+  {
+    const mismatches = [];
+    let manifest = null;
+    try {
+      manifest = JSON.parse(await readFile(new URL("./icon-manifest.json", import.meta.url), "utf8"));
+    } catch (err) {
+      check(false, `scripts/icon-manifest.json is unreadable or not valid JSON: ${err?.message ?? err}`, errors);
+    }
+    if (manifest !== null && !Array.isArray(manifest)) {
+      check(false, "scripts/icon-manifest.json is not a JSON array", errors);
+      manifest = null;
+    }
+    if (Array.isArray(manifest)) {
+      const byId = new Map(TOOLS.map((t) => [t.id, t]));
+      const seen = new Set();
+      for (const entry of manifest) {
+        const mid = entry?.id;
+        if (typeof mid !== "string") {
+          mismatches.push(`non-string manifest id: ${JSON.stringify(mid)}`);
+          continue;
+        }
+        if (seen.has(mid)) mismatches.push(`duplicate manifest id: ${mid}`);
+        seen.add(mid);
+        const tool = byId.get(mid);
+        if (!tool) {
+          mismatches.push(`manifest id not in registry: ${mid}`);
+          continue;
+        }
+        if (entry.name !== tool.name) mismatches.push(`${mid}: manifest name ${JSON.stringify(entry.name)} != registry ${JSON.stringify(tool.name)}`);
+        if (entry.category !== tool.category) mismatches.push(`${mid}: manifest category ${JSON.stringify(entry.category)} != registry ${JSON.stringify(tool.category)}`);
+      }
+      for (const t of TOOLS) {
+        if (!seen.has(t.id)) mismatches.push(`registry id missing from manifest: ${t.id}`);
+      }
+      check(
+        mismatches.length === 0,
+        `scripts/icon-manifest.json out of sync with registry (${mismatches.length} mismatch(es)): ${mismatches.slice(0, 10).join("; ")}${mismatches.length > 10 ? "; ..." : ""}`,
+        errors,
+      );
+    }
   }
 
   const counts = {};

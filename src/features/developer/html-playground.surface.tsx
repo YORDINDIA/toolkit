@@ -15,7 +15,7 @@ const SAMPLE_HTML = `<style>
 </style>
 <div class="card">
   <span class="badge">Local Sandbox</span>
-  <h1>Hello from local.kit</h1>
+  <h1>Hello from ToolKit</h1>
   <p>Edit this HTML and CSS on the left to preview safely inside a locked-down iframe.</p>
 </div>`;
 

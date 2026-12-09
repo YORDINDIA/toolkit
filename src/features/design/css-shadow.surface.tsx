@@ -359,7 +359,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
               </div>
             )}
             {mode === "border-radius" && (
-              <div style={{ width: 180, height: 120, background: "var(--accent)", color: "#1d1c1a", display: "grid", placeItems: "center", fontWeight: 700, borderRadius: borderRadius(corners, corners.unit) }}>
+              <div style={{ width: 180, height: 120, background: "var(--primary)", color: "#1d1c1a", display: "grid", placeItems: "center", fontWeight: 700, borderRadius: borderRadius(corners, corners.unit) }}>
                 {t("tool.css.radius")}
               </div>
             )}
@@ -455,7 +455,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                 style={{
                   width: 170,
                   height: 170,
-                  background: "linear-gradient(135deg, var(--accent), var(--local))",
+                  background: "linear-gradient(135deg, var(--primary), var(--local))",
                   borderRadius: blobCss(blobOpts.seed, blobOpts.points).split("\n")[0].replace("border-radius:", "").replace(";", "").trim(),
                 }}
               />

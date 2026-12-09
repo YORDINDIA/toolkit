@@ -15,24 +15,24 @@ const PAGE_TITLES: Record<PageId, string> = {
 };
 
 /** Title for unknown routes and unknown tool slugs. It is the same in every locale. */
-export const NOT_FOUND_TITLE = "Page not found — local.kit";
+export const NOT_FOUND_TITLE = "Page not found — ToolKit";
 
 function baseTitle(route: Route): string | null {
   switch (route.kind) {
     case "home":
-      return `local.kit — ${TOOLS.length} tools that run in your browser`;
+      return `ToolKit — ${TOOLS.length} tools that run in your browser`;
     case "category": {
       const meta = CATEGORY_META.find((entry) => entry.id === route.id);
-      return meta ? `${meta.label} tools (${meta.count}) — local.kit` : null;
+      return meta ? `${meta.label} tools (${meta.count}) — ToolKit` : null;
     }
     case "tool": {
       const tool = findTool(route.id);
       if (!tool) return null;
       const category = CATEGORY_META.find((entry) => entry.id === tool.category)?.label ?? "Tools";
-      return `${tool.name} — ${category} tool | local.kit`;
+      return `${tool.name} — ${category} tool | ToolKit`;
     }
     case "page":
-      return `${PAGE_TITLES[route.id]} — local.kit`;
+      return `${PAGE_TITLES[route.id]} — ToolKit`;
     case "notfound":
       return null;
   }

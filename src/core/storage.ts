@@ -1,4 +1,6 @@
 // Local persistence. IndexedDB `everything-local` v3 with an in-memory fallback.
+// The database name is intentionally kept unchanged through the ToolKit rename:
+// renaming it would orphan existing preferences, favorites, recents, and projects.
 // File contents are never stored. Only metadata (names, sizes, times, tool ids, thumbnails) is kept.
 
 import { DEFAULT_PREFERENCES, type Preferences, type RecentFileRecord } from "./types";
@@ -678,12 +680,12 @@ export async function eraseAllLocalData(): Promise<boolean> {
   return cleared;
 }
 
-/** Remove invoice drafts (lk:doc:*) from localStorage. Returns false when a removal throws. */
+/** Remove invoice drafts (toolkit:doc:* and legacy lk:doc:*) from localStorage. Returns false when a removal throws. */
 function eraseInvoiceDrafts(): boolean {
   if (typeof localStorage === "undefined") return true;
   let keys: string[];
   try {
-    keys = Object.keys(localStorage).filter((key) => key.startsWith("lk:doc:"));
+    keys = Object.keys(localStorage).filter((key) => key.startsWith("toolkit:doc:") || key.startsWith("lk:doc:"));
   } catch {
     return false;
   }

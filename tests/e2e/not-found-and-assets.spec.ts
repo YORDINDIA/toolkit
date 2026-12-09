@@ -11,7 +11,7 @@ test.describe("not-found view", () => {
     await page.goto(UNKNOWN_ROUTE, { waitUntil: "domcontentloaded" });
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toHaveText("Page not found");
-    await expect(page).toHaveTitle("Page not found — local.kit");
+    await expect(page).toHaveTitle("Page not found — ToolKit");
     await expect(page.locator("main")).toHaveCount(1);
     const art = page.locator('main img[src$="/art/not-found.webp"]');
     await expect(art).toHaveCount(1);
@@ -32,8 +32,8 @@ test.describe("not-found view", () => {
 
 test.describe("unknown tool slugs", () => {
   for (const [path, title, homeHref, docTitle] of [
-    ["/tools/does-not-exist/", "Page not found", "/", "Page not found — local.kit"],
-    ["/ja/tools/does-not-exist/", "ページが見つかりません", "/ja", "Page not found — local.kit"],
+    ["/tools/does-not-exist/", "Page not found", "/", "Page not found — ToolKit"],
+    ["/ja/tools/does-not-exist/", "ページが見つかりません", "/ja", "Page not found — ToolKit"],
   ] as const) {
     test(`${path} shows the not-found view with a home link`, async ({ page }) => {
       await page.goto(path, { waitUntil: "domcontentloaded" });
