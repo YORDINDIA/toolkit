@@ -53,3 +53,30 @@ describe("service worker delivers responses independently of CacheStorage", () =
     });
   }
 });
+
+it("bounds install concurrency and keeps going after one optional entry fails", async () => {
+  const root = "https://toolkit.example/";
+  const urls = Array.from({ length: 120 }, (_, i) => root + i);
+  const seen: string[] = [];
+  let busy = 0, peak = 0, skipped = false;
+  let install!: (event: { waitUntil: (work: Promise<void>) => void }) => void;
+  const self = {
+    location: new URL(root), __PRECACHE__: [...urls, "https://other.example/"],
+    addEventListener: (name: string, fn: typeof install) => { if (name === "install") install = fn; },
+    skipWaiting: async () => { skipped = true; },
+  };
+  const cache = { add: async (req: Request) => {
+    seen.push(req.url); peak = Math.max(peak, ++busy);
+    await new Promise((done) => setTimeout(done, 0));
+    --busy;
+    if (req.url.endsWith("/30")) throw new Error("offline asset");
+  } };
+  runInNewContext(source, { self, URL, Request, caches: { open: async () => cache } });
+  let task!: Promise<void>;
+  install({ waitUntil: (work) => { task = work; } });
+  await task;
+  expect(peak).toBeLessThanOrEqual(12);
+  expect(peak).toBeGreaterThan(1);
+  expect(seen.sort()).toEqual([...urls].sort());
+  expect(skipped).toBe(true);
+});
