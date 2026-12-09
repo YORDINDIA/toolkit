@@ -1,6 +1,6 @@
 # ToolKit Native for Apple platforms
 
-This workspace adds native SwiftUI applications for iOS/iPadOS 16+ and macOS 13+. It does **not** replace the existing full-catalog macOS app. Five offline tools are wired to real transforms: Base64 (encode/decode, optional data URL), Base64 Decode, URL Encoder and URL Decoder (component/full URI), and HTML Entities. The search list only shows these available tools. No browser engine, SDK key, network service, or external package is used at runtime.
+This workspace adds native SwiftUI applications for iOS/iPadOS 16+ and macOS 13+. It does **not** replace the existing full-catalog macOS app. Nine offline tools are wired to real transforms: Base64 (encode/decode, optional data URL), Base64 Decode, URL Encoder and URL Decoder (component/full URI), HTML Entities, Word Counter, Character Counter, Line Counter and Remove Empty Lines. The search list only shows these available tools. No browser engine, SDK key, network service, or external package is used at runtime.
 
 Enter or open UTF-8 text, run a tool, then copy, share or save the plain-text result. The app does not automatically read the clipboard or persist inputs. Sharing and saving are explicit system actions. Processing is bounded to 256 KiB of UTF-8 input. Input larger than that, malformed input, and unavailable files produce errors rather than empty successes. On macOS file access is sandboxed to user selections.
 
@@ -30,7 +30,7 @@ The app and its shared core use [SwiftUI FileDocument](https://developer.apple.c
 ### Reproduce the core microbenchmark
 
 ```sh
-swiftc -O Sources/ToolKitCore/LocalTool.swift Bench/main.swift -o "${TMPDIR:-/tmp}/toolkit-core-bench" && "${TMPDIR:-/tmp}/toolkit-core-bench"
+swiftc -O Sources/ToolKitCore/*.swift Bench/main.swift -o "${TMPDIR:-/tmp}/toolkit-core-bench" && "${TMPDIR:-/tmp}/toolkit-core-bench"
 ```
 
 This consumes each result, excludes one warmup, and reports median and a sampled upper percentile for 19 runs per size/operation. It is not a launch-time, energy, or hardware benchmark. Use Instruments on a real Mac and iPhone before making performance claims about the app.

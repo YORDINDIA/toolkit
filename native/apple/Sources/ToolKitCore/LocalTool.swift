@@ -6,9 +6,17 @@ public enum LocalTool: String, CaseIterable, Identifiable, Sendable {
     case urlEncode = "url-encoder"
     case urlDecode = "url-decoder"
     case htmlEntities = "html-entities"
+    case wordCounter = "word-counter"
+    case characterCounter = "character-counter"
+    case lineCounter = "line-counter"
+    case removeEmptyLines = "remove-empty-lines"
     public var id: String { rawValue }
     public var title: String {
         switch self {
+        case .wordCounter: return "Word Counter"
+        case .characterCounter: return "Character Counter"
+        case .lineCounter: return "Line Counter"
+        case .removeEmptyLines: return "Remove Empty Lines"
         case .base64: return "Base64"
         case .base64Decode: return "Base64 Decode"
         case .urlEncode: return "URL Encoder"
@@ -30,6 +38,10 @@ public enum LocalTool: String, CaseIterable, Identifiable, Sendable {
     public func run(_ text: String, decode: Bool = false, dataURL: Bool = false, fullURI: Bool = false) throws -> String {
         guard text.utf8.count <= Self.limit else { throw Problem.tooLarge }
         switch self {
+        case .wordCounter: return Self.countWords(text)
+        case .characterCounter: return Self.countCharacters(text)
+        case .lineCounter: return Self.processLines(text, removeEmpty: false)
+        case .removeEmptyLines: return Self.processLines(text, removeEmpty: true)
         case .base64 where !decode:
             return (dataURL ? "data:text/plain;base64," : "") + Data(text.utf8).base64EncodedString()
         case .base64, .base64Decode:
@@ -86,7 +98,7 @@ public enum LocalTool: String, CaseIterable, Identifiable, Sendable {
         }
     }
     // ECMAScript WhiteSpace + LineTerminator: BOM is whitespace; NEXT LINE is not.
-    private static let jsWhitespace: CharacterSet = {
+    static let jsWhitespace: CharacterSet = {
         var chars = CharacterSet(charactersIn: "\u{9}\u{a}\u{b}\u{c}\u{d} \u{a0}\u{1680}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}\u{feff}")
         chars.insert(charactersIn: Unicode.Scalar(0x2000)!...Unicode.Scalar(0x200a)!)
         return chars

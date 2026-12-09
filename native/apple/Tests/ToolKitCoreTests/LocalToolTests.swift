@@ -2,6 +2,8 @@ import Foundation
 import XCTest
 @testable import ToolKitCore
 
+private struct TextVector: Decodable { let id: String, input: String, expected: String }
+
 final class LocalToolTests: XCTestCase {
     func testSharedWebContract() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
@@ -18,6 +20,14 @@ final class LocalToolTests: XCTestCase {
             if row["outcome"] as? String == "error" { XCTAssertThrowsError(try run(), id) }
             else { XCTAssertEqual(try run(), row["expected"] as? String, id) }
         }
+        let newURL = try XCTUnwrap(Bundle.module.url(forResource: "text-counters.v1", withExtension: "json", subdirectory: "Fixtures"))
+        let newRows = try JSONDecoder().decode([TextVector].self, from: Data(contentsOf: newURL))
+        for row in newRows {
+            let tool = try XCTUnwrap(LocalTool(rawValue: row.id))
+            covered.insert(tool)
+            // UTF-8 bytes, not canonical Swift String equality, are the contract.
+            XCTAssertEqual(Array(try tool.run(row.input).utf8), Array(row.expected.utf8), row.id + ": " + row.input.debugDescription)
+        }
         XCTAssertEqual(covered, Set(LocalTool.allCases))
     }
 
@@ -31,6 +41,18 @@ final class LocalToolTests: XCTestCase {
         XCTAssertEqual(try LocalTool.base64.run("QQ==", decode: true), "A")
         XCTAssertEqual(try LocalTool.base64Decode.run("77u/QQ=="), "A")
         XCTAssertEqual(try LocalTool.base64Decode.run("/w=="), "�")
+    }
+
+    func testTextCounterLimits() throws {
+        let value = String(repeating: "a", count: LocalTool.limit)
+        let expected = [LocalTool.wordCounter: "Words: 1\nUnique words: 1",
+                        .characterCounter: "Characters: 262144\nWithout spaces: 262144\nBytes: 262144",
+                        .lineCounter: "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 262144 characters (line 1)",
+                        .removeEmptyLines: value]
+        for (tool, answer) in expected {
+            XCTAssertEqual(try tool.run(value), answer)
+            XCTAssertThrowsError(try tool.run(value + "x"))
+        }
     }
 
     func testRoundTrips() throws {
