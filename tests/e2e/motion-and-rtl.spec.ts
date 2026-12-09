@@ -106,9 +106,10 @@ test.describe("reduced motion", () => {
     await expect(mark).toBeVisible({ timeout: 30000 });
     const style = await mark.evaluate((el) => {
       const computed = getComputedStyle(el);
-      return { animation: computed.animationName, shadow: computed.boxShadow };
+      return { animation: computed.animationName, transition: computed.transitionProperty, shadow: computed.boxShadow };
     });
     expect(style.animation).toBe("none");
+    expect(style.transition).toBe("none");
     expect(style.shadow).toBe("none");
   });
 
