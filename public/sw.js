@@ -7,7 +7,6 @@ const SHELL = ["./", "./index.html"];
 const PRECACHE = Array.isArray(self.__PRECACHE__) && self.__PRECACHE__.length
   ? self.__PRECACHE__.map(String)
   : SHELL;
-const NAV_FALLBACK = "./index.html";
 
 function hash(value) {
   let result = 0x811c9dc5;
@@ -44,90 +43,51 @@ function offlineResponse(request) {
   return new Response("", { status: 503, statusText: "Offline" });
 }
 
-async function cacheResponse(request, response) {
-  if (!response || !response.ok || response.type !== "basic") return;
-  const cache = await caches.open(CACHE);
-  await cache.put(request, response.clone());
+// Storage is an optimization: quota, private-mode or cache-read failures
+// must never turn a usable online response into a synthetic 503.
+async function matchCached(name, request, options) {
+  try {
+    return await (await caches.open(name)).match(request, options);
+  } catch {
+    return undefined;
+  }
+}
+
+function fetchAndCache(event, name) {
+  const request = event.request;
+  const network = fetch(request).catch(() => undefined);
+  // Register lifetime work during dispatch. Clone before the response is
+  // handed to the browser; do not block delivery on a slow disk write.
+  event.waitUntil(network.then(async (response) => {
+    if (!response || !response.ok || response.type !== "basic") return;
+    try {
+      const copy = response.clone();
+      await (await caches.open(name)).put(request, copy);
+    } catch {
+      // Browsing still works without writable cache storage.
+    }
+  }));
+  return network;
 }
 
 function networkFirst(event) {
-  const request = event.request;
-  const update = fetch(request)
-    .then(async (response) => {
-      await cacheResponse(request, response);
-      return response;
-    })
-    .catch(() => undefined);
-  event.waitUntil(update);
-  return update.then((response) => {
-    if (response) return response;
-    return caches.match(request).then((cached) => cached || offlineResponse(request));
-  });
+  const network = fetchAndCache(event, CACHE);
+  return network.then(async (response) => response ||
+    await matchCached(CACHE, event.request) || offlineResponse(event.request));
 }
 
-function staleWhileRevalidate(event) {
-  const request = event.request;
-  const update = fetch(request)
-    .then(async (response) => {
-      await cacheResponse(request, response);
-      return response;
-    })
-    .catch(() => undefined);
-  event.waitUntil(update);
-  return caches.match(request).then((cached) => cached || update.then((response) => response || offlineResponse(request)));
-}
-
-async function staleWhileRevalidateIcon(event) {
-  const request = event.request;
-  let cache;
-  let cached;
-  try {
-    cache = await caches.open(ICON_CACHE);
-    cached = await cache.match(request);
-  } catch {
-    cache = undefined;
-    cached = undefined;
-  }
-  const update = (async () => {
-    try {
-      const response = await fetch(request);
-      if (response && response.ok && response.type === "basic" && cache) {
-        try {
-          await cache.put(request, response.clone());
-        } catch {
-          // A cache-put failure must never discard the network response.
-        }
-      }
-      return response;
-    } catch {
-      return undefined;
-    }
-  })();
-  event.waitUntil(update);
-  if (cached) return cached;
-  const response = await update;
-  return response || offlineResponse(request);
+function staleWhileRevalidate(event, name = CACHE) {
+  const network = fetchAndCache(event, name);
+  return matchCached(name, event.request).then(async (cached) => cached ||
+    await network || offlineResponse(event.request));
 }
 
 function navigation(event) {
-  const request = event.request;
-  const update = fetch(request)
-    .then(async (response) => {
-      if (response && response.ok && response.type === "basic") {
-        const cache = await caches.open(CACHE);
-        await cache.put(request, response.clone());
-      }
-      return response;
-    })
-    .catch(() => undefined);
-  event.waitUntil(update);
-  return update.then((response) => {
-    if (response) return response;
-    return caches.match(request, { ignoreSearch: true })
-      .then((cached) => cached || caches.match(new URL("index.html", self.registration.scope)))
-      .then((cached) => cached || caches.match(NAV_FALLBACK))
-      .then((cached) => cached || offlineResponse(request));
-  });
+  const network = fetchAndCache(event, CACHE);
+  return network.then(async (response) => response ||
+    await matchCached(CACHE, event.request, { ignoreSearch: true }) ||
+    await matchCached(CACHE, new URL("index.html", self.registration.scope)) ||
+    offlineResponse(event.request));
 }
 
 self.addEventListener("install", (event) => {
@@ -176,7 +136,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(navigation(event));
   } else if (url.pathname.includes("/icons/")) {
-    event.respondWith(staleWhileRevalidateIcon(event).catch(() => offlineResponse(request)));
+    event.respondWith(staleWhileRevalidate(event, ICON_CACHE));
   } else if (isHashedAsset(url.pathname)) {
     event.respondWith(staleWhileRevalidate(event));
   } else {

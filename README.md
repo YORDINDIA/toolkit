@@ -34,7 +34,7 @@ open "dist-mac/ToolKit.app"
 ```
 
 The bundle uses the same Vite build in a SwiftUI/WKWebView window and keeps tool processing local to the Mac. URL video downloads are explicit network actions.
-The native `Mac Tools` menu adds Keep Awake, local audio cleanup, video merge, audio replacement, SRT subtitle burn-in, URL video downloads, Vision OCR, on-device audio transcription, live dictation, Spotlight file search, Apple Intelligence clipboard summaries on macOS 26+, local AI model downloads, FFmpeg setup, output folder selection, and macOS 15+ Translation clipboard support.
+The native `Mac Tools` menu adds Keep Awake, local audio cleanup, video merge, audio replacement, SRT subtitle burn-in, URL video downloads, Vision OCR, on-device audio transcription and dictation (supported system languages only; no cloud fallback), Spotlight file search, Apple Intelligence clipboard summaries on macOS 26+, local AI model downloads, FFmpeg setup, output folder selection, and macOS 15+ Translation clipboard support.
 
 Production check:
 

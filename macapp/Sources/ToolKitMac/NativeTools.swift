@@ -18,6 +18,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     private var activity: NSObjectProtocol?
     private var audioEngine: AVAudioEngine?
     private var speechRequest: SFSpeechAudioBufferRecognitionRequest?
+    private var transcriptionTask: SFSpeechRecognitionTask?
     private var speechTask: SFSpeechRecognitionTask?
     private var metadataQuery: NSMetadataQuery?
     private var metadataObserver: NSObjectProtocol?
@@ -368,14 +369,30 @@ final class NativeMacTools: NSObject, ObservableObject {
                     self?.showMessage("Transcription unavailable", "Speech Recognition is not available on this Mac.")
                     return
                 }
+                guard recognizer.supportsOnDeviceRecognition else {
+                    self.showMessage("Transcription unavailable", "On-device speech recognition is not available for the current language.")
+                    return
+                }
+                guard self.transcriptionTask == nil else {
+                    self.showMessage("Transcription already running", "Wait for the current transcript before starting another.")
+                    return
+                }
                 let request = SFSpeechURLRecognitionRequest(url: url)
-                request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
-                self.speechTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
-                    guard let result, result.isFinal || error != nil else { return }
-                    Task { @MainActor [weak self] in
-                        guard let self else { return }
-                        if let error { self.showMessage("Transcription failed", error.localizedDescription) }
-                        else { self.copyToClipboard(result.bestTranscription.formattedString); self.showMessage("Transcript copied", "The transcript was copied to the clipboard.") }
+                request.requiresOnDeviceRecognition = true
+                self.transcriptionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+                    if let error {
+                        let detail = error.localizedDescription
+                        Task { @MainActor [weak self] in
+                            self?.transcriptionTask = nil
+                            self?.showMessage("Transcription failed", detail)
+                        }
+                    } else if let result, result.isFinal {
+                        let transcript = result.bestTranscription.formattedString
+                        Task { @MainActor [weak self] in
+                            self?.transcriptionTask = nil
+                            self?.copyToClipboard(transcript)
+                            self?.showMessage("Transcript copied", "The transcript was copied to the clipboard.")
+                        }
                     }
                 }
             }
@@ -618,11 +635,21 @@ final class NativeMacTools: NSObject, ObservableObject {
             showMessage("Dictation unavailable", "Speech Recognition is not available on this Mac.")
             return
         }
+        guard !dictating else { return }
+        guard recognizer.supportsOnDeviceRecognition else {
+            showMessage("Dictation unavailable", "On-device speech recognition is not available for the current language.")
+            return
+        }
         let engine = AVAudioEngine()
         let request = SFSpeechAudioBufferRecognitionRequest()
+        request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = true
         let input = engine.inputNode
         let format = input.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else {
+            showMessage("Dictation unavailable", "Connect or select an available microphone and try again.")
+            return
+        }
         input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in request.append(buffer) }
         speechTask = recognizer.recognitionTask(with: request) { [weak self] result, _ in
             guard let result else { return }
@@ -636,6 +663,9 @@ final class NativeMacTools: NSObject, ObservableObject {
             dictating = true
         } catch {
             input.removeTap(onBus: 0)
+            request.endAudio()
+            speechTask?.cancel()
+            speechTask = nil
             showMessage("Dictation unavailable", error.localizedDescription)
         }
     }
