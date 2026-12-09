@@ -2451,6 +2451,29 @@ export async function validate() {
     for (const id of implIds) if (!present.has(id)) warnings.push(`Missing feature module for impl: ${id}`);
   }
 
+  // Icon completeness gate: every tool needs public/icons/<id>.webp, unless
+  // its id is listed in scripts/icon-fallbacks.json (lucide tile fallback).
+  let iconFiles = new Set();
+  try {
+    iconFiles = new Set(await readdir(new URL("../public/icons/", import.meta.url)));
+  } catch {
+    iconFiles = new Set();
+  }
+  let iconFallbacks = new Set();
+  try {
+    const parsed = JSON.parse(await readFile(new URL("./icon-fallbacks.json", import.meta.url), "utf8"));
+    if (Array.isArray(parsed)) iconFallbacks = new Set(parsed.filter((id) => typeof id === "string"));
+  } catch {
+    iconFallbacks = new Set();
+  }
+  for (const id of iconFallbacks) check(ids.has(id), `Unknown tool id in scripts/icon-fallbacks.json: ${id}`, errors);
+  const missingIcons = TOOLS.map((t) => t.id).filter((id) => !iconFiles.has(`${id}.webp`) && !iconFallbacks.has(id));
+  check(
+    missingIcons.length === 0,
+    `Missing generated icons: ${missingIcons.length} of ${TOOLS.length} tools lack public/icons/<id>.webp and are not in scripts/icon-fallbacks.json (first missing: ${missingIcons.slice(0, 10).join(", ")})`,
+    errors,
+  );
+
   const counts = {};
   for (const meta of CATEGORY_META) counts[meta.id] = meta.count;
   return {

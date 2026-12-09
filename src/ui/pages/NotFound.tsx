@@ -16,6 +16,7 @@ export function NotFound() {
         alt={t("notFound.artAlt")}
         width={1152}
         height={864}
+        loading="lazy"
         decoding="async"
       />
       <p className="micro">404</p>

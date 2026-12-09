@@ -2,13 +2,14 @@ import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyh
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { registry } from "../lib/bridge";
 import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
-import { categoryIcon, toolIcon } from "../lib/categoryMeta";
+import { categoryIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
 import { bytes, fileExtension, timeAgo } from "../lib/format";
 import { searchShortcut } from "../lib/platform";
 import { AccentHeading, CategoryBadge, CoverArt, SectionHead, StatStrip, ToolRow } from "../components/Primitives";
 import { UniversalDrop } from "../components/UniversalDrop";
 import { cn } from "../../lib/utils";
+import { asset } from "../../core/routes";
 
 const sectionClass = "mt-14 md:mt-20";
 
@@ -34,18 +35,23 @@ export function Home() {
   return (
     <>
       <section className="hero pt-10 md:pt-16">
-        <div className="max-w-3xl">
-          <p className="micro flex items-center gap-2"><span className="pulse-dot" /> {t("home.eyebrow")} · {t("status.ready")}</p>
-          <AccentHeading as="h1" className="display-xl mt-4">{t("home.heroTitle")}</AccentHeading>
-          <p className="lede mt-4">{t("home.lede")}</p>
-          <div className="hero__actions mt-6 flex flex-wrap gap-3">
-            <a className="btn btn--primary" href="#browse">
-              {t("home.browseTools", { count: toolCount })} <ArrowRight className="icon-flip" size={16} />
-            </a>
-            <button className="btn btn--quiet" onClick={() => navigate("/favorites")}>
-              {t("home.yourTools")} <Star size={15} />
-            </button>
+        <div className="flex items-start justify-between gap-8">
+          <div className="min-w-0 max-w-3xl">
+            <p className="micro flex items-center gap-2"><span className="pulse-dot" /> {t("home.eyebrow")} · {t("status.ready")}</p>
+            <AccentHeading as="h1" className="display-xl mt-4">{t("home.heroTitle")}</AccentHeading>
+            <p className="lede mt-4">{t("home.lede")}</p>
+            <div className="hero__actions mt-6 flex flex-wrap gap-3">
+              <a className="btn btn--primary" href="#browse">
+                {t("home.browseTools", { count: toolCount })} <ArrowRight className="icon-flip" size={16} />
+              </a>
+              <button className="btn btn--quiet" onClick={() => navigate("/favorites")}>
+                {t("home.yourTools")} <Star size={15} />
+              </button>
+            </div>
           </div>
+          <figure className="hidden w-[320px] shrink-0 lg:block xl:w-[360px]">
+            <img className="aspect-[3/2] w-full rounded-xl border border-border bg-card object-cover" src={asset("/art/home-hero.webp")} alt="" width={1200} height={800} loading="eager" decoding="async" />
+          </figure>
         </div>
         <div className="mt-8 max-w-3xl">
           <UniversalDrop />
@@ -87,7 +93,6 @@ export function Home() {
         <SectionHead title={t("home.quick")} detail={t("home.quickActionsDetail")} />
         <div className="quick-grid grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {quickTools.map((tool, index) => {
-            const Icon = toolIcon(tool);
             return (
               <button
                 key={tool.id}
@@ -96,7 +101,7 @@ export function Home() {
               >
                 <span className="flex w-full items-center justify-between">
                   <span className="micro">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="grid size-9 place-items-center rounded-md bg-primary/15 text-accent-ink"><Icon size={17} /></span>
+                  <CoverArt category={tool.category} label={tool.name} toolId={tool.id} className="size-9 [&_svg]:size-[17px]" />
                 </span>
                 <strong className="tile-title">{tool.name}</strong>
                 <span className="line-clamp-2 text-sm text-muted-foreground">{tool.description}</span>

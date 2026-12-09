@@ -19,6 +19,7 @@ function hash(value) {
 }
 
 const CACHE = `toolkit-v${hash(PRECACHE.join("|"))}`;
+const ICON_CACHE = "toolkit-icons-v1";
 
 function sameOrigin(url) {
   try {
@@ -76,6 +77,17 @@ function staleWhileRevalidate(event) {
   return caches.match(request).then((cached) => cached || update.then((response) => response || offlineResponse(request)));
 }
 
+async function cacheFirstIcon(request) {
+  const cache = await caches.open(ICON_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response && response.ok && response.type === "basic") {
+    await cache.put(request, response.clone());
+  }
+  return response;
+}
+
 function navigation(event) {
   const request = event.request;
   const update = fetch(request)
@@ -112,7 +124,7 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => (key.startsWith("local-kit-") || key.startsWith("toolkit-")) && key !== CACHE)
+        .filter((key) => (key.startsWith("local-kit-") || key.startsWith("toolkit-")) && key !== CACHE && key !== ICON_CACHE)
         .map((key) => caches.delete(key)),
     );
     await self.clients.claim();
@@ -134,6 +146,8 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(navigation(event));
+  } else if (url.pathname.includes("/icons/")) {
+    event.respondWith(cacheFirstIcon(request).catch(() => offlineResponse(request)));
   } else if (isHashedAsset(url.pathname)) {
     event.respondWith(staleWhileRevalidate(event));
   } else {

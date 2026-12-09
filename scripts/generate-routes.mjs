@@ -148,11 +148,12 @@ async function injectServiceWorkerPrecache(routePaths = []) {
   const assets = (await readdir(new URL("assets/", DIST))).map((name) => `/assets/${name}`);
   const artDir = new URL("art/", DIST);
   const art = (await readdir(artDir)).filter((name) => !name.endsWith(".md")).map((name) => `/art/${name}`);
+  // Generated tool icons (/icons/) are runtime-cached by public/sw.js, never precached.
   const precache = [...new Set([
     "./", "./index.html",
     ...assets.sort().map(publicUrl), ...art.sort().map(publicUrl),
     ...routePaths.map((path) => (path === "/" ? "./" : publicUrl(path.replace(/\/*$/, "/")))),
-  ])];
+  ])].filter((path) => !path.includes("/icons/"));
   // Vite copies public/sw.js fresh on every build, so there is no previous injection to strip.
   await writeFile(swFile, `self.__PRECACHE__ = ${JSON.stringify(precache)};\n${source}`, "utf8");
   console.log(`Service worker precache: ${precache.length} same-origin entries.`);

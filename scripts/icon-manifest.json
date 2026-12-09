@@ -1,0 +1,3278 @@
+[
+  {
+    "id": "photo-editor",
+    "name": "Photo Editor",
+    "category": "images",
+    "subject": "camera overlapping a framed mountain picture, holding a paintbrush"
+  },
+  {
+    "id": "screenshot-studio",
+    "name": "Screenshot Studio",
+    "category": "images",
+    "subject": "computer monitor showing a simple mountain picture, with a round camera lens in one corner of the screen"
+  },
+  {
+    "id": "image-compress",
+    "name": "Image Compressor",
+    "category": "images",
+    "subject": "photograph picture frame with mountains squeezed by two bold arrows pointing inward from left and right"
+  },
+  {
+    "id": "image-convert",
+    "name": "Image Converter",
+    "category": "images",
+    "subject": "two overlapping picture frames with one bold curved arrow looping between them"
+  },
+  {
+    "id": "image-resize",
+    "name": "Image Resizer",
+    "category": "images",
+    "subject": "one picture frame with mountains and four small bold arrows pointing outward at its corners"
+  },
+  {
+    "id": "pdf-to-images",
+    "name": "PDF to Images",
+    "category": "images",
+    "subject": "stack of blank papers with folded corners, one small picture frame sliding out from the bottom"
+  },
+  {
+    "id": "remove-metadata",
+    "name": "Remove Metadata",
+    "category": "images",
+    "subject": "picture frame with mountains and a small blank tag hanging from its top corner, crossed by one bold diagonal bar"
+  },
+  {
+    "id": "images-to-pdf",
+    "name": "Images to PDF",
+    "category": "images",
+    "subject": "three small framed mountain pictures fanned out in front of a tall blank sheet with a folded top corner, pictures clearly visible in front of the sheet"
+  },
+  {
+    "id": "image-crop",
+    "name": "Image Cropper",
+    "category": "images",
+    "subject": "mountain picture clipped by four bold crop corner brackets"
+  },
+  {
+    "id": "image-rotate",
+    "name": "Image Rotator",
+    "category": "images",
+    "subject": "tilted picture frame with mountains and one bold curved arrow around it"
+  },
+  {
+    "id": "image-metadata",
+    "name": "Image Metadata",
+    "category": "images",
+    "subject": "picture frame with mountains and a small blank tag with one bold dot hanging from its corner below a magnifying glass"
+  },
+  {
+    "id": "image-optimizer",
+    "name": "Image Optimizer",
+    "category": "images",
+    "subject": "framed mountain picture with a small rocket with a flame flying upward from its top-right corner"
+  },
+  {
+    "id": "batch-resize",
+    "name": "Batch Resize",
+    "category": "images",
+    "subject": "three overlapping picture frames showing the same mountain, frames decreasing in size from back to front, largest frame behind"
+  },
+  {
+    "id": "batch-convert",
+    "name": "Batch Converter",
+    "category": "images",
+    "subject": "stack of three picture frames with a bold circular arrow around the top frame"
+  },
+  {
+    "id": "batch-compress",
+    "name": "Batch Compressor",
+    "category": "images",
+    "subject": "stack of three picture frames squeezed by two bold arrows pointing inward at the top frame"
+  },
+  {
+    "id": "image-redact",
+    "name": "Blur & Redact",
+    "category": "images",
+    "subject": "mountain picture with two solid black rectangles covering part of it"
+  },
+  {
+    "id": "image-pixelate",
+    "name": "Pixelate",
+    "category": "images",
+    "subject": "mountain picture made of large square blocks"
+  },
+  {
+    "id": "image-split",
+    "name": "Image Splitter",
+    "category": "images",
+    "subject": "one mountain picture frame split into four equal quarters with narrow gaps between quarters, each quarter showing part of the same mountain scene"
+  },
+  {
+    "id": "image-combine",
+    "name": "Image Combiner",
+    "category": "images",
+    "subject": "two half picture frames joining together into one complete mountain picture frame"
+  },
+  {
+    "id": "contact-sheet",
+    "name": "Contact Sheet",
+    "category": "images",
+    "subject": "blank sheet holding six small picture squares arranged in two rows of three, each with a tiny mountain"
+  },
+  {
+    "id": "color-extractor",
+    "name": "Color Extractor",
+    "category": "images",
+    "subject": "pipette dropper releasing one large drop above a row of three large paint dots"
+  },
+  {
+    "id": "image-palette",
+    "name": "Palette from Image",
+    "category": "images",
+    "subject": "artist palette shape with a thumb hole and paint blobs in deep orange, peach, brown and cream only"
+  },
+  {
+    "id": "image-dimensions",
+    "name": "Image Dimensions",
+    "category": "images",
+    "subject": "framed mountain picture with a double-headed arrow along its top edge and a double-headed arrow along its left edge"
+  },
+  {
+    "id": "image-compare",
+    "name": "Image Compare",
+    "category": "images",
+    "subject": "picture frame split down the middle by a vertical slider bar with a round knob in the centre"
+  },
+  {
+    "id": "image-watermark",
+    "name": "Image Watermark",
+    "category": "images",
+    "subject": "framed mountain picture with three diagonal pale translucent stripes across the picture"
+  },
+  {
+    "id": "image-filters",
+    "name": "Image Filters",
+    "category": "images",
+    "subject": "three picture frames fanned out, top frame carrying three horizontal slider controls with round knobs"
+  },
+  {
+    "id": "image-effects",
+    "name": "Image Effects",
+    "category": "images",
+    "subject": "magic wand with star sparkles touching a framed mountain picture"
+  },
+  {
+    "id": "grayscale-image",
+    "name": "Grayscale Image",
+    "category": "images",
+    "subject": "framed mountain picture in shades of grey and white only"
+  },
+  {
+    "id": "sepia-filter",
+    "name": "Sepia Filter",
+    "category": "images",
+    "subject": "vintage framed mountain picture in warm brown and cream tones with a curled corner"
+  },
+  {
+    "id": "invert-image",
+    "name": "Invert Colors",
+    "category": "images",
+    "subject": "framed mountain picture split vertically, left half orange mountains on white sky, right half white mountains on deep orange sky"
+  },
+  {
+    "id": "duotone-generator",
+    "name": "Duotone Effect",
+    "category": "images",
+    "subject": "mountain picture in only two flat colours, deep orange and pale peach"
+  },
+  {
+    "id": "posterize-image",
+    "name": "Posterize Image",
+    "category": "images",
+    "subject": "mountain picture reduced to a few flat stepped bands of orange, peach and cream"
+  },
+  {
+    "id": "threshold-image",
+    "name": "Black & White Threshold",
+    "category": "images",
+    "subject": "mountain picture in pure black and white shapes only, no grey"
+  },
+  {
+    "id": "emboss-image",
+    "name": "Emboss Effect",
+    "category": "images",
+    "subject": "mountain picture as a raised relief carving on a flat tile"
+  },
+  {
+    "id": "edge-detection",
+    "name": "Edge Detection",
+    "category": "images",
+    "subject": "mountain picture drawn only as thick orange outlines with no fill"
+  },
+  {
+    "id": "photo-to-sketch",
+    "name": "Photo to Pencil Sketch",
+    "category": "images",
+    "subject": "mountain picture drawn as a pencil outline sketch beside one large pencil"
+  },
+  {
+    "id": "halftone-generator",
+    "name": "Halftone Generator",
+    "category": "images",
+    "subject": "mountain picture made of round dots of different sizes"
+  },
+  {
+    "id": "pixel-art-maker",
+    "name": "Pixelate Image",
+    "category": "images",
+    "subject": "mountain picture made of large square pixels on a square tile"
+  },
+  {
+    "id": "colorize-image",
+    "name": "Colorize Image",
+    "category": "images",
+    "subject": "mountain picture split in half, black and white on the left and orange and peach colour on the right"
+  },
+  {
+    "id": "vignette-effect",
+    "name": "Vignette",
+    "category": "images",
+    "subject": "mountain picture with dark shaded corners on all four sides, shading fading toward the bright centre"
+  },
+  {
+    "id": "film-grain",
+    "name": "Film Grain",
+    "category": "images",
+    "subject": "mountain picture covered in many tiny speckles"
+  },
+  {
+    "id": "blur-image",
+    "name": "Blur Image",
+    "category": "images",
+    "subject": "large framed mountain picture filling most of the frame, mountains smeared into soft horizontal streaks with no sharp edges"
+  },
+  {
+    "id": "sharpen-image",
+    "name": "Sharpen Image",
+    "category": "images",
+    "subject": "framed mountain picture with sharply pointed peaks under a magnifying glass"
+  },
+  {
+    "id": "gamma-correction",
+    "name": "Gamma Correction",
+    "category": "images",
+    "subject": "mountain picture under a large rising sun with bold rays"
+  },
+  {
+    "id": "hue-shift",
+    "name": "Hue Shift",
+    "category": "images",
+    "subject": "framed mountain picture split down the centre, left half mountains deep orange and right half mountains peach"
+  },
+  {
+    "id": "solarize-image",
+    "name": "Solarize",
+    "category": "images",
+    "subject": "mountain picture with a large sun disc, colours inverted to white and orange"
+  },
+  {
+    "id": "image-color-blindness",
+    "name": "Color Blindness Check (Image)",
+    "category": "images",
+    "subject": "mountain picture filled with a pattern of orange and grey dots"
+  },
+  {
+    "id": "image-viewer",
+    "name": "Image Viewer",
+    "category": "images",
+    "subject": "large magnifying glass over a framed mountain picture"
+  },
+  {
+    "id": "image-transform",
+    "name": "Rotate, Flip & Crop (Batch)",
+    "category": "images",
+    "subject": "tilted framed mountain picture with two curved arrows around it"
+  },
+  {
+    "id": "image-flip",
+    "name": "Image Flipper",
+    "category": "images",
+    "subject": "framed mountain picture with a horizontal double-headed arrow across its centre"
+  },
+  {
+    "id": "batch-rotate",
+    "name": "Batch Rotate",
+    "category": "images",
+    "subject": "stack of picture frames with one bold circular arrow around the top frame, top frame tilted"
+  },
+  {
+    "id": "batch-crop",
+    "name": "Batch Crop to Ratio",
+    "category": "images",
+    "subject": "three overlapping picture frames with mountain pictures, bold crop brackets around the front frame only"
+  },
+  {
+    "id": "image-border",
+    "name": "Add Border & Frame",
+    "category": "images",
+    "subject": "mountain picture rectangle surrounded by a very thick double border frame on all four sides, border filling the outer edge of the image"
+  },
+  {
+    "id": "rounded-corners",
+    "name": "Rounded Corners",
+    "category": "images",
+    "subject": "mountain picture tile with strongly rounded corners"
+  },
+  {
+    "id": "circle-crop",
+    "name": "Circle Crop",
+    "category": "images",
+    "subject": "mountain picture clipped inside one large circle"
+  },
+  {
+    "id": "screenshot-stitch-vertical",
+    "name": "Stitch Screenshots (Vertical)",
+    "category": "images",
+    "subject": "two rectangular monitor screens stacked directly on top of each other touching edge to edge, both screens showing one continuous tall mountain scene, no stands"
+  },
+  {
+    "id": "screenshot-stitch-horizontal",
+    "name": "Stitch Images (Side by Side)",
+    "category": "images",
+    "subject": "two computer monitor halves side by side joined edge to edge forming one wide mountain scene"
+  },
+  {
+    "id": "browser-mockup",
+    "name": "Browser Mockup",
+    "category": "images",
+    "subject": "blank browser window with a pill-shaped address bar and a mountain picture inside"
+  },
+  {
+    "id": "macos-window-frame",
+    "name": "macOS Window Frame",
+    "category": "images",
+    "subject": "blank window frame with three round buttons in a row at its top-left corner and a mountain picture inside"
+  },
+  {
+    "id": "windows-window-frame",
+    "name": "Windows Window Frame",
+    "category": "images",
+    "subject": "computer window filling most of the frame with a wide blank title bar at the top, three large square buttons in a row at the top-right of the title bar, mountain picture below the title bar"
+  },
+  {
+    "id": "phone-mockup",
+    "name": "Phone Mockup",
+    "category": "images",
+    "subject": "smartphone with a mountain picture on its blank screen"
+  },
+  {
+    "id": "laptop-mockup",
+    "name": "Laptop Mockup",
+    "category": "images",
+    "subject": "open laptop with a mountain picture on its blank screen"
+  },
+  {
+    "id": "jpg-to-png",
+    "name": "JPG to PNG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold right-pointing arrow, right frame with a checkerboard corner"
+  },
+  {
+    "id": "png-to-jpg",
+    "name": "PNG to JPG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold left-pointing arrow, left frame with a checkerboard corner"
+  },
+  {
+    "id": "jpg-to-webp",
+    "name": "JPG to WebP",
+    "category": "images",
+    "subject": "two picture frames joined by a bold right-pointing arrow, right frame smaller and solid"
+  },
+  {
+    "id": "png-to-webp",
+    "name": "PNG to WebP",
+    "category": "images",
+    "subject": "two picture frames joined by a bold left-pointing arrow, left frame smaller and solid"
+  },
+  {
+    "id": "webp-to-jpg",
+    "name": "WebP to JPG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold right-pointing arrow, right frame larger with a folded corner"
+  },
+  {
+    "id": "webp-to-png",
+    "name": "WebP to PNG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold left-pointing arrow, left frame larger with a folded corner"
+  },
+  {
+    "id": "avif-to-jpg",
+    "name": "AVIF to JPG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold right-pointing arrow, right frame with a mountain and sun only"
+  },
+  {
+    "id": "avif-to-png",
+    "name": "AVIF to PNG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold left-pointing arrow, left frame with a mountain and sun only"
+  },
+  {
+    "id": "bmp-to-png",
+    "name": "BMP to PNG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold right-pointing arrow, right frame with a checkerboard corner below"
+  },
+  {
+    "id": "gif-to-png",
+    "name": "GIF to PNG",
+    "category": "images",
+    "subject": "two picture frames joined by a bold right-pointing arrow, right frame still and solid with a checkerboard corner"
+  },
+  {
+    "id": "gif-maker",
+    "name": "GIF Maker",
+    "category": "images",
+    "subject": "two overlapping picture frames with a bold circular arrow and short motion lines"
+  },
+  {
+    "id": "favicon-generator",
+    "name": "Favicon Generator",
+    "category": "images",
+    "subject": "one large rounded square tile filling most of the frame with a mountain picture inside it and a large thumbtack pin at its top corner"
+  },
+  {
+    "id": "text-favicon",
+    "name": "Letter / Emoji Favicon",
+    "category": "images",
+    "subject": "small rounded square tile with one large smiling sun face"
+  },
+  {
+    "id": "image-to-ico",
+    "name": "Image to ICO",
+    "category": "images",
+    "subject": "large picture frame shrinking through a bold down-right arrow into one tiny square tile"
+  },
+  {
+    "id": "app-icon-generator",
+    "name": "App Icon Generator",
+    "category": "images",
+    "subject": "large rounded square app tile with a mountain picture and one small gear at its corner"
+  },
+  {
+    "id": "remove-background",
+    "name": "Remove Solid Background",
+    "category": "images",
+    "subject": "one orange flower shape with a dashed cut-out outline around it"
+  },
+  {
+    "id": "remove-white-background",
+    "name": "Remove White Background",
+    "category": "images",
+    "subject": "one round apple shape with a dashed cut-out outline around it"
+  },
+  {
+    "id": "signature-extractor",
+    "name": "Signature Extractor",
+    "category": "images",
+    "subject": "fountain pen pointing at a blank sheet with a dashed rectangular outline in its centre, no writing at all"
+  },
+  {
+    "id": "green-screen-remover",
+    "name": "Green Screen Remover",
+    "category": "images",
+    "subject": "small solid green rectangular panel on a stand at the right side, camera on a tripod on the left aiming at it, most of the background plain pale cream"
+  },
+  {
+    "id": "meme-generator",
+    "name": "Meme Generator",
+    "category": "images",
+    "subject": "grinning cartoon face inside a picture frame with one blank white banner across the bottom"
+  },
+  {
+    "id": "add-caption",
+    "name": "Add Caption to Image",
+    "category": "images",
+    "subject": "mountain picture frame with one blank white banner strip across its bottom edge"
+  },
+  {
+    "id": "add-text-to-image",
+    "name": "Add Text to Image",
+    "category": "images",
+    "subject": "mountain picture frame with one blank empty speech bubble above it"
+  },
+  {
+    "id": "image-to-ascii",
+    "name": "Image to ASCII Art",
+    "category": "images",
+    "subject": "mountain picture made only of many small round dots"
+  },
+  {
+    "id": "sprite-sheet-generator",
+    "name": "Sprite Sheet Generator",
+    "category": "images",
+    "subject": "one sheet divided into four large square cells by thick lines, each cell containing one large orange star centred in it"
+  },
+  {
+    "id": "placeholder-image",
+    "name": "Placeholder Image Generator",
+    "category": "images",
+    "subject": "empty picture frame with a simple mountain outline and sun corner"
+  },
+  {
+    "id": "image-to-base64",
+    "name": "Image to Base64",
+    "category": "images",
+    "subject": "sealed envelope with a picture frame sliding out of it"
+  },
+  {
+    "id": "batch-images",
+    "name": "Batch Image Processor",
+    "category": "images",
+    "subject": "stack of three picture frames with one large gear behind its top corner"
+  },
+  {
+    "id": "pdf-images",
+    "name": "Extract PDF Images",
+    "category": "images",
+    "subject": "stack of blank papers with two small picture frames sliding out of the bottom"
+  },
+  {
+    "id": "svg-to-png",
+    "name": "SVG to PNG",
+    "category": "images",
+    "subject": "outlined star shape turning into a filled picture frame through a bold right-pointing arrow"
+  },
+  {
+    "id": "color-blindness-simulator",
+    "name": "Color Blindness Simulator",
+    "category": "images",
+    "subject": "one large eye looking at a circle filled with orange and grey dots"
+  },
+  {
+    "id": "background-generator",
+    "name": "Background Generator",
+    "category": "images",
+    "subject": "framed picture filled with a pattern of large overlapping circles in deep orange, peach and cream only, circles only with no objects"
+  },
+  {
+    "id": "mesh-gradient-generator",
+    "name": "Mesh Gradient Generator",
+    "category": "images",
+    "subject": "picture frame filled with overlapping wavy translucent circles in orange, peach and cream"
+  },
+  {
+    "id": "pattern-generator",
+    "name": "Pattern Generator",
+    "category": "images",
+    "subject": "square tile filled with a neat repeating pattern of small orange flowers and dots in rows, flat repeating pattern only"
+  },
+  {
+    "id": "noise-texture-generator",
+    "name": "Noise Texture Generator",
+    "category": "images",
+    "subject": "square close-up tile completely filled edge to edge with thousands of tiny brown speckles, flat speckle pattern filling the whole tile, no objects"
+  },
+  {
+    "id": "css-pattern-generator",
+    "name": "CSS Pattern Generator",
+    "category": "images",
+    "subject": "square tile filled edge to edge with a checkerboard pattern of large deep orange and cream squares"
+  },
+  {
+    "id": "gif-frames",
+    "name": "GIF Frame Extractor",
+    "category": "images",
+    "subject": "film strip with three mountain picture cells in a row"
+  },
+  {
+    "id": "webcam-photo",
+    "name": "Webcam Photo",
+    "category": "images",
+    "subject": "round webcam camera lens on a small tripod mount"
+  },
+  {
+    "id": "pdf-studio",
+    "name": "PDF Studio",
+    "category": "pdf",
+    "subject": "a fanned stack of three blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all, with a large pencil resting diagonally in front"
+  },
+  {
+    "id": "pdf-compress",
+    "name": "Compress PDF",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all, squeezed between two bold arrows pointing inward from left and right outside the sheet"
+  },
+  {
+    "id": "pdf-merge",
+    "name": "Merge PDF",
+    "category": "pdf",
+    "subject": "two blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all overlapping and joining into one thick stack held together by a large paperclip"
+  },
+  {
+    "id": "pdf-editor",
+    "name": "PDF Editor",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline and a folded corner filling most of the frame on a solid pale pink background filling the entire frame edge to edge, completely blank with no writing, no lines, no marks at all, a large pencil lying diagonally in front across the lower half of the sheet"
+  },
+  {
+    "id": "pdf-split",
+    "name": "Split PDF",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline split into two bold-outlined halves separated by a narrow vertical gap on a solid pale pink background filling the entire frame, large scissors in the centre cutting between the halves, sheets completely blank with no writing and no lines"
+  },
+  {
+    "id": "pdf-unlock",
+    "name": "Unlock PDF",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline filling most of the frame on a solid pale pink background filling the entire frame edge to edge, completely blank with no writing and no lines, one large open padlock centred in front of the sheet"
+  },
+  {
+    "id": "pdf-redact",
+    "name": "Redact PDF (secure)",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline on a solid pale pink background filling the entire frame edge to edge, a thick black marker pen held at the top corner and one wide solid black band shape across the upper part of the sheet, rest of the sheet completely blank with no writing and no lines"
+  },
+  {
+    "id": "pdf-viewer",
+    "name": "PDF Viewer",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all seen through a large magnifying glass held over its centre"
+  },
+  {
+    "id": "pdf-extract",
+    "name": "Extract Pages",
+    "category": "pdf",
+    "subject": "a neat stack of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all with the top sheet pulled out and lifted away from the stack"
+  },
+  {
+    "id": "pdf-delete-pages",
+    "name": "Delete Pages",
+    "category": "pdf",
+    "subject": "a neat stack of blank white paper sheets with thick bold outlines and folded corners beside an open tapered trash bin shape with a rim, vertical rib lines and a leaning lid, one crumpled blank paper ball dropping into the bin, on a solid pale pink background filling the entire frame"
+  },
+  {
+    "id": "pdf-reorder",
+    "name": "Reorder Pages",
+    "category": "pdf",
+    "subject": "three blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all fanned out with one bold curved arrow above them looping between the sheets"
+  },
+  {
+    "id": "pdf-rotate",
+    "name": "Rotate Pages",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all tilted at an angle with one bold curved arrow wrapping around its corner"
+  },
+  {
+    "id": "pdf-duplicate",
+    "name": "Duplicate Pages",
+    "category": "pdf",
+    "subject": "two identical blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all offset stacked on top of each other like a copy"
+  },
+  {
+    "id": "pdf-reverse",
+    "name": "Reverse Pages",
+    "category": "pdf",
+    "subject": "a neat stack of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all with the top sheet flipping over shown by one bold curved arrow"
+  },
+  {
+    "id": "pdf-organizer",
+    "name": "Page Organizer",
+    "category": "pdf",
+    "subject": "a neat upright stack of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all inside a binder tray with plain coloured tab shapes sticking out of the top"
+  },
+  {
+    "id": "pdf-annotate",
+    "name": "PDF Annotator",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a blank speech bubble shape attached to one edge and a thick marker pen beside it"
+  },
+  {
+    "id": "pdf-sign",
+    "name": "Sign PDF",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a large fountain pen nib hovering over the bottom corner of the sheet"
+  },
+  {
+    "id": "pdf-to-text",
+    "name": "PDF to Text",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with an old-fashioned typewriter standing in front of it, complete unbroken shapes"
+  },
+  {
+    "id": "pdf-inspector",
+    "name": "PDF Metadata",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a magnifying glass over it and a blank tag shape hanging from one corner"
+  },
+  {
+    "id": "pdf-remove-metadata",
+    "name": "Remove PDF Metadata",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a large eraser block rubbing one corner, a blank detached tag shape floating away"
+  },
+  {
+    "id": "pdf-size-analyzer",
+    "name": "PDF Size Analyzer",
+    "category": "pdf",
+    "subject": "a classic balance scale with a central vertical post, a horizontal beam across the top and two hanging pans, one very large blank white paper sheet with a thick bold outline resting on the left pan, complete unbroken shapes on a solid pale pink background filling the entire frame"
+  },
+  {
+    "id": "pdf-watermark",
+    "name": "Add Watermark",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with one large solid star shape printed faintly across its middle"
+  },
+  {
+    "id": "pdf-page-numbers",
+    "name": "Add Page Numbers",
+    "category": "pdf",
+    "subject": "three fanned blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all, each sheet carrying one small solid round dot in its bottom corner"
+  },
+  {
+    "id": "pdf-screenshot",
+    "name": "PDF Screenshot",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline on a solid pale pink background filling the entire frame, one large camera in front covering the lower half of the sheet with a wide rectangular camera body, one very big circular lens in the centre of the body and a small viewfinder bump on top of the body"
+  },
+  {
+    "id": "pdf-delete-blank",
+    "name": "Remove Pages by Range",
+    "category": "pdf",
+    "subject": "a neat stack of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all with one stark completely white sheet separated out to one side with a dotted outline around it"
+  },
+  {
+    "id": "pdf-compare",
+    "name": "Compare PDFs",
+    "category": "pdf",
+    "subject": "exactly two large blank white paper sheets with thick bold dark red outlines and prominent folded top-right corners standing side by side and overlapping slightly in the centre, tall portrait sheets completely blank with no writing and no lines, on a solid pale pink background filling the entire frame edge to edge"
+  },
+  {
+    "id": "pdf-header-footer",
+    "name": "PDF Header & Footer",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline filling most of the frame on a solid pale pink background, one wide solid dark red band across the top inside edge of the sheet and one wide solid dark red band across the bottom inside edge, the middle of the sheet completely blank"
+  },
+  {
+    "id": "pdf-add-date",
+    "name": "Add Date to PDF",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline filling most of the frame on a solid pale pink background, one large calendar page card overlapping the lower centre of the sheet at least one third of the sheet width showing a clear grid of empty rounded squares, sheet completely blank with no writing and no lines"
+  },
+  {
+    "id": "pdf-bates",
+    "name": "Bates Numbering",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a round rubber stamp shape with a solid centre dot pressed in its bottom corner"
+  },
+  {
+    "id": "pdf-flatten",
+    "name": "Flatten PDF Form",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a rolling pin rolling flat across its surface"
+  },
+  {
+    "id": "pdf-structure",
+    "name": "PDF Structure Inspector",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline filling most of the frame on a solid pale pink background, three large stacked layer diamond shapes centred in front of the lower half of the sheet, sheet completely blank with no writing and no lines"
+  },
+  {
+    "id": "pdf-page-counter",
+    "name": "PDF Page Counter",
+    "category": "pdf",
+    "subject": "a tall neat stack of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all with a row of solid bead circles threaded on a rod standing in front of it"
+  },
+  {
+    "id": "pdf-page-dimensions",
+    "name": "PDF Page Size & Orientation",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with one bold double-headed arrow along its top edge and one along its side edge outside the sheet"
+  },
+  {
+    "id": "pdf-version",
+    "name": "PDF Version Checker",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline on a solid pale pink background filling the entire frame, one large round dark red badge with a bold white checkmark shape overlapping the bottom right corner of the sheet"
+  },
+  {
+    "id": "pdf-fonts",
+    "name": "PDF Font Inspector",
+    "category": "pdf",
+    "subject": "five large metal printing type blocks standing in a row in the centre in front of a large blank white paper sheet with a thick bold outline, cube blocks with raised plain circle and square shapes on their top faces, on a solid pale pink background filling the entire frame"
+  },
+  {
+    "id": "pdf-attachments",
+    "name": "PDF Attachment Extractor",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all held to a smaller blank sheet by one oversized paperclip"
+  },
+  {
+    "id": "pdf-color-space",
+    "name": "PDF Color Space Inspector",
+    "category": "pdf",
+    "subject": "three large overlapping circles in dark red and pink tones centred in front of a large blank white paper sheet with a thick bold outline, circles big and fully visible, on a solid pale pink background filling the entire frame"
+  },
+  {
+    "id": "text-to-pdf",
+    "name": "Text to PDF",
+    "category": "pdf",
+    "subject": "a blank card feeding down into an inbox tray holding one one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all"
+  },
+  {
+    "id": "markdown-to-pdf",
+    "name": "Markdown to PDF",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a large quill feather pen resting diagonally beside it"
+  },
+  {
+    "id": "docx-to-pdf",
+    "name": "Word to PDF",
+    "category": "pdf",
+    "subject": "one wide one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with a ribbon bookmark shape hanging from its top edge"
+  },
+  {
+    "id": "pptx-to-pdf",
+    "name": "PowerPoint to PDF",
+    "category": "pdf",
+    "subject": "one wide landscape one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all standing on small easel legs like a wide presentation board"
+  },
+  {
+    "id": "html-to-pdf",
+    "name": "HTML to PDF",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all in front of a simple browser window frame shape with three small solid dots along its top bar"
+  },
+  {
+    "id": "pdf-word-counter",
+    "name": "PDF Word Counter",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with an abacus frame of bead rows standing in front of it"
+  },
+  {
+    "id": "pdf-to-html",
+    "name": "PDF to HTML",
+    "category": "pdf",
+    "subject": "a large blank white paper sheet with a folded corner visible inside a browser window frame, the window has a header bar with three small solid dots, sheet boldly outlined and centred inside the window on a solid pale pink background filling the entire frame"
+  },
+  {
+    "id": "pdf-presentation",
+    "name": "PDF Presentation Mode",
+    "category": "pdf",
+    "subject": "one wide one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all mounted on a projector screen stand with two splayed triangular legs"
+  },
+  {
+    "id": "pdf-to-webp",
+    "name": "PDF to WebP",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline filling most of the frame on a solid pale pink background filling the entire frame, one very large picture frame covering most of the sheet surface showing a mountain and a sun, the picture frame at least half the width and half the height of the sheet, no writing and no lines anywhere"
+  },
+  {
+    "id": "pdf-to-jpg",
+    "name": "PDF to JPG",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all carrying one picture frame shape on it showing a mountain and a sun"
+  },
+  {
+    "id": "pdf-to-png",
+    "name": "PDF to PNG",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all carrying one picture frame shape showing a mountain, with a small checkerboard square pattern in one corner of the picture"
+  },
+  {
+    "id": "pdf-extract-odd-even",
+    "name": "Extract Odd or Even Pages",
+    "category": "pdf",
+    "subject": "two small stacks of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all, one stack sheets each marked with a solid dot and the other stack plain"
+  },
+  {
+    "id": "pdf-protect",
+    "name": "Protect PDF",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all standing behind a large shield shape with a padlock shape in the shield centre"
+  },
+  {
+    "id": "pdf-change-password",
+    "name": "Change PDF Password",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline on a solid pale pink background, a large padlock centred in front of the sheet with a large key shape inserted into its side showing a round key bow, a shaft and key teeth"
+  },
+  {
+    "id": "pdf-restrict",
+    "name": "Restrict PDF Permissions",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all behind three bold vertical barrier bars with a padlock shape at their base"
+  },
+  {
+    "id": "pdf-n-up",
+    "name": "N-up PDF (Pages per Sheet)",
+    "category": "pdf",
+    "subject": "one very large blank white paper sheet with a thick bold dark red outline divided into four equal smaller blank quadrants by one vertical divider bar and one horizontal divider bar forming a clear two by two grid, each quadrant a completely blank small page with no writing and no lines, on a solid pale pink background filling the entire frame"
+  },
+  {
+    "id": "pdf-booklet",
+    "name": "PDF Booklet Maker",
+    "category": "pdf",
+    "subject": "an open booklet of two blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all joined along a centre fold with two small staple dots on the spine"
+  },
+  {
+    "id": "pdf-crop",
+    "name": "Crop PDF",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all surrounded by four bold L-shaped corner crop marks standing outside its corners"
+  },
+  {
+    "id": "pdf-resize",
+    "name": "Resize PDF Pages",
+    "category": "pdf",
+    "subject": "one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all with bold double-headed arrows pointing outward from two opposite corners outside the sheet"
+  },
+  {
+    "id": "pdf-margins",
+    "name": "Add Margins to PDF",
+    "category": "pdf",
+    "subject": "one smaller one blank white paper sheet with a folded corner, completely blank with no writing, no lines, no marks at all centred inside a larger blank sheet leaving a wide even blank margin frame all around it"
+  },
+  {
+    "id": "pdf-interleave",
+    "name": "Merge Front & Back Scans",
+    "category": "pdf",
+    "subject": "two fanned stacks of blank white paper sheets with folded corners, papers completely blank with no writing, no lines, no marks at all interwoven into a single alternating overlapping stack"
+  },
+  {
+    "id": "csv-studio",
+    "name": "CSV Studio",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with one cell highlighted in a lighter tone, a pencil beside it"
+  },
+  {
+    "id": "json-studio",
+    "name": "JSON Studio",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes enclosing a stack of rounded blocks, no letters and no symbols inside"
+  },
+  {
+    "id": "json-formatter",
+    "name": "JSON Formatter",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes enclosing neat aligned rows of rounded blocks in a tidy grid"
+  },
+  {
+    "id": "mock-data-generator",
+    "name": "Mock Data Generator",
+    "category": "data",
+    "subject": "one complete large table grid of rounded rectangular cells fully filled across the whole grid with no empty or faded area, a magic wand with solid stars sprinkling over the top corner, all shapes only in deep teal, light teal and white on a solid pale cyan background filling the entire frame"
+  },
+  {
+    "id": "csv-analyzer",
+    "name": "CSV Analyzer",
+    "category": "data",
+    "subject": "one large table grid of rounded rectangular cells fully filled in deep teal and light teal, a large magnifying glass held over the centre of the grid showing only plain grid cells inside the lens and nothing else, on a solid pale cyan background filling the entire frame"
+  },
+  {
+    "id": "csv-cleaner",
+    "name": "CSV Cleaner",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with a broom sweeping across one corner and solid sparkle shapes"
+  },
+  {
+    "id": "csv-chart",
+    "name": "CSV Charts",
+    "category": "data",
+    "subject": "three bold ascending chart bars of increasing height standing on one baseline, no labels"
+  },
+  {
+    "id": "csv-duplicates",
+    "name": "Duplicate Row Finder",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with two identical rows highlighted in the lighter tone"
+  },
+  {
+    "id": "csv-missing",
+    "name": "Missing Value Analyzer",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with several cells left completely empty white among filled cells"
+  },
+  {
+    "id": "csv-split-column",
+    "name": "Column Splitter",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with one wide column cell split into two narrower cells by a bold divider shape"
+  },
+  {
+    "id": "csv-merge-columns",
+    "name": "Column Merger",
+    "category": "data",
+    "subject": "a large funnel shape pouring two cell columns into one wide merged column cell below it"
+  },
+  {
+    "id": "csv-sort-filter",
+    "name": "Sort & Filter Data",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with a bold up-down double arrow beside it and a funnel shape below"
+  },
+  {
+    "id": "csv-to-json",
+    "name": "CSV to JSON",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with a large curly brace shape standing behind the grid peeking out at the sides"
+  },
+  {
+    "id": "json-to-csv",
+    "name": "JSON to CSV",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes enclosing a neat table grid of rounded rectangular cells, all shapes only in deep teal, light teal and white with no other colours, no letters and no numbers, on a solid pale cyan background filling the entire frame"
+  },
+  {
+    "id": "json-validator",
+    "name": "JSON Validator",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes with a shield carrying a bold checkmark shape standing in front"
+  },
+  {
+    "id": "json-viewer",
+    "name": "JSON Viewer",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes seen through a large magnifying glass"
+  },
+  {
+    "id": "json-schema",
+    "name": "JSON Schema Generator",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes beside a clipboard board carrying rounded square outline shapes"
+  },
+  {
+    "id": "json-diff",
+    "name": "JSON Diff",
+    "category": "data",
+    "subject": "two large curly brace shapes side by side, one filled block inside one brace highlighted in a contrasting tone"
+  },
+  {
+    "id": "tsv-to-csv",
+    "name": "TSV to CSV",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with very wide gaps between the columns shown by horizontal bar shapes"
+  },
+  {
+    "id": "csv-to-tsv",
+    "name": "CSV to TSV",
+    "category": "data",
+    "subject": "one large table grid of rounded rectangular cells in deep teal and light teal only with no other colours, one column gap widened with a bold horizontal double-headed arrow stretching across the gap between cells, on a solid pale cyan background filling the entire frame"
+  },
+  {
+    "id": "csv-delimiter-converter",
+    "name": "CSV Delimiter Converter",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with small solid bar shapes standing between the cells in a row"
+  },
+  {
+    "id": "csv-validator",
+    "name": "CSV Validator",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with a shield carrying a bold checkmark shape overlapping one corner"
+  },
+  {
+    "id": "csv-formatter",
+    "name": "CSV Formatter",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells perfectly aligned under a long straight edge bar resting along its top edge"
+  },
+  {
+    "id": "statistics-calculator",
+    "name": "Statistics Calculator",
+    "category": "data",
+    "subject": "one bold smooth bell curve hill shape rising over a row of chart bars below it, no labels"
+  },
+  {
+    "id": "standard-deviation",
+    "name": "Standard Deviation Calculator",
+    "category": "data",
+    "subject": "one bold smooth bell curve hill shape with a wide lighter shaded band spread around its centre peak"
+  },
+  {
+    "id": "percentile-calculator",
+    "name": "Percentile Calculator",
+    "category": "data",
+    "subject": "ascending chart bars of increasing height with one horizontal cut line across them and a small triangle marker on the line"
+  },
+  {
+    "id": "yaml-json",
+    "name": "YAML â JSON",
+    "category": "data",
+    "subject": "a branching tree diagram shape of rounded blocks connected by plain connector lines, nested blocks branching outward"
+  },
+  {
+    "id": "json-minifier",
+    "name": "JSON Minifier",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes with rounded blocks squeezed tightly together between two bold inward arrows outside the braces"
+  },
+  {
+    "id": "json-sort-keys",
+    "name": "JSON Sort Keys",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes enclosing rounded blocks arranged in neat staggered rows of increasing length"
+  },
+  {
+    "id": "json-flatten",
+    "name": "JSON Flatten",
+    "category": "data",
+    "subject": "exactly two large curly brace shapes, one tall brace shape on the far left and one tall brace shape on the far right, enclosing one flat single horizontal row of rounded rectangular blocks along the bottom centre inside the braces, the braces tall and obvious, the whole subject centred and filling the frame, all shapes only in deep teal, light teal and white, no letters and no numbers, on a solid pale cyan background filling the entire frame"
+  },
+  {
+    "id": "json-unflatten",
+    "name": "JSON Unflatten",
+    "category": "data",
+    "subject": "one single wide row of rounded blocks at the bottom opening upward into a large pair of curly brace shapes on the left and right enclosing rising stacked blocks above it, the whole subject centred and filling the frame, all shapes only in deep teal, light teal and white, no letters and no numbers, on a solid pale cyan background filling the entire frame"
+  },
+  {
+    "id": "json-escape",
+    "name": "JSON Escape",
+    "category": "data",
+    "subject": "rounded blocks sealed inside a round glass jar shape with a solid lid on top"
+  },
+  {
+    "id": "json-unescape",
+    "name": "JSON Unescape",
+    "category": "data",
+    "subject": "rounded blocks spilling out of an open glass jar shape with its lid leaning beside it"
+  },
+  {
+    "id": "json-path",
+    "name": "JSONPath Tester",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes with a dotted winding path route travelling through rounded blocks to a round pin shape"
+  },
+  {
+    "id": "json-to-typescript",
+    "name": "JSON to TypeScript",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes behind three stacked layer shapes of rounded blocks"
+  },
+  {
+    "id": "csv-to-sql",
+    "name": "CSV to SQL INSERT",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells stacked above a database cylinder shape made of stacked discs, joined by a bold downward arrow between them"
+  },
+  {
+    "id": "json-to-sql",
+    "name": "JSON to SQL INSERT",
+    "category": "data",
+    "subject": "a large pair of curly brace shapes stacked above a database cylinder shape made of stacked discs, joined by a bold downward arrow between them"
+  },
+  {
+    "id": "mock-csv",
+    "name": "Mock CSV Generator",
+    "category": "data",
+    "subject": "a large table grid of rounded rectangular cells with a dice cube showing solid dot faces resting on one corner"
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "category": "developer",
+    "subject": "a magnifying glass over concentric target rings with one solid dot in the exact centre, bold simple circles, no numbers"
+  },
+  {
+    "id": "diff-checker",
+    "name": "Diff Checker",
+    "category": "developer",
+    "subject": "two blank cards side by side, each showing three rows of thick rounded rectangles, the right card has its middle row shifted slightly right and coloured light blue, with one large checkmark badge overlapping the bottom centre, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "jwt-decoder",
+    "name": "JWT Decoder",
+    "category": "developer",
+    "subject": "one large circular token divided into three separate vertical segment pieces with wide white gaps between the pieces forming one circle shape, left segment solid deep blue middle segment light blue right segment white with a blue outline, one magnifying glass ring overlapping the lower right segment with a thick handle, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "uuid-generator",
+    "name": "UUID Generator",
+    "category": "developer",
+    "subject": "one large flat deep-blue die cube with white dot pips beside a three-by-three grid of squares with one square in accent colour, complete flat shapes, no shading, no grey, no 3D"
+  },
+  {
+    "id": "base64",
+    "name": "Base64 Encoder",
+    "category": "developer",
+    "subject": "one sealed rounded box in the centre with three rows of coded block shapes on its front face made of small squares solid dots and short dashes, one thick downward arrow pointing onto the top of the box from above, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "timestamp-converter",
+    "name": "Timestamp Converter",
+    "category": "developer",
+    "subject": "one round clock face with two thick hands and no numbers, with one bold curved arrow circling around the clock"
+  },
+  {
+    "id": "color-tools",
+    "name": "Color Picker",
+    "category": "developer",
+    "subject": "one large colour wheel circle divided into wedge segments in deep blue light blue and white tones, with a pipette dropper shape leaning at its lower right side and three small colour squares below, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "contrast-checker",
+    "name": "Contrast Checker",
+    "category": "developer",
+    "subject": "one large circle split vertically with the left half solid deep blue and the right half white, wrapped by a thick blue outline around the whole circle, enclosed by a larger thick magnifying glass ring with a thick handle extending down to the right outside the circle, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "url-cleaner",
+    "name": "URL Cleaner",
+    "category": "developer",
+    "subject": "a chain link shape surrounded by soap bubbles and sparkles, being cleaned, bold link in centre with round bubbles around it"
+  },
+  {
+    "id": "regex-library",
+    "name": "Regex Patterns",
+    "category": "developer",
+    "subject": "a small bookshelf holding three upright completely blank books with one dot on each spine, no writing on the books"
+  },
+  {
+    "id": "base64-decode",
+    "name": "Base64 Decoder",
+    "category": "developer",
+    "subject": "one open box in deep blue and light blue only with a tilted open lid, three large square blocks in deep blue light blue and white carrying large dot patterns rising out of the box, one thick upward arrow in the centre, no brown no tan no cardboard colours, all shapes deep blue light blue and white only, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "url-encoder",
+    "name": "URL Encoder",
+    "category": "developer",
+    "subject": "a chain link shape on the left transforming by one bold arrow into rows of dots and short bars on the right, no letters"
+  },
+  {
+    "id": "url-decoder",
+    "name": "URL Decoder",
+    "category": "developer",
+    "subject": "rows of dots and short dash bars on the left transforming by one bold arrow into a chain link shape on the right, no letters"
+  },
+  {
+    "id": "html-entities",
+    "name": "HTML Encoder",
+    "category": "developer",
+    "subject": "two very large angle bracket chevron shapes facing each other on the left and right edges of the frame, between them exactly three very large shapes in a row: one solid deep blue circle, one large white square with a thick blue outline, and one light blue circle, all shapes deep blue light blue and white only, no grey no green no other colours, no tiny dots, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "html-decode",
+    "name": "HTML Decoder",
+    "category": "developer",
+    "subject": "two large angle bracket chevron shapes facing outward away from each other with a gap between them, square blocks emerging upward from the gap with one thick up arrow, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "hash-generator",
+    "name": "Hash Generator",
+    "category": "developer",
+    "subject": "one tilted open box spilling several square blocks with dot patterns out of its top, the largest block in front carrying concentric curved fingerprint arcs on its face, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "nanoid-generator",
+    "name": "Nano ID Generator",
+    "category": "developer",
+    "subject": "a cluster of scattered small solid dots and short vertical bars inside two simple bracket shapes, confetti-like pattern, no letters"
+  },
+  {
+    "id": "sql-formatter",
+    "name": "SQL Formatter",
+    "category": "developer",
+    "subject": "neat stacked aligned rounded rectangles in tidy rows with stepped indents on the left side, like tidy building blocks, no text lines at all"
+  },
+  {
+    "id": "sql-minifier",
+    "name": "SQL Minifier",
+    "category": "developer",
+    "subject": "one thick rounded rectangle squeezed between two bold inward arrows pointing in from the left and right outside the rectangle, dots inside the rectangle"
+  },
+  {
+    "id": "yaml-formatter",
+    "name": "YAML Formatter",
+    "category": "developer",
+    "subject": "rounded rectangles stacked with increasing left indent steps forming a descending staircase hierarchy, tidy aligned blocks, no text lines at all"
+  },
+  {
+    "id": "xml-formatter",
+    "name": "XML Formatter",
+    "category": "developer",
+    "subject": "two angle bracket shapes enclosing neat aligned rounded rectangles stacked in tidy rows between them, pure bracket shapes, no text lines"
+  },
+  {
+    "id": "xml-validator",
+    "name": "XML Validator",
+    "category": "developer",
+    "subject": "one shield shape with a bold checkmark in its centre, flanked by two angle bracket shapes on either side, no text"
+  },
+  {
+    "id": "cron-helper",
+    "name": "Cron Expression Helper",
+    "category": "developer",
+    "subject": "one round clock face with two thick hands pointing up and right, positioned in front of a calendar page shape behind it showing a three-by-three grid of small circles with one circle filled solid, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "http-status",
+    "name": "HTTP Status Codes",
+    "category": "developer",
+    "subject": "one traffic light shape made of a vertical rounded rectangle holding three large stacked circles, the top circle filled solid blue and the lower two circles pale light blue, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "mime-lookup",
+    "name": "MIME Type Lookup",
+    "category": "developer",
+    "subject": "a magnifying glass held over a plain folder with three colored dots on it, one single subject cluster, bold simple shapes"
+  },
+  {
+    "id": "user-agent",
+    "name": "User-Agent Inspector",
+    "category": "developer",
+    "subject": "one large friendly robot head filling most of the frame, two round eyes, a grille mouth and an antenna with a dot on top, bold flat shapes centred with small margin, no other objects"
+  },
+  {
+    "id": "browser-info",
+    "name": "Browser Info",
+    "category": "developer",
+    "subject": "one browser window card with a top bar holding three small circles, and one large eye shape centred inside the window with a solid circular pupil, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "keyboard-tester",
+    "name": "Keyboard Inspector",
+    "category": "developer",
+    "subject": "one bold computer keyboard seen from the front, rows of large completely blank rounded keycap squares with no marks, one keycap highlighted with a single accent dot"
+  },
+  {
+    "id": "hex-encoder",
+    "name": "Hex Encoder",
+    "category": "developer",
+    "subject": "three hexagonal blocks stacked in a pyramid, each face showing a pattern of small squares and dots, with one thick downward arrow above the stack pointing at the top hexagon, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "hex-decoder",
+    "name": "Hex Decoder",
+    "category": "developer",
+    "subject": "one hexagonal box outline with its lid tilted open, square blocks rising out of the top with one thick upward arrow emerging from the centre, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "binary-converter",
+    "name": "Text â Binary",
+    "category": "developer",
+    "subject": "one wide horizontal rounded panel holding two rows of large round toggle knobs, filled solid blue circles alternating with pale empty circles with blue outlines, evenly spaced like a row of switches, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "ascii-converter",
+    "name": "Text â ASCII Codes",
+    "category": "developer",
+    "subject": "two stacked rounded rectangle cards with thick blue outlines and white interiors separated by a wide white gap, top card interior shows only three rows of thick short rounded rectangles and large solid dots with wide spacing, bottom card interior shows only three rows of large squares with wide spacing, one thick circular double-headed arrow outside both cards on the right side connecting them, no thin lines anywhere, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "octal-converter",
+    "name": "Text â Octal",
+    "category": "developer",
+    "subject": "eight solid dots arranged in a circle around one short horizontal bar in the centre, bold dot ring, no numbers"
+  },
+  {
+    "id": "unicode-converter",
+    "name": "Unicode Escape Converter",
+    "category": "developer",
+    "subject": "three rounded blocks on the left transforming by one bold double-headed arrow into rows of dots and dash bars on the right, no letters"
+  },
+  {
+    "id": "code-point-converter",
+    "name": "Text â Unicode Code Points",
+    "category": "developer",
+    "subject": "four very large solid circles in a row on the left half of the frame and four very large four-point star shapes in a row on the right half, stars the same height as the circles, one very thick curved double-headed arrow above the row, all shapes filling most of the frame height, circles deep blue and stars light blue, no small shapes, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "base32-encoder",
+    "name": "Base32 Encode / Decode",
+    "category": "developer",
+    "subject": "one wide funnel hopper at the top pouring three large square blocks with dot patterns downward into one open box tray below, blocks arranged in a neat vertical column through the funnel neck, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "rot13",
+    "name": "ROT13",
+    "category": "developer",
+    "subject": "two bold curved arrows forming a circle around a stack of rounded blocks with dots, clear rotation motion, no letters"
+  },
+  {
+    "id": "morse-code",
+    "name": "Morse Code Translator",
+    "category": "developer",
+    "subject": "one centred group of large solid dots and thick horizontal dash bars in three neat rows, the whole group surrounded by generous pale margin on all sides and not touching any edge, dots and dashes only, no other object"
+  },
+  {
+    "id": "unicode-inspector",
+    "name": "Unicode Character Inspector",
+    "category": "developer",
+    "subject": "a magnifying glass focused on one large diamond shape with a single dot in its centre, bold simple shapes, no letters"
+  },
+  {
+    "id": "url-parser",
+    "name": "URL Parser",
+    "category": "developer",
+    "subject": "one large magnifying glass in deep blue over one large chain link splitting into three large coloured segments, the link fills the centre, magnifying glass handle diagonal, bold flat shapes only, no black outlines"
+  },
+  {
+    "id": "utm-cleaner",
+    "name": "UTM Cleaner",
+    "category": "developer",
+    "subject": "a blank tag shape being cleaned by a large eraser with soap bubble dots and sparkles around it, no text on the tag"
+  },
+  {
+    "id": "query-string-builder",
+    "name": "Query String Builder",
+    "category": "developer",
+    "subject": "two interlocking chain links beside three stacked rounded tag blocks with dots on them, one connected cluster, no text"
+  },
+  {
+    "id": "query-string-parser",
+    "name": "Query String Parser",
+    "category": "developer",
+    "subject": "a magnifying glass over a chain link shape with three small rounded blocks fanning out below it, no text"
+  },
+  {
+    "id": "utm-builder",
+    "name": "UTM Link Builder",
+    "category": "developer",
+    "subject": "a chain link attached to a blank price-tag shape containing stacked dots, one connected cluster, no text on the tag"
+  },
+  {
+    "id": "http-client",
+    "name": "HTTP Client",
+    "category": "developer",
+    "subject": "one large wireframe globe circle in the upper right taking up half the frame with thick latitude and longitude arcs, one deep blue rounded rectangle card in the lower left taking up half the frame with three thick white rounded rectangle bars inside it, one thick curved arrow between the card and the globe pointing toward the globe, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "curl-converter",
+    "name": "cURL Converter",
+    "category": "developer",
+    "subject": "two overlapping rounded window cards, the front card deep blue with white rounded rectangle bars, linked by one thick curved double-headed arrow swooping between the cards, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "curl-generator",
+    "name": "cURL Generator",
+    "category": "developer",
+    "subject": "one solid deep blue rounded rectangle code window filled with three rows of thick white rounded rectangle bars of different lengths, one thick light blue curved arrow curling over the top edge of the window like a hook, one solid white gear with a blue outline overlapping the lower right corner of the window, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "fetch-generator",
+    "name": "fetch() Code Generator",
+    "category": "developer",
+    "subject": "one code window card with a thick blue outline and white interior showing only three rows of very thick short rounded rectangles with wide gaps between rows and no thin lines, one very large thick downward arrow above the window pointing into the window and holding one large rounded square block at its tip, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "axios-generator",
+    "name": "Axios Code Generator",
+    "category": "developer",
+    "subject": "one deep blue rounded rectangle code window with white thick rounded rectangle bars inside, wrapped by one large thick curved arrow looping around the top and right side of the window, and one solid gear shape overlapping the lower right corner outside the window, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "httpie-generator",
+    "name": "HTTPie Command Generator",
+    "category": "developer",
+    "subject": "one terminal window card with rows of dashed thick rounded rectangles inside, and one large lightning bolt shape overlapping the upper right corner of the window outside it, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "http-headers-reference",
+    "name": "HTTP Headers Reference",
+    "category": "developer",
+    "subject": "one open book shape with a thick spine at the bottom centre, each page showing one very thick horizontal rounded header bar at the top and two shorter thick rounded bars below, plus one bookmark ribbon hanging from the top, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "git-commands",
+    "name": "Git Command Reference",
+    "category": "developer",
+    "subject": "one terminal window card with a thick Y-shaped branch symbol in its upper centre formed by thick lines ending in three solid circles, and two short rows of thick rounded rectangles below it, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "ascii-table",
+    "name": "ASCII Table",
+    "category": "developer",
+    "subject": "one large upright grid board with thick outline and a three-by-three grid of empty cells, each cell holding one solid circle or one small square alternating blue and light blue, top row cells are taller blank header cells, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "gitignore-generator",
+    "name": "Gitignore Generator",
+    "category": "developer",
+    "subject": "one document sheet with a very thick blue outline border white interior and a folded corner, one very large prohibition badge with a thick blue circle outline and one thick diagonal bar centred on the lower half of the sheet, no funnel and no small dots, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "conventional-commit",
+    "name": "Conventional Commit Builder",
+    "category": "developer",
+    "subject": "one ticket stub card with a semicircular notch cut on each side edge and three short thick rounded rectangle bars inside, overlapped at the lower right corner by a large round badge containing a thick checkmark shape, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "git-branch-name",
+    "name": "Git Branch Name Generator",
+    "category": "developer",
+    "subject": "one thick Y-shaped branch diagram formed by thick lines, a single stem rising from the bottom centre splitting into two arms curving upward left and upward right, with one solid circle at each of the three ends, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "semver-calculator",
+    "name": "SemVer Calculator",
+    "category": "developer",
+    "subject": "a simple calculator device with blank rounded square buttons in neat rows, no numbers on buttons, beside three small stacked discs"
+  },
+  {
+    "id": "semver-parser",
+    "name": "SemVer Parser",
+    "category": "developer",
+    "subject": "a funnel sorting three solid dots down into three stacked rounded bins, one falling stream of dots, no text"
+  },
+  {
+    "id": "github-url-parser",
+    "name": "GitHub URL Parser",
+    "category": "developer",
+    "subject": "two thick chain links pulled apart from each other in the centre, with a magnifying glass ring overlapping the gap between the separated links, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "sql-insert-generator",
+    "name": "SQL INSERT Generator",
+    "category": "developer",
+    "subject": "a funnel dropping three rounded blocks into the open top of a database cylinder below, one connected cluster, no text"
+  },
+  {
+    "id": "sql-in-clause",
+    "name": "SQL IN Clause Generator",
+    "category": "developer",
+    "subject": "a database cylinder beside a square bracket shape enclosing three dots in a row, pure bracket shape, no text"
+  },
+  {
+    "id": "mock-json",
+    "name": "Mock JSON Generator",
+    "category": "developer",
+    "subject": "two large curly bracket shapes enclosing three stacked rounded rectangles and colored dots inside, pure bracket shapes only, no text"
+  },
+  {
+    "id": "html-formatter",
+    "name": "HTML Formatter",
+    "category": "developer",
+    "subject": "one window card framed on its left and right edges by two large angle bracket chevron shapes, inside the card three neat rows of thick rounded rectangles all of equal length and evenly spaced, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "html-minifier",
+    "name": "HTML Minifier",
+    "category": "developer",
+    "subject": "two large angle bracket chevron shapes pointing inward toward each other from left and right, squeezing one single short thick horizontal bar located between their tips, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "css-formatter",
+    "name": "CSS Formatter",
+    "category": "developer",
+    "subject": "one code window card with a thick vertical alignment bar along its left inner edge and three perfectly neat rows of thick rounded rectangles of differing lengths stacked evenly with wide spacing, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "css-minifier",
+    "name": "CSS Minifier",
+    "category": "developer",
+    "subject": "one code window card squeezed from left and right by two large thick inward-pointing arrows outside the card pointing at its centre, inside the card only one single short thick horizontal bar remains, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "html-playground",
+    "name": "HTML / CSS / JS Playground",
+    "category": "developer",
+    "subject": "one browser window card with a thick blue outline, its top bar holding three large circles in deep blue light blue and white, inside the window two large angle bracket chevron shapes facing each other in the centre, no other objects, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "css-playground",
+    "name": "CSS Playground",
+    "category": "developer",
+    "subject": "one code window card showing only three rows of very thick short rounded rectangles with wide white gaps between the rows, one large paint roller placed diagonally across the front covering the middle row with a light blue painted patch, no thin lines anywhere, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "javascript-playground",
+    "name": "JavaScript Playground",
+    "category": "developer",
+    "subject": "one code window card with a curly brace shape on each side edge, one large right-pointing triangle play button solid in the centre, and two small four-point star sparkles in the upper corners, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "regex-escape",
+    "name": "Regex Escape",
+    "category": "developer",
+    "subject": "a magnifying glass focused on one square bracket shape with a short diagonal slash bar immediately beside it, pure shapes only, no text"
+  },
+  {
+    "id": "regex-splitter",
+    "name": "Regex Splitter",
+    "category": "developer",
+    "subject": "a pair of scissors cutting a thick ribbon band apart in the middle, clear gap between the two ribbon pieces, complete unbroken scissor shapes"
+  },
+  {
+    "id": "regex-match-extractor",
+    "name": "Regex Match Extractor",
+    "category": "developer",
+    "subject": "one horseshoe magnet pulling three solid dots toward itself from a scattered group of dots, complete bold magnet shape"
+  },
+  {
+    "id": "jwt-generator",
+    "name": "JWT Generator / Signer",
+    "category": "developer",
+    "subject": "one large circular token divided into three vertical segments in deep blue light blue and white with thick blue outlines filling most of the frame, with one light blue ribbon seal hanging below the circle, no grey colours and no pen, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "subnet-calculator",
+    "name": "Subnet / CIDR Calculator",
+    "category": "developer",
+    "subject": "one central solid dot connected by four thick lines to four large solid dots at top, bottom, left and right, all dots deep blue and large, on plain pale background, no pale circle, no thin lines, no numbers"
+  },
+  {
+    "id": "cidr-splitter",
+    "name": "Subnet Splitter",
+    "category": "developer",
+    "subject": "one large circle divided by thick straight lines into three wedge slices, with the smallest wedge slice pulled slightly outward away from the circle, solid blue and light blue slices, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "ip-range-to-cidr",
+    "name": "IP Range to CIDR",
+    "category": "developer",
+    "subject": "one funnel shape at the top wide opening narrowing downward, four small squares entering the wide top and one single large square emerging from the narrow bottom into a tray, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "ipv6-calculator",
+    "name": "IPv6 Calculator",
+    "category": "developer",
+    "subject": "one horizontal chain of five very large interlocking hexagonal blocks linked edge to edge stretching across the full width of the frame in a gentle arc, the hexagons filling most of the frame height, alternating deep blue and light blue, no small dots, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "ip-converter",
+    "name": "IP Address Converter",
+    "category": "developer",
+    "subject": "one horizontal row of four large rounded square blocks evenly spaced, with one thick double-headed horizontal arrow spanning above the row from the first block to the fourth block, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "chmod-calculator",
+    "name": "chmod Calculator",
+    "category": "developer",
+    "subject": "one padlock body with a thick rounded shackle at the top, and a three-by-three grid of round buttons on the lower half of the padlock body like a keypad, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "code-to-image",
+    "name": "Code to Image",
+    "category": "developer",
+    "subject": "one picture frame card showing a simple mountain shape and a sun circle inside, overlapped at its lower left corner by a smaller deep blue code window card with two white curly brace shapes on its sides, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "unix-timestamp",
+    "name": "Unix Timestamp",
+    "category": "developer",
+    "subject": "one hourglass with falling solid sand dots from the top chamber to the bottom chamber, complete unbroken hourglass shape, no numbers"
+  },
+  {
+    "id": "camel-case",
+    "name": "camelCase",
+    "category": "developer",
+    "subject": "a skyline silhouette made of three rounded-top square towers joined at the top by two smooth rounded humps, with narrow white vertical gaps cut upward from the bottom between the towers separating their lower halves so the towers read as separate blocks joined only at the top, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "pascal-case",
+    "name": "PascalCase",
+    "category": "developer",
+    "subject": "three tall solid rounded rectangular blocks standing on one baseline, each block topped with a small solid triangle cap like a roof, plain bold shapes, no letters, no dots, no figures"
+  },
+  {
+    "id": "snake-case",
+    "name": "snake_case",
+    "category": "developer",
+    "subject": "one thick wavy horizontal ribbon made of three rounded segments joined in a smooth S curve, like a segmented snake wave, no letters"
+  },
+  {
+    "id": "kebab-case",
+    "name": "kebab-case",
+    "category": "developer",
+    "subject": "one horizontal row of four large rounded square blocks separated from each other by three thick short horizontal dash bars placed evenly between the blocks, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "slug-generator",
+    "name": "Slug Generator",
+    "category": "developer",
+    "subject": "a cute snail in profile with a large spiral shell and two antennae with dot tips, one single snail subject, no text"
+  },
+  {
+    "id": "whitespace-visualizer",
+    "name": "Whitespace Visualizer",
+    "category": "developer",
+    "subject": "three solid rounded blocks separated by neat rows of small hollow open circles floating in the gaps between the blocks, showing invisible spaces"
+  },
+  {
+    "id": "constant-case",
+    "name": "CONSTANT_CASE",
+    "category": "developer",
+    "subject": "three thick horizontal rounded bars stacked vertically, all exactly the same length and flush aligned on the left, alternating deep blue and light blue like stacked planks, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "dot-case",
+    "name": "dot.case",
+    "category": "developer",
+    "subject": "one horizontal row of four large rounded square blocks separated from each other by three solid circular dots placed evenly between the blocks, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "path-case",
+    "name": "path/case",
+    "category": "developer",
+    "subject": "three rounded rectangular blocks placed along descending diagonal steps, separated by short diagonal slash bars, like steps going down, no letters"
+  },
+  {
+    "id": "lowercase",
+    "name": "lowercase",
+    "category": "developer",
+    "subject": "three short solid rounded rectangular blocks of equal low height standing on one baseline, plain blocks with completely smooth tops, no dots on top, no heads, no figures, no letters"
+  },
+  {
+    "id": "uppercase",
+    "name": "UPPERCASE",
+    "category": "developer",
+    "subject": "three tall solid rounded rectangular blocks all the same tall height standing in a row on one baseline, taller than wide, no letters"
+  },
+  {
+    "id": "title-case",
+    "name": "Title Case",
+    "category": "developer",
+    "subject": "rounded blocks in alternating tall short tall short heights standing on one baseline, a clear rhythm pattern, no letters"
+  },
+  {
+    "id": "sentence-case",
+    "name": "Sentence case",
+    "category": "developer",
+    "subject": "one tall solid rounded block followed by three shorter rounded blocks all resting on the same baseline, decreasing rhythm, no letters"
+  },
+  {
+    "id": "clamp-generator",
+    "name": "CSS clamp() Generator",
+    "category": "developer",
+    "subject": "one large C-shaped clamp tool gripping one rounded rectangular block tightly between its top and bottom jaws, clamp opening facing right, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "hex-viewer",
+    "name": "Hex Viewer",
+    "category": "developer",
+    "subject": "one magnifying glass centred over a tight cluster of seven interlocking hexagonal tiles forming a honeycomb shape, tile outlines thick and solid, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "px-to-rem",
+    "name": "px â rem / em Converter",
+    "category": "developer",
+    "subject": "one large rounded square block with a bold double-headed horizontal arrow above it, and one much smaller rounded square below the arrow, showing scale change, no numbers"
+  },
+  {
+    "id": "viewport-calculator",
+    "name": "Viewport Unit Calculator",
+    "category": "developer",
+    "subject": "one wide rounded rectangle window with bold diagonal outward arrows pushing out from its top corners, showing size expansion, no numbers"
+  },
+  {
+    "id": "grid-calculator",
+    "name": "8px Grid Calculator",
+    "category": "developer",
+    "subject": "one square board divided by two thick vertical bars and one thick horizontal bar into six equal rectangular cells, the centre cell filled solid blue, and a row of three round buttons below the board, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "golden-ratio",
+    "name": "Golden Ratio Calculator",
+    "category": "developer",
+    "subject": "one square subdivided into nested smaller squares along one edge with decreasing sizes, containing one smooth spiral arc winding inward across the nested squares, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "number-base-converter",
+    "name": "Number Base Converter",
+    "category": "developer",
+    "subject": "three stacks of solid dots of increasing height, small medium and tall stacks, with one bold curved arrow above them, no numbers"
+  },
+  {
+    "id": "random-string",
+    "name": "Random String Generator",
+    "category": "developer",
+    "subject": "one large rounded die cube with dot pips on its faces, above scattered dots and short bars, bold and simple, no letters"
+  },
+  {
+    "id": "secret-generator",
+    "name": "Secret Key Generator",
+    "category": "developer",
+    "subject": "a closed round safe box with a circular dial with no numbers and a keyhole in the centre, small sparkle dots around it"
+  },
+  {
+    "id": "file-hash",
+    "name": "File Hash / Checksum",
+    "category": "developer",
+    "subject": "one document sheet with a very thick deep blue outline border white interior and a folded top right corner, one large fingerprint made of thick concentric curved arcs centred and filling most of the sheet, no other marks on the sheet, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "totp-generator",
+    "name": "2FA Code Generator (TOTP)",
+    "category": "developer",
+    "subject": "a smartphone shape with a circular timer ring and six dots in a row on its completely blank screen, no numbers anywhere"
+  },
+  {
+    "id": "key-pair-generator",
+    "name": "Key Pair Generator",
+    "category": "developer",
+    "subject": "two overlapping key shapes side by side pointing down to the right, the left key filled solid deep blue and the right key white with a thick blue outline, each key having one round head and two teeth, bold simple shapes, one single centred subject, strictly no letters, no numbers, no words, no writing-like lines, no text-like marks"
+  },
+  {
+    "id": "ssh-key-generator",
+    "name": "SSH Key Generator",
+    "category": "developer",
+    "subject": "one very large ornate metal key placed diagonally across the centre in front of a plain rounded rectangle screen shape behind it, the key fills most of the frame, screen completely blank with no dots no dashes and no marks, flat bold shapes"
+  },
+  {
+    "id": "rsa-key-generator",
+    "name": "RSA Key Generator",
+    "category": "developer",
+    "subject": "one large ornate metal key placed diagonally with a small padlock overlapping the round bow of the key, one clustered subject, complete shapes"
+  },
+  {
+    "id": "og-image-maker",
+    "name": "Open Graph Image (1200Ã630)",
+    "category": "developer",
+    "subject": "one wide landscape picture frame containing a mountain triangle and a circle sun inside it, four small corner crop marks outside the frame corners"
+  },
+  {
+    "id": "markdown-editor",
+    "name": "Markdown Editor",
+    "category": "text",
+    "subject": "open notebook with completely blank pages and no marks, a pencil resting diagonally on the page, complete unbroken shapes"
+  },
+  {
+    "id": "text-cleaner",
+    "name": "Text Cleaner",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks, one large eraser block beside the book"
+  },
+  {
+    "id": "word-counter",
+    "name": "Word Counter",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks, a small abacus with round beads beside the book"
+  },
+  {
+    "id": "case-converter",
+    "name": "Case Converter",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks, one bold arrow pointing up and one bold arrow pointing down beside the book"
+  },
+  {
+    "id": "markdown-preview",
+    "name": "Markdown Preview",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks inside a simple blank screen frame"
+  },
+  {
+    "id": "text-analyzer",
+    "name": "Text Analyzer",
+    "category": "text",
+    "subject": "magnifying glass held over an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "character-counter",
+    "name": "Character Counter",
+    "category": "text",
+    "subject": "abacus with rows of round beads standing in front of an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "reading-time",
+    "name": "Reading Time",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks, a round clock with two hands and no numbers beside the book"
+  },
+  {
+    "id": "remove-duplicate-lines",
+    "name": "Remove Duplicate Lines",
+    "category": "text",
+    "subject": "neat stack of three thick completely blank slabs with no marks, one extra slab set apart beside the stack"
+  },
+  {
+    "id": "sort-lines",
+    "name": "Sort Lines",
+    "category": "text",
+    "subject": "stack of thick completely blank slabs in neat size order, widest at the bottom, no marks on the slabs"
+  },
+  {
+    "id": "reverse-lines",
+    "name": "Reverse Lines",
+    "category": "text",
+    "subject": "stack of thick completely blank slabs with one bold curved arrow looping over the top of the stack"
+  },
+  {
+    "id": "remove-empty-lines",
+    "name": "Remove Empty Lines",
+    "category": "text",
+    "subject": "three thick completely blank slabs stacked with the top slab floating high above the stack separated by a clear wide gap, no marks, large in frame"
+  },
+  {
+    "id": "extract-urls",
+    "name": "Extract URLs",
+    "category": "text",
+    "subject": "two thick interlocked chain links beside an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "extract-emails",
+    "name": "Extract Emails",
+    "category": "text",
+    "subject": "blank envelope with a triangular flap and no marks, resting on an open book with completely blank pages"
+  },
+  {
+    "id": "extract-hashtags",
+    "name": "Extract Hashtags",
+    "category": "text",
+    "subject": "two completely blank hanging tag shapes with no marks, beside an open book with completely blank pages"
+  },
+  {
+    "id": "extract-mentions",
+    "name": "Extract Mentions",
+    "category": "text",
+    "subject": "blank speech bubble containing only three solid dots, above an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "lorem-ipsum",
+    "name": "Lorem Ipsum",
+    "category": "text",
+    "subject": "large feather quill resting diagonally on an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "text-diff",
+    "name": "Text Diff",
+    "category": "text",
+    "subject": "two overlapping paper sheets each with a thick dark outline border, sheets completely blank inside with no marks and no lines, one sheet offset to the right, large in frame"
+  },
+  {
+    "id": "find-replace",
+    "name": "Find & Replace",
+    "category": "text",
+    "subject": "one very large magnifying glass filling most of the frame over an open book with completely blank pages, one bold curved arrow beneath the book"
+  },
+  {
+    "id": "line-numbers",
+    "name": "Line Numbers",
+    "category": "text",
+    "subject": "stack of thick completely blank slabs, each slab marked with one solid round dot on its left end, no numbers, no marks elsewhere"
+  },
+  {
+    "id": "markdown-to-html",
+    "name": "Markdown to HTML",
+    "category": "text",
+    "subject": "two very large thick interlocked chain links placed horizontally beside an open book with completely blank pages, the chain links as large as the book itself"
+  },
+  {
+    "id": "html-to-markdown",
+    "name": "HTML to Markdown",
+    "category": "text",
+    "subject": "two thick interlocked chain links dissolving into an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "markdown-toc",
+    "name": "Markdown TOC Generator",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks, a ribbon bookmark hanging from the top edge and three thick blank blocks of decreasing width on the left page"
+  },
+  {
+    "id": "markdown-link-extractor",
+    "name": "Markdown Link Extractor",
+    "category": "text",
+    "subject": "magnifying glass held over two thick interlocked chain links on an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "markdown-formatter",
+    "name": "Markdown Formatter",
+    "category": "text",
+    "subject": "neat stack of four thick completely blank slabs with one thick horizontal bar in a contrasting flat colour resting across the top slab, the bar as thick as one slab, no marks"
+  },
+  {
+    "id": "duplicate-word-finder",
+    "name": "Duplicate Word Finder",
+    "category": "text",
+    "subject": "two identical thick completely blank blocks stacked with the top block offset slightly, no marks"
+  },
+  {
+    "id": "repeated-phrase-finder",
+    "name": "Repeated Phrase Finder",
+    "category": "text",
+    "subject": "three overlapping blank speech bubbles, each bubble containing only three solid dots"
+  },
+  {
+    "id": "shuffle-lines",
+    "name": "Shuffle Lines",
+    "category": "text",
+    "subject": "fan of thick completely blank slabs spread at different angles, no marks on the slabs"
+  },
+  {
+    "id": "trim-whitespace",
+    "name": "Trim Whitespace",
+    "category": "text",
+    "subject": "scissors cutting the end of one thick blank ribbon strip, the ribbon completely blank with no marks"
+  },
+  {
+    "id": "remove-extra-spaces",
+    "name": "Remove Extra Spaces",
+    "category": "text",
+    "subject": "two thick completely blank blocks pushed close together by two bold arrows pointing inward from left and right, no marks"
+  },
+  {
+    "id": "strip-html-tags",
+    "name": "Strip HTML Tags",
+    "category": "text",
+    "subject": "one large completely blank tag shape with no marks and no symbol, a pair of scissors beside it"
+  },
+  {
+    "id": "smart-quotes",
+    "name": "Smart Quotes to Straight",
+    "category": "text",
+    "subject": "two blank speech bubbles facing each other, each containing only three solid dots"
+  },
+  {
+    "id": "extract-numbers",
+    "name": "Extract Numbers",
+    "category": "text",
+    "subject": "abacus with three rows of round beads, viewed straight on"
+  },
+  {
+    "id": "extract-phone-numbers",
+    "name": "Extract Phone Numbers",
+    "category": "text",
+    "subject": "classic telephone handset with a complete unbroken curved shape beside a small abacus with round beads"
+  },
+  {
+    "id": "sentence-counter",
+    "name": "Sentence Counter",
+    "category": "text",
+    "subject": "three blank speech bubbles stacked in a column, each containing only one solid dot"
+  },
+  {
+    "id": "paragraph-counter",
+    "name": "Paragraph Counter",
+    "category": "text",
+    "subject": "two large completely blank rectangular blocks of equal size standing side by side with a narrow vertical gap between them, thick outlines, no marks, no other objects"
+  },
+  {
+    "id": "line-counter",
+    "name": "Line Counter",
+    "category": "text",
+    "subject": "tall stack of five thick completely blank slabs, no marks on the slabs"
+  },
+  {
+    "id": "markdown-diff",
+    "name": "Markdown Diff",
+    "category": "text",
+    "subject": "two overlapping completely blank paper sheets with no marks, one sheet crossed by a diagonal ribbon band"
+  },
+  {
+    "id": "fancy-text-generator",
+    "name": "Fancy Text Generator",
+    "category": "text",
+    "subject": "ornate empty picture frame with completely blank centre and no marks, small star shapes at the corners"
+  },
+  {
+    "id": "bold-text-generator",
+    "name": "Bold Text Generator",
+    "category": "text",
+    "subject": "one oversized chunky thick solid block standing on an open book with completely blank pages, no marks"
+  },
+  {
+    "id": "italic-text-generator",
+    "name": "Italic Text Generator",
+    "category": "text",
+    "subject": "stack of three thick completely blank slabs leaning strongly and diagonally far to the right like a tilting tower, no marks, large in frame"
+  },
+  {
+    "id": "cursive-text-generator",
+    "name": "Cursive Text Generator",
+    "category": "text",
+    "subject": "one single flowing ribbon curling in smooth complete waves, the ribbon completely blank"
+  },
+  {
+    "id": "strikethrough-text",
+    "name": "Strikethrough Text",
+    "category": "text",
+    "subject": "one thick completely blank slab with one bold horizontal band crossing its middle, no marks"
+  },
+  {
+    "id": "upside-down-text",
+    "name": "Upside Down Text",
+    "category": "text",
+    "subject": "one closed book turned upside down with its spine along the bottom edge and a ribbon bookmark hanging below the bottom edge, cover completely blank with no marks"
+  },
+  {
+    "id": "small-caps-text",
+    "name": "Small Caps Text",
+    "category": "text",
+    "subject": "one large solid block beside a smaller matching solid block of the same shape, no marks"
+  },
+  {
+    "id": "bubble-text",
+    "name": "Bubble Text",
+    "category": "text",
+    "subject": "cluster of round soap bubbles of different sizes, each bubble a plain circle outline with one small highlight dot"
+  },
+  {
+    "id": "fancy-to-plain-text",
+    "name": "Fancy Text to Plain Text",
+    "category": "text",
+    "subject": "one plain completely blank slab resting flat on top of an open book with completely blank pages, the slab large and covering the centre of the book, no ornament, no marks"
+  },
+  {
+    "id": "text-redactor",
+    "name": "Text Redactor",
+    "category": "text",
+    "subject": "open book with completely blank pages and no marks, one thick dark redaction bar lying across the right page"
+  },
+  {
+    "id": "encrypt-text",
+    "name": "Encrypt Text",
+    "category": "text",
+    "subject": "closed padlock with a complete unbroken shackle resting on an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "decrypt-text",
+    "name": "Decrypt Text",
+    "category": "text",
+    "subject": "open padlock with its shackle swung open, resting on an open book with completely blank pages and no marks"
+  },
+  {
+    "id": "gradient-generator",
+    "name": "Gradient Generator",
+    "category": "design",
+    "subject": "rectangular swatch card divided into four horizontal flat colour bands, no marks"
+  },
+  {
+    "id": "svg-tools",
+    "name": "SVG Viewer",
+    "category": "design",
+    "subject": "blank picture frame containing one simple circle, one triangle and one square geometric shape, no marks"
+  },
+  {
+    "id": "palette-generator",
+    "name": "Palette Generator",
+    "category": "design",
+    "subject": "artist palette shape with round paint blobs of different sizes on it, no marks"
+  },
+  {
+    "id": "css-shadow",
+    "name": "Shadow Generator",
+    "category": "design",
+    "subject": "one large solid square block in front, with one large flat grey shadow silhouette shape offset down and to the right behind the block so the shadow is clearly visible on two sides"
+  },
+  {
+    "id": "border-radius",
+    "name": "Border Radius",
+    "category": "design",
+    "subject": "one square with strongly rounded corners, thick outline, completely blank inside"
+  },
+  {
+    "id": "type-scale",
+    "name": "Type Scale",
+    "category": "design",
+    "subject": "four completely blank rectangles ascending in size like steps, smallest to largest"
+  },
+  {
+    "id": "font-pairing",
+    "name": "Font Pairing",
+    "category": "design",
+    "subject": "one large solid circle beside one large solid square, a contrasting pair of blank shapes"
+  },
+  {
+    "id": "font-inspector",
+    "name": "Font Preview",
+    "category": "design",
+    "subject": "one large magnifying glass over a staircase made of four solid dark filled rectangles ascending in size from left to right, rectangles solid filled not white, filling the frame"
+  },
+  {
+    "id": "svg-optimizer",
+    "name": "SVG Optimizer",
+    "category": "design",
+    "subject": "blank picture frame containing one circle and one triangle, with two bold arrows pointing inward from left and right outside the frame"
+  },
+  {
+    "id": "svg-inspector",
+    "name": "SVG Inspector",
+    "category": "design",
+    "subject": "magnifying glass held over a blank picture frame containing one circle and one triangle"
+  },
+  {
+    "id": "spacing-calculator",
+    "name": "Spacing Calculator",
+    "category": "design",
+    "subject": "two completely blank solid blocks separated by a gap, one bold double-headed arrow spanning the gap between them"
+  },
+  {
+    "id": "text-shadow-generator",
+    "name": "Text Shadow Generator",
+    "category": "design",
+    "subject": "one large solid rectangle block with a second identical rectangle silhouette clearly offset behind it up and to the right, both shapes large and completely blank, no other objects"
+  },
+  {
+    "id": "glassmorphism-generator",
+    "name": "Glassmorphism Generator",
+    "category": "design",
+    "subject": "three large overlapping solid filled flat shapes: one rounded rectangle in front, one large circle behind it at the top left, one large square behind it at the bottom right"
+  },
+  {
+    "id": "neumorphism-generator",
+    "name": "Neumorphism Generator",
+    "category": "design",
+    "subject": "one rounded square tile with a smaller soft raised rounded square embossed in its centre"
+  },
+  {
+    "id": "neo-brutalism-generator",
+    "name": "Neo-Brutalism Generator",
+    "category": "design",
+    "subject": "one large square with a very thick black outline and a hard black offset shadow block behind it at the bottom right, bold flat shapes filling the frame"
+  },
+  {
+    "id": "css-button-generator",
+    "name": "CSS Button Generator",
+    "category": "design",
+    "subject": "one large blank pill-shaped button, a horizontal rounded rectangle with no label and no marks"
+  },
+  {
+    "id": "css-blob-generator",
+    "name": "CSS Blob Generator",
+    "category": "design",
+    "subject": "one smooth organic blob shape with a completely blank surface, no marks"
+  },
+  {
+    "id": "css-noise-generator",
+    "name": "CSS Noise Generator",
+    "category": "design",
+    "subject": "abstract television static texture: dense field of tiny dots and speckles flowing in soft horizontal waves, dots in deep purple and mid purple on pale lavender background, full edge-to-edge texture, no objects, no text"
+  },
+  {
+    "id": "responsive-font-calculator",
+    "name": "Responsive Font Calculator",
+    "category": "design",
+    "subject": "one solid block inside a square frame with bold arrows pointing outward on left and right sides of the block"
+  },
+  {
+    "id": "aspect-ratio",
+    "name": "Aspect Ratio Calculator",
+    "category": "design",
+    "subject": "one wide rectangle frame beside one tall rectangle frame, both completely blank inside"
+  },
+  {
+    "id": "dpi-calculator",
+    "name": "DPI & Print Size",
+    "category": "design",
+    "subject": "printed poster sheet showing one simple circle and one triangle picture, sheet completely blank otherwise with no marks"
+  },
+  {
+    "id": "file-inspector",
+    "name": "File Inspector",
+    "category": "files",
+    "subject": "magnifying glass held over a closed folder shape with a tab, folder completely blank with no marks"
+  },
+  {
+    "id": "zip-tool",
+    "name": "ZIP Extractor",
+    "category": "files",
+    "subject": "open archive box with its lid open and one bold arrow pointing up and out of the box"
+  },
+  {
+    "id": "zip-create",
+    "name": "ZIP Creator",
+    "category": "files",
+    "subject": "archive box with its lid half closed and one bold arrow pointing down into the box"
+  },
+  {
+    "id": "file-type-detector",
+    "name": "File Type Detector",
+    "category": "files",
+    "subject": "magnifying glass held over a fan of three completely blank file sheets with folded corners, no marks on the sheets"
+  },
+  {
+    "id": "file-size-analyzer",
+    "name": "File Size Analyzer",
+    "category": "files",
+    "subject": "three solid bars of increasing height standing on a closed folder shape, folder completely blank with no marks"
+  },
+  {
+    "id": "batch-rename",
+    "name": "Batch Rename",
+    "category": "files",
+    "subject": "stack of completely blank tag shapes with no marks, a pencil resting beside the stack"
+  },
+  {
+    "id": "duplicate-files",
+    "name": "Duplicate File Finder",
+    "category": "files",
+    "subject": "two identical completely blank file sheets with folded corners overlapping with a large offset, both sheets and both folded corners clearly visible, no marks"
+  },
+  {
+    "id": "file-compare",
+    "name": "File Compare",
+    "category": "files",
+    "subject": "two overlapping completely blank file sheets with folded corners, no marks, one bold double-headed arrow between them"
+  },
+  {
+    "id": "folder-inspector",
+    "name": "Folder Overview",
+    "category": "files",
+    "subject": "one open folder shape with a tab on the top left of its back panel, two completely blank sheets sticking up inside the folder, no marks, large in frame"
+  },
+  {
+    "id": "zip-browser",
+    "name": "Archive Browser",
+    "category": "files",
+    "subject": "open archive box with three completely blank file sheets fanned inside it, no marks on the sheets"
+  },
+  {
+    "id": "encrypt-file",
+    "name": "Encrypt File",
+    "category": "files",
+    "subject": "closed padlock with a complete unbroken shackle resting on a closed folder shape with a tab, no marks"
+  },
+  {
+    "id": "decrypt-file",
+    "name": "Decrypt File",
+    "category": "files",
+    "subject": "one open padlock with its shackle swung fully open and attached at one side only, large padlock body resting on an open folder shape with a tab, folder completely blank with no marks"
+  },
+  {
+    "id": "unit-converter",
+    "name": "Unit Converter",
+    "category": "utilities",
+    "subject": "two simple toy shapes, one cube and one sphere, joined by two bold curved arrows pointing in both directions between them"
+  },
+  {
+    "id": "compound-interest",
+    "name": "Compound Interest",
+    "category": "utilities",
+    "subject": "a staircase of coin stacks rising step by step with a small sprouting plant on the tallest stack"
+  },
+  {
+    "id": "qr-generator",
+    "name": "QR Code Generator",
+    "category": "utilities",
+    "subject": "a large square maze pattern made of bold dark-green and white square blocks with three large square corner blocks, an abstract decorative pattern, not a scannable code"
+  },
+  {
+    "id": "length-converter",
+    "name": "Length Converter",
+    "category": "utilities",
+    "subject": "one long horizontal double-headed measuring arrow stretched between two vertical end blocks, smooth arrow with no tick marks"
+  },
+  {
+    "id": "weight-converter",
+    "name": "Weight Converter",
+    "category": "utilities",
+    "subject": "a balance scale with two round hanging pans and two bold curved arrows pointing both ways under the pans"
+  },
+  {
+    "id": "temperature-converter",
+    "name": "Temperature Converter",
+    "category": "utilities",
+    "subject": "one large thermometer with a rising coloured column inside, smooth glass tube with no numbers and no tick marks"
+  },
+  {
+    "id": "speed-converter",
+    "name": "Speed Converter",
+    "category": "utilities",
+    "subject": "one round speedometer dial with a single needle pointing up-right, completely blank dial face with no numbers and no tick marks"
+  },
+  {
+    "id": "area-converter",
+    "name": "Area Converter",
+    "category": "utilities",
+    "subject": "square divided into four equal quadrants in flat shades of green only with deep green frame, ONE THICK BOLD horizontal double-headed arrow across the middle with LARGE triangular arrowheads, arrow shaft as thick as one tenth of the square width, deep green arrow over mid/light green quadrants, solid pale green background #E7F4EB edge to edge, no text"
+  },
+  {
+    "id": "volume-converter",
+    "name": "Volume Converter",
+    "category": "utilities",
+    "subject": "one large cube beside one much smaller cube joined by a bold double-headed arrow pointing both ways"
+  },
+  {
+    "id": "bytes-converter",
+    "name": "Bytes Converter",
+    "category": "utilities",
+    "subject": "one square memory chip with short pin sticks on all sides and large square blocks inside it, no letters"
+  },
+  {
+    "id": "percentage-calculator",
+    "name": "Percentage Calculator",
+    "category": "utilities",
+    "subject": "a calculator with round dot buttons and a large circle divided into unequal slices on its display screen, no symbols"
+  },
+  {
+    "id": "percentage-change",
+    "name": "Percentage Change",
+    "category": "utilities",
+    "subject": "a bold zigzag arrow climbing upward with one round coin resting at its highest point, no axes"
+  },
+  {
+    "id": "ratio-calculator",
+    "name": "Ratio Calculator",
+    "category": "utilities",
+    "subject": "a balance beam holding two groups of round balls, a group of two balls on one side and a group of three on the other"
+  },
+  {
+    "id": "cagr-calculator",
+    "name": "CAGR Calculator",
+    "category": "utilities",
+    "subject": "three ascending bar blocks shaped like rising steps with one coin balanced on the tallest block"
+  },
+  {
+    "id": "loan-calculator",
+    "name": "Loan Calculator",
+    "category": "utilities",
+    "subject": "a calculator with round dot buttons and a small house shape standing on top of it"
+  },
+  {
+    "id": "emi-calculator",
+    "name": "EMI Calculator",
+    "category": "utilities",
+    "subject": "a calendar pad with binding rings on top and a neat grid of round dots, with one coin leaning against it, calendar face completely blank"
+  },
+  {
+    "id": "discount-calculator",
+    "name": "Discount Calculator",
+    "category": "utilities",
+    "subject": "one blank price tag shape with a bold downward arrow beside it and a coin below, tag completely blank with no marks"
+  },
+  {
+    "id": "tip-calculator",
+    "name": "Tip Calculator",
+    "category": "utilities",
+    "subject": "a round serving cloche dome on a plate with one coin beside the plate"
+  },
+  {
+    "id": "time-calculator",
+    "name": "Time Calculator",
+    "category": "utilities",
+    "subject": "one round clock face with two hands and no numerals, with two small gear wheels beside it"
+  },
+  {
+    "id": "date-difference",
+    "name": "Date Difference",
+    "category": "utilities",
+    "subject": "two blank calendar sheets facing each other with a bold double-headed arrow spanning the gap between them, sheets completely blank"
+  },
+  {
+    "id": "timezone-converter",
+    "name": "Time Zone Converter",
+    "category": "utilities",
+    "subject": "one round globe with smooth curved latitude bands and a small blank clock face with hands overlapping its lower edge, no numerals"
+  },
+  {
+    "id": "resolution-calculator",
+    "name": "Resolution Calculator",
+    "category": "utilities",
+    "subject": "one computer monitor showing a simple mountain and sun picture made of large square pixels on its screen"
+  },
+  {
+    "id": "scientific-calculator",
+    "name": "Scientific Calculator",
+    "category": "utilities",
+    "subject": "a calculator with many round dot buttons and one smooth wavy ribbon shape across its display screen, no symbols"
+  },
+  {
+    "id": "simple-interest",
+    "name": "Simple Interest",
+    "category": "utilities",
+    "subject": "one neat stack of coins with a single flat coin resting evenly on top"
+  },
+  {
+    "id": "sip-calculator",
+    "name": "SIP Calculator",
+    "category": "utilities",
+    "subject": "a piggy bank with three coins dropping into the slot on its back"
+  },
+  {
+    "id": "inflation-calculator",
+    "name": "Inflation Calculator",
+    "category": "utilities",
+    "subject": "one large round balloon lifting a single coin hanging below it by a short string"
+  },
+  {
+    "id": "savings-goal",
+    "name": "Savings Goal Calculator",
+    "category": "utilities",
+    "subject": "a glass jar filled with coins standing in front of a concentric-circle target shape"
+  },
+  {
+    "id": "rule-of-72",
+    "name": "Rule of 72",
+    "category": "utilities",
+    "subject": "a round clock face with hands and no numerals, with a coin balanced on top of the clock"
+  },
+  {
+    "id": "unit-price",
+    "name": "Unit Price Comparison",
+    "category": "utilities",
+    "subject": "two shopping baskets side by side, one larger basket holding more coins than the smaller basket"
+  },
+  {
+    "id": "vat-calculator",
+    "name": "VAT / GST / Sales Tax",
+    "category": "utilities",
+    "subject": "one shopping bag with a coin and a completely blank price tag shape leaning against it, no marks on the tag"
+  },
+  {
+    "id": "average-calculator",
+    "name": "Average Calculator",
+    "category": "utilities",
+    "subject": "three equal stacks of coins standing in a neat row"
+  },
+  {
+    "id": "weighted-average",
+    "name": "Weighted Average",
+    "category": "utilities",
+    "subject": "a seesaw beam balancing one large heavy ball against two smaller balls"
+  },
+  {
+    "id": "prime-checker",
+    "name": "Prime Number Checker",
+    "category": "utilities",
+    "subject": "a magnifying glass held over one single solid circle, the circle has no division lines"
+  },
+  {
+    "id": "gcd-lcm",
+    "name": "GCD & LCM Calculator",
+    "category": "utilities",
+    "subject": "two large overlapping ring circles side by side sharing one lens-shaped overlap in the middle filled solid green, no other objects"
+  },
+  {
+    "id": "factorial-calculator",
+    "name": "Factorial Calculator",
+    "category": "utilities",
+    "subject": "three interlocking gear wheels arranged in a row, each gear larger than the previous one"
+  },
+  {
+    "id": "exponent-calculator",
+    "name": "Exponent & Root Calculator",
+    "category": "utilities",
+    "subject": "one small cube followed by a growing row of three identical cubes increasing in size"
+  },
+  {
+    "id": "logarithm-calculator",
+    "name": "Logarithm Calculator",
+    "category": "utilities",
+    "subject": "three wide descending staircase steps in side view with one separate round ball floating above the lowest step with a clear empty gap between the ball and the steps"
+  },
+  {
+    "id": "modulo-calculator",
+    "name": "Modulo Calculator",
+    "category": "utilities",
+    "subject": "small balls arranged in one complete ring circle with one extra ball sitting outside the ring"
+  },
+  {
+    "id": "quadratic-solver",
+    "name": "Quadratic Equation Solver",
+    "category": "utilities",
+    "subject": "one smooth U-shaped parabola ribbon curve floating above a straight horizontal line, no axes and no tick marks"
+  },
+  {
+    "id": "fraction-calculator",
+    "name": "Fraction Calculator",
+    "category": "utilities",
+    "subject": "one round pie with a single triangular slice cut out and placed beside the pie"
+  },
+  {
+    "id": "split-bill",
+    "name": "Split Bill Calculator",
+    "category": "utilities",
+    "subject": "one blank receipt paper torn into two halves with one coin beside each half, paper completely blank with no lines and no marks"
+  },
+  {
+    "id": "proportion-calculator",
+    "name": "Proportion Calculator",
+    "category": "utilities",
+    "subject": "two identical balance pans each holding exactly three round balls in a row"
+  },
+  {
+    "id": "mortgage-calculator",
+    "name": "Mortgage Calculator",
+    "category": "utilities",
+    "subject": "one house key inserted into a round door lock on a house door shape"
+  },
+  {
+    "id": "world-clock",
+    "name": "World Clock",
+    "category": "utilities",
+    "subject": "one round globe with curved meridian bands and a small blank clock face with hands in front of it, no numerals"
+  },
+  {
+    "id": "wifi-qr",
+    "name": "Wi-Fi QR Code",
+    "category": "utilities",
+    "subject": "a square maze pattern of bold dark-green and white square blocks with a wifi fan of three curved arcs in its centre"
+  },
+  {
+    "id": "vcard-qr",
+    "name": "Contact QR Code (vCard)",
+    "category": "utilities",
+    "subject": "one large rounded contact card filling the centre of the frame showing a simple person silhouette inside a circle, with a small square maze block pattern in one corner of the card, card otherwise blank, no text and no lines"
+  },
+  {
+    "id": "qr-scanner",
+    "name": "QR Code Scanner",
+    "category": "utilities",
+    "subject": "a square maze pattern of bold dark-green and white square blocks framed by four thick corner brackets"
+  },
+  {
+    "id": "barcode-generator",
+    "name": "Barcode Generator",
+    "category": "utilities",
+    "subject": "a group of bold vertical dark stripes of different widths standing side by side like a barcode pattern, stripes only, no device, no gun, no scanner, no numbers anywhere"
+  },
+  {
+    "id": "ean-barcode",
+    "name": "EAN-13 Barcode",
+    "category": "utilities",
+    "subject": "one plain product box with bold vertical barcode stripes printed on its front face, no numbers anywhere"
+  },
+  {
+    "id": "upc-barcode",
+    "name": "UPC-A Barcode",
+    "category": "utilities",
+    "subject": "one blank price tag shape covered with bold vertical barcode stripes, no numbers and no letters on the tag"
+  },
+  {
+    "id": "week-number",
+    "name": "Week Number",
+    "category": "utilities",
+    "subject": "one calendar sheet with a neat grid of seven columns of round dots, calendar face completely blank with no numbers"
+  },
+  {
+    "id": "iso-8601-formatter",
+    "name": "ISO 8601 Formatter",
+    "category": "utilities",
+    "subject": "one calendar sheet with a neat grid of round dots and two bold curved arrows circling around it, face completely blank"
+  },
+  {
+    "id": "relative-time",
+    "name": "Relative Time",
+    "category": "utilities",
+    "subject": "one round blank clock face with two hands and one bold curved arrow sweeping around the outside of the face, no numerals"
+  },
+  {
+    "id": "countdown-timer",
+    "name": "Countdown",
+    "category": "utilities",
+    "subject": "one hourglass with dots of sand gathered in its lower bulb"
+  },
+  {
+    "id": "duration-calculator",
+    "name": "Duration Calculator",
+    "category": "utilities",
+    "subject": "one round blank clock face with two hands and a smooth horizontal bar on two end dots beneath it, no numerals and no tick marks"
+  },
+  {
+    "id": "working-days",
+    "name": "Working Days Calculator",
+    "category": "utilities",
+    "subject": "one calendar sheet with a bold row of exactly five large solid round dots and two large hollow ring dots in the centre of its face, face otherwise blank"
+  },
+  {
+    "id": "add-days",
+    "name": "Add / Subtract Days",
+    "category": "utilities",
+    "subject": "one blank calendar sheet with a small stack of day blocks sliding rightward along a bold arrow, sheet completely blank"
+  },
+  {
+    "id": "random-number",
+    "name": "Random Number Generator",
+    "category": "utilities",
+    "subject": "one transparent glass bowl filled with plain blank round balls, balls have no marks on them"
+  },
+  {
+    "id": "random-color",
+    "name": "Random Color Generator",
+    "category": "utilities",
+    "subject": "one artist palette blob shape holding large round blobs of many different colours"
+  },
+  {
+    "id": "random-name",
+    "name": "Random Name Generator",
+    "category": "utilities",
+    "subject": "one magician top hat with several plain blank paper slips sticking out of the top, slips completely blank"
+  },
+  {
+    "id": "random-picker",
+    "name": "Random Picker",
+    "category": "utilities",
+    "subject": "one spinning prize wheel made of colourful wedge segments meeting in the centre, no letters on the wheel"
+  },
+  {
+    "id": "dice-roller",
+    "name": "Dice Roller & Coin Flip",
+    "category": "utilities",
+    "subject": "one large die showing round dot pips on its faces with a coin standing on its edge beside it"
+  },
+  {
+    "id": "roman-numerals",
+    "name": "Roman Numeral Converter",
+    "category": "utilities",
+    "subject": "one classical fluted stone column standing on a square base, smooth column with vertical grooves and no carvings"
+  },
+  {
+    "id": "number-to-words",
+    "name": "Number to Words",
+    "category": "utilities",
+    "subject": "one open book with completely blank pages, no lines and no marks on any page"
+  },
+  {
+    "id": "amount-in-words",
+    "name": "Amount in Words (Cheque Writer)",
+    "category": "utilities",
+    "subject": "one fountain pen resting diagonally on a completely blank sheet of paper, no lines and no marks on the paper"
+  },
+  {
+    "id": "stopwatch",
+    "name": "Stopwatch",
+    "category": "utilities",
+    "subject": "one round stopwatch body with a single button on top, a hanging ring, and one needle hand, blank face with no numerals and no tick marks"
+  },
+  {
+    "id": "timer",
+    "name": "Countdown Timer",
+    "category": "utilities",
+    "subject": "one round alarm clock with two small bells on top and two short legs, blank face with two hands and no numerals"
+  },
+  {
+    "id": "pomodoro-timer",
+    "name": "Pomodoro Timer",
+    "category": "utilities",
+    "subject": "one round red tomato with a green leaf on top and a small blank clock face with hands in its centre, no numerals"
+  },
+  {
+    "id": "bmi-calculator",
+    "name": "BMI Calculator",
+    "category": "utilities",
+    "subject": "one tall human silhouette shape standing beside a vertical measuring tape strip, tape is completely smooth with no tick marks and no numbers"
+  },
+  {
+    "id": "calorie-calculator",
+    "name": "Calorie Calculator (TDEE)",
+    "category": "utilities",
+    "subject": "one glossy apple with a small flame shape rising beside it"
+  },
+  {
+    "id": "age-calculator",
+    "name": "Age Calculator",
+    "category": "utilities",
+    "subject": "one round birthday cake with three lit candle flames on top"
+  },
+  {
+    "id": "fuel-cost-calculator",
+    "name": "Fuel Cost Calculator",
+    "category": "utilities",
+    "subject": "one fuel pump with a round coin beside its base"
+  },
+  {
+    "id": "electricity-cost-calculator",
+    "name": "Electricity Cost Calculator",
+    "category": "utilities",
+    "subject": "one glowing light bulb with a round coin beside it"
+  },
+  {
+    "id": "pace-calculator",
+    "name": "Running Pace Calculator",
+    "category": "utilities",
+    "subject": "one running shoe with three bold motion stripes trailing behind its heel"
+  },
+  {
+    "id": "tone-generator",
+    "name": "Tone Generator",
+    "category": "utilities",
+    "subject": "one speaker cone with three concentric curved sound arcs coming from it"
+  },
+  {
+    "id": "noise-generator",
+    "name": "White / Pink / Brown Noise",
+    "category": "utilities",
+    "subject": "one fluffy cloud shape with many small round dots raining down from it"
+  },
+  {
+    "id": "metronome",
+    "name": "Metronome",
+    "category": "utilities",
+    "subject": "one pyramid-shaped metronome with a swinging pendulum arm, front face completely smooth and blank with no scale, no tick marks, no ladder lines and no marks at all"
+  },
+  {
+    "id": "salary-calculator",
+    "name": "Hourly â Annual Salary",
+    "category": "utilities",
+    "subject": "one green briefcase with a completely blank round coin standing beside it, coin face smooth with no symbol and no markings"
+  },
+  {
+    "id": "roi-calculator",
+    "name": "ROI Calculator",
+    "category": "utilities",
+    "subject": "one potted plant with round coin-shaped leaves and a bold upward arrow beside the pot"
+  },
+  {
+    "id": "freelance-rate-calculator",
+    "name": "Freelance Rate Calculator",
+    "category": "utilities",
+    "subject": "one open laptop with a round coin resting on its keyboard area"
+  },
+  {
+    "id": "invoice-generator",
+    "name": "Invoice Generator",
+    "category": "business",
+    "subject": "one single blank white paper sheet with a folded corner and one large round coin seal overlapping its lower corner, paper completely blank with no marks at all"
+  },
+  {
+    "id": "receipt-generator",
+    "name": "Receipt Generator",
+    "category": "business",
+    "subject": "one single long narrow blank receipt paper with a zigzag bottom edge standing upright beside one round coin, paper completely blank with no marks"
+  },
+  {
+    "id": "quote-generator",
+    "name": "Quote / Estimate Generator",
+    "category": "business",
+    "subject": "one single blank white paper sheet beside a large diagonal pencil, pencil tip pointing at a round coin seal on the paper, completely blank with no marks"
+  },
+  {
+    "id": "bill-generator",
+    "name": "Simple Bill Generator",
+    "category": "business",
+    "subject": "one single blank white paper sheet tucked into an open envelope with a round coin seal overlapping the envelope, completely blank with no marks"
+  },
+  {
+    "id": "expense-report",
+    "name": "Expense Report",
+    "category": "business",
+    "subject": "one single clipboard holding a blank white paper with a neat stack of three round coins leaning against its base, completely blank with no marks"
+  },
+  {
+    "id": "packing-slip",
+    "name": "Packing Slip",
+    "category": "business",
+    "subject": "one single open cardboard box with one blank white paper sheet sticking out of the top, paper completely blank with no marks"
+  },
+  {
+    "id": "profit-margin",
+    "name": "Profit Margin Calculator",
+    "category": "business",
+    "subject": "one single blank price tag shape with a round hole at its tip beside a small stack of round coins and one bold upward arrow shape rising behind the coins, tag completely blank"
+  },
+  {
+    "id": "markup-calculator",
+    "name": "Markup Calculator",
+    "category": "business",
+    "subject": "two overlapping blank price tag shapes, the rear tag larger, with a small stack of round coins in front, tags completely blank with no marks"
+  },
+  {
+    "id": "break-even-calculator",
+    "name": "Break-even Calculator",
+    "category": "business",
+    "subject": "one single balance scale with one plain smooth round coin on each pan perfectly level, coins completely blank with only a small embossed flower shape, absolutely no dollar sign, no symbols, no letters on the coins, complete unbroken scale"
+  },
+  {
+    "id": "revenue-calculator",
+    "name": "Revenue Calculator",
+    "category": "business",
+    "subject": "one single simple calculator device shape with plain square buttons and no numbers, beside three increasing stacks of round coins"
+  },
+  {
+    "id": "commission-calculator",
+    "name": "Commission Calculator",
+    "category": "business",
+    "subject": "one single large round pie chart circle divided into three slices in flat shades, with one small stack of three round coins in front of its base"
+  },
+  {
+    "id": "roas-calculator",
+    "name": "ROAS Calculator",
+    "category": "business",
+    "subject": "one single megaphone shape with round coins bursting out of its wide opening"
+  },
+  {
+    "id": "conversion-rate",
+    "name": "Conversion Rate Calculator",
+    "category": "business",
+    "subject": "one single bold funnel shape with one round coin dropping into its wide top opening, complete unbroken funnel"
+  },
+  {
+    "id": "ctr-calculator",
+    "name": "CTR Calculator",
+    "category": "business",
+    "subject": "one single large computer cursor arrow pointing at one large round coin button with a small star burst shape at the click point"
+  },
+  {
+    "id": "cpm-calculator",
+    "name": "CPM Calculator",
+    "category": "business",
+    "subject": "one single large eye outline filled edge to edge of the frame with one round coin as the pupil centred inside the eye, no other objects, background fills the entire frame including corners"
+  },
+  {
+    "id": "cpc-calculator",
+    "name": "CPC Calculator",
+    "category": "business",
+    "subject": "one single large computer cursor arrow clicking a tall stack of round coins"
+  },
+  {
+    "id": "invoice-hours",
+    "name": "Timesheet to Invoice",
+    "category": "business",
+    "subject": "one single round clock face with hands and no numbers beside a blank white paper and a pencil, paper completely blank"
+  },
+  {
+    "id": "purchase-order",
+    "name": "Purchase Order Generator",
+    "category": "business",
+    "subject": "one single hand truck dolly carrying one closed cardboard box with a blank paper label shape on its side, label completely blank"
+  },
+  {
+    "id": "proforma-invoice",
+    "name": "Proforma Invoice",
+    "category": "business",
+    "subject": "one single blank white paper sheet with one large round seal stamp and a ribbon tail overlapping its lower corner, completely blank with no marks"
+  },
+  {
+    "id": "credit-note",
+    "name": "Credit Note",
+    "category": "business",
+    "subject": "one single blank white paper sheet behind one very large round coin centred in front of it, with one bold curved return arrow wrapping around the coin, subject fills most of the frame, paper completely blank"
+  },
+  {
+    "id": "social-image-maker",
+    "name": "Social Image Maker",
+    "category": "social",
+    "subject": "one single picture frame showing simple mountain and sun shapes inside, with two star sparkle shapes beside the frame"
+  },
+  {
+    "id": "social-character-counter",
+    "name": "Social Character Counter",
+    "category": "social",
+    "subject": "one single speech bubble containing three round dots, with a short row of five round counting beads below the bubble"
+  },
+  {
+    "id": "caption-formatter",
+    "name": "Caption Formatter",
+    "category": "social",
+    "subject": "one single speech bubble containing one bold heart shape"
+  },
+  {
+    "id": "social-image-resizer",
+    "name": "Social Image Resizer",
+    "category": "social",
+    "subject": "one single picture frame showing mountain shapes inside, with four bold corner arrows pointing outward at its corners"
+  },
+  {
+    "id": "instagram-post-image",
+    "name": "Instagram Post (1080Ã1080)",
+    "category": "social",
+    "subject": "one single square picture frame containing one bold heart shape in its centre"
+  },
+  {
+    "id": "instagram-story-image",
+    "name": "Instagram Story (1080Ã1920)",
+    "category": "social",
+    "subject": "one single tall vertical rounded rectangle phone shape containing a simple mountain and sun picture inside"
+  },
+  {
+    "id": "x-post-image",
+    "name": "X / Twitter Post Image (1600Ã900)",
+    "category": "social",
+    "subject": "one single wide horizontal rounded rectangle card containing one speech bubble with three round dots"
+  },
+  {
+    "id": "x-header-image",
+    "name": "X / Twitter Header (1500Ã500)",
+    "category": "social",
+    "subject": "one single very wide horizontal banner rectangle with a thick dark outline border filling most of the frame width, filled completely edge to edge with solid deep pink flat landscape shapes: solid mountain silhouettes filling the bottom half and one solid sun circle in the top right corner, no pale empty areas inside the banner"
+  },
+  {
+    "id": "linkedin-post-image",
+    "name": "LinkedIn Post (1200Ã627)",
+    "category": "social",
+    "subject": "one single rectangular card showing a simple person silhouette made of one head circle and shoulder shape"
+  },
+  {
+    "id": "linkedin-banner-image",
+    "name": "LinkedIn Banner (1584Ã396)",
+    "category": "social",
+    "subject": "one single very wide horizontal banner rectangle with a simple city skyline building shapes along its bottom edge"
+  },
+  {
+    "id": "youtube-thumbnail-image",
+    "name": "YouTube Thumbnail (1280Ã720)",
+    "category": "social",
+    "subject": "one single wide horizontal rounded rectangle containing one bold play triangle in a smaller rounded rectangle"
+  },
+  {
+    "id": "youtube-banner-image",
+    "name": "YouTube Banner (2560Ã1440)",
+    "category": "social",
+    "subject": "one single very wide horizontal banner rectangle with one play triangle in a rounded rectangle and two star sparkle shapes beside it"
+  },
+  {
+    "id": "profile-picture-maker",
+    "name": "Profile Picture Maker",
+    "category": "social",
+    "subject": "one single large thick circular ring frame containing a simple person silhouette made of a head circle and shoulders inside the ring, ring fills most of the frame"
+  },
+  {
+    "id": "line-break-formatter",
+    "name": "Line Break Formatter",
+    "category": "social",
+    "subject": "two speech bubbles stacked vertically with a clear gap between them"
+  },
+  {
+    "id": "hashtag-formatter",
+    "name": "Hashtag Formatter",
+    "category": "social",
+    "subject": "one single blank price tag shape with a bold heart shape on it and two small star sparkle shapes beside it, tag completely blank otherwise"
+  },
+  {
+    "id": "thread-splitter",
+    "name": "Thread Splitter",
+    "category": "social",
+    "subject": "three speech bubbles joined in a row by one curved connecting line with a small scissors shape below the line"
+  },
+  {
+    "id": "password-generator",
+    "name": "Password Generator",
+    "category": "security",
+    "subject": "one single padlock body with a shackle on top and one classic keyhole shape in its centre"
+  },
+  {
+    "id": "passphrase-generator",
+    "name": "Passphrase Generator",
+    "category": "security",
+    "subject": "one single padlock beside one long classic key leaning against it, complete unbroken key shape"
+  },
+  {
+    "id": "exif-viewer",
+    "name": "EXIF Viewer",
+    "category": "security",
+    "subject": "one single magnifying glass held over a picture frame showing mountain shapes inside"
+  },
+  {
+    "id": "exif-remover",
+    "name": "EXIF Remover",
+    "category": "security",
+    "subject": "one single picture frame showing mountain shapes inside, with one large solid rectangular eraser block with chamfered corners placed diagonally across its lower right corner, eraser as one solid unbroken block shape with one lighter tip end"
+  },
+  {
+    "id": "jwt-inspect",
+    "name": "Token Inspector",
+    "category": "security",
+    "subject": "one single round token coin with a keyhole shape in its centre under one magnifying glass"
+  },
+  {
+    "id": "random-hex",
+    "name": "Random Hex Generator",
+    "category": "security",
+    "subject": "two single dice cubes with round dot pips on their visible faces"
+  },
+  {
+    "id": "random-base64",
+    "name": "Random Base64 / Key Generator",
+    "category": "security",
+    "subject": "one single long ornate key with three small star sparkle shapes around its bow"
+  },
+  {
+    "id": "pin-generator",
+    "name": "PIN Generator",
+    "category": "security",
+    "subject": "one single round vault safe door with a spoked wheel handle in its centre and no numbers anywhere"
+  },
+  {
+    "id": "audio-inspector",
+    "name": "Audio Inspector",
+    "category": "media",
+    "subject": "one single magnifying glass held over a row of vertical waveform bars of different heights"
+  },
+  {
+    "id": "audio-trimmer",
+    "name": "Audio Trimmer",
+    "category": "media",
+    "subject": "one single row of vertical waveform bars of different heights with one scissors shape cutting its right end"
+  },
+  {
+    "id": "video-frames",
+    "name": "Video Frame Extractor",
+    "category": "media",
+    "subject": "one single vertical film strip with empty rectangular frames and one picture frame detached beside it"
+  },
+  {
+    "id": "video-trim",
+    "name": "Trim Video",
+    "category": "media",
+    "subject": "one single horizontal film strip with empty rectangular frames and one scissors shape at its right end"
+  },
+  {
+    "id": "audio-waveform",
+    "name": "Waveform Viewer",
+    "category": "media",
+    "subject": "one single row of bold vertical waveform bars of varying heights centred in the frame"
+  },
+  {
+    "id": "video-inspector",
+    "name": "Video Metadata",
+    "category": "media",
+    "subject": "one single rounded rectangle containing a bold play triangle, under one magnifying glass"
+  },
+  {
+    "id": "video-thumbnails",
+    "name": "Video Thumbnails",
+    "category": "media",
+    "subject": "four small rounded rectangles arranged in a two by two grid, each containing a tiny play triangle"
+  },
+  {
+    "id": "video-to-gif",
+    "name": "Video to GIF",
+    "category": "media",
+    "subject": "one single play triangle inside a rounded rectangle encircled by one bold curved looping arrow"
+  },
+  {
+    "id": "audio-spectrogram",
+    "name": "Audio Spectrogram",
+    "category": "media",
+    "subject": "one neat grid of rows of round dots and short bars of increasing size from left to right, no letters"
+  },
+  {
+    "id": "extract-audio",
+    "name": "Extract Audio from Video",
+    "category": "media",
+    "subject": "one single film strip shape with one speaker shape emerging from its right side joined by a bold arrow"
+  },
+  {
+    "id": "audio-volume",
+    "name": "Change Audio Volume",
+    "category": "media",
+    "subject": "one single speaker shape with three bold curved sound arcs beside it"
+  },
+  {
+    "id": "audio-fade",
+    "name": "Audio Fade In / Out",
+    "category": "media",
+    "subject": "one single row of vertical waveform bars steadily decreasing in height from left to right"
+  },
+  {
+    "id": "video-crop",
+    "name": "Crop Video",
+    "category": "media",
+    "subject": "one single rounded rectangle play frame with four bold corner crop marks at its corners"
+  },
+  {
+    "id": "video-compress",
+    "name": "Compress Video",
+    "category": "media",
+    "subject": "one single rounded rectangle containing a play triangle squeezed by two bold inward arrows from left and right outside the rectangle"
+  },
+  {
+    "id": "video-resize",
+    "name": "Resize Video",
+    "category": "media",
+    "subject": "one single rounded rectangle containing a play triangle with four bold outward arrows at its corners"
+  },
+  {
+    "id": "mute-video",
+    "name": "Remove Audio from Video",
+    "category": "media",
+    "subject": "one single rounded rectangle containing a play triangle beside a speaker shape crossed by one bold diagonal slash bar"
+  },
+  {
+    "id": "gif-maker-media",
+    "name": "Images to GIF",
+    "category": "media",
+    "subject": "three overlapping picture frames fanned out with one bold play triangle on the front frame"
+  },
+  {
+    "id": "screen-recorder",
+    "name": "Screen Recorder",
+    "category": "media",
+    "subject": "one single computer monitor with one bold play triangle in the centre of its screen and one solid round record dot in the top corner of the screen"
+  },
+  {
+    "id": "webcam-recorder",
+    "name": "Webcam Recorder",
+    "category": "media",
+    "subject": "one single webcam device shape with a large lens circle and one small round record circle at its top corner"
+  },
+  {
+    "id": "voice-recorder",
+    "name": "Voice Recorder",
+    "category": "media",
+    "subject": "one single studio microphone shape on a short stand with one small round record circle beside it"
+  },
+  {
+    "id": "audio-speed",
+    "name": "Change Audio Speed",
+    "category": "media",
+    "subject": "one single speaker shape with three short horizontal motion lines trailing behind it"
+  },
+  {
+    "id": "audio-tempo",
+    "name": "Change Tempo (Keep Pitch)",
+    "category": "media",
+    "subject": "one single metronome shape with its swinging arm tilted to one side"
+  },
+  {
+    "id": "audio-pitch",
+    "name": "Pitch Shifter",
+    "category": "media",
+    "subject": "one single row of piano keys with dark outlines around every white key so all keys read clearly on the pale background, alternating tall dark keys and outlined white keys, no letters"
+  },
+  {
+    "id": "reverse-audio",
+    "name": "Reverse Audio",
+    "category": "media",
+    "subject": "one single row of vertical waveform bars of different heights with one bold curved U-turn arrow beneath them"
+  },
+  {
+    "id": "normalize-audio",
+    "name": "Normalize Audio",
+    "category": "media",
+    "subject": "exactly seven bold vertical waveform bars all the same height with generous spacing between them, between two straight horizontal boundary bars above and below, no other bars"
+  },
+  {
+    "id": "remove-silence",
+    "name": "Remove Silence",
+    "category": "media",
+    "subject": "one single row of vertical waveform bars with a wide empty gap in the middle and one scissors shape above the gap"
+  },
+  {
+    "id": "stereo-to-mono",
+    "name": "Stereo â Mono",
+    "category": "media",
+    "subject": "two speaker shapes on the left merging through a funnel shape into one single speaker shape on the right"
+  },
+  {
+    "id": "audio-converter",
+    "name": "Audio to WAV Converter",
+    "category": "media",
+    "subject": "one single speaker shape encircled by two bold curved exchange arrows"
+  },
+  {
+    "id": "audio-joiner",
+    "name": "Audio Joiner",
+    "category": "media",
+    "subject": "two vertical waveform bar groups joined in the middle by one chain link shape"
+  },
+  {
+    "id": "frequency-sweep",
+    "name": "Frequency Sweep",
+    "category": "media",
+    "subject": "one single smooth sine wave curve rising steadily from left to right"
+  },
+  {
+    "id": "binaural-beats",
+    "name": "Binaural Beats",
+    "category": "media",
+    "subject": "one single headphones shape with two curved sound wave arcs entering its ear pads"
+  },
+  {
+    "id": "dtmf-generator",
+    "name": "DTMF Tone Generator",
+    "category": "media",
+    "subject": "one single telephone keypad grid of twelve plain round buttons with no numbers, beside one speaker shape with a sound arc"
+  },
+  {
+    "id": "video-rotate",
+    "name": "Rotate / Flip Video",
+    "category": "media",
+    "subject": "one single rounded rectangle containing a play triangle with one bold curved rotation arrow around its top"
+  },
+  {
+    "id": "video-speed",
+    "name": "Change Video Speed",
+    "category": "media",
+    "subject": "one single rounded rectangle frame containing a double fast-forward play triangle shape with three short motion lines behind it"
+  },
+  {
+    "id": "video-converter",
+    "name": "Video Converter (WebM)",
+    "category": "media",
+    "subject": "one single rounded rectangle containing one play triangle encircled by two bold curved exchange arrows around it, every shape in shades of indigo and purple only, absolutely no green and no red"
+  }
+]

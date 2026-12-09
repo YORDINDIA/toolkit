@@ -8,6 +8,7 @@ import {
   FileUp, FolderUp, Layers, LockKeyhole, Play, RotateCcw, Sparkles, Square, Upload, X,
 } from "lucide-react";
 import { runTool } from "../../core/runner";
+import { asset } from "../../core/routes";
 import { getSurface, surfaceManagesOptions, type FeatureSurface, type FeatureSurfaceProps, type ToolStatus } from "../../core/ui-contract";
 import type {
   ExportFormat, OptionSpec, PreviewKind, ToolResult, ToolSpec,
@@ -317,6 +318,9 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
             </div>
           </div>
           <div className="tool-hero__side">
+            <figure className="hidden w-[160px] shrink-0 lg:block">
+              <img className="aspect-[4/3] w-full rounded-lg border border-border bg-card object-cover" src={asset(`/art/category-${spec.category}.webp`)} alt="" width={1200} height={900} loading="lazy" decoding="async" />
+            </figure>
             <div className="tool-hero__actions">
               <button className={`btn btn--quiet${favorite ? " is-favorite" : ""}`} onClick={() => toggleFavorite(spec.id)} aria-pressed={favorite}>
                 {favorite ? <Check size={15} /> : <Sparkles size={15} />} {favorite ? t("tool.savedTool") : t("tool.saveTool")}

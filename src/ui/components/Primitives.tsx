@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowUpRight, Check, Star } from "lucide-react";
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { asset } from "../../core/routes";
@@ -7,6 +7,10 @@ import { count } from "../lib/format";
 import { registry } from "../lib/bridge";
 import { categoryVisual, categoryIcon } from "../lib/categoryMeta";
 import { cn } from "../../lib/utils";
+import iconFallbacks from "../../../scripts/icon-fallbacks.json";
+
+/** Tools with no generated icon (scripts/icon-fallbacks.json); CoverArt renders the lucide tile only. */
+const ICON_FALLBACK_IDS = new Set<string>(iconFallbacks);
 
 /** One accent word per heading. The last word is the accent. */
 export function AccentHeading({ children, as: Tag = "h2", className = "" }: {
@@ -42,24 +46,37 @@ export function StatusPulse({ once = false, label }: { once?: boolean; label?: s
 }
 
 /** Watermelon-style category tile: tinted rounded square with the category icon. */
-export function CoverArt({ category, label, className = "", pinned = false }: {
+export function CoverArt({ category, label, className = "", pinned = false, toolId }: {
   category: CategoryId;
   label: string;
   className?: string;
   pinned?: boolean;
+  toolId?: string;
 }) {
   const visual = categoryVisual(category);
   const Icon = categoryIcon(category);
   const { effectiveTheme } = useApp();
   const dark = effectiveTheme === "dark";
   const tileAccent = dark ? visual.darkAccent : visual.accent;
+  const [imgErrorFor, setImgErrorFor] = useState<string | null>(null);
+  const showIconImg = toolId !== undefined && !ICON_FALLBACK_IDS.has(toolId) && imgErrorFor !== toolId;
   return (
     <span
-      className={`folder__face inline-grid size-12 shrink-0 place-items-center rounded-lg border ${pinned ? "is-pinned" : ""} ${className}`.trim()}
+      className={cn("folder__face inline-grid size-12 shrink-0 place-items-center rounded-lg border", pinned && "is-pinned", toolId && "relative overflow-hidden", className)}
       style={{ background: dark ? tileAccent + "26" : visual.tint, color: tileAccent, borderColor: tileAccent + "33" }}
       aria-hidden="true"
     >
       <Icon className="size-6" />
+      {showIconImg && (
+        <img
+          src={asset(`/icons/${toolId}.webp`)}
+          loading="lazy"
+          decoding="async"
+          alt=""
+          className="absolute inset-0 h-full w-full rounded-[inherit] object-cover"
+          onError={() => setImgErrorFor(toolId ?? null)}
+        />
+      )}
       <span className="sr-only">{label}</span>
     </span>
   );
@@ -114,6 +131,7 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
   return (
     <div className={cn("tool-row st-li group flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 hover:bg-secondary/60", pinned && "is-pinned")}>
       {index !== undefined && <span className="tnum w-7 shrink-0 font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>}
+      <CoverArt category={tool.category} label={tool.name} toolId={tool.id} pinned={pinned} className="size-10 [&_svg]:size-5" />
       <button className="tool-row__main min-w-0 flex-1 text-start" onClick={() => openTool(tool.id)}>
         <span className="tool-row__title flex flex-wrap items-center gap-2 text-[15px] font-medium tracking-[-0.01em]">
           {tool.name}
