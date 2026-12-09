@@ -7,7 +7,7 @@ import {
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
 import { t as coreT } from "../../core/i18n";
 
-const SAMPLE_MD = `# local.kit Studio Notes
+const SAMPLE_MD = `# ToolKit Studio Notes
 
 Write **Markdown** on the left and inspect the *DOMPurify-sanitized* preview on the right.
 

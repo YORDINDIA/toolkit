@@ -392,7 +392,7 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
                       width: 18,
                       height: 18,
                       borderRadius: "50%",
-                      background: activeBeat === i ? (i === accentEvery - 1 ? "var(--accent)" : "var(--local)") : "var(--inset)",
+                      background: activeBeat === i ? (i === accentEvery - 1 ? "var(--primary)" : "var(--local)") : "var(--inset)",
                       border: "1px solid var(--rule-2)",
                       transition: "background 0.08s ease",
                     }}

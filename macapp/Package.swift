@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "ToolkitLoveMac",
+    name: "ToolKitMac",
     platforms: [.macOS(.v13)],
     products: [
-        .executable(name: "ToolkitLoveMac", targets: ["ToolkitLoveMac"]),
+        .executable(name: "ToolKitMac", targets: ["ToolKitMac"]),
     ],
     targets: [
-        .executableTarget(name: "ToolkitLoveMac", path: "Sources/ToolkitLoveMac"),
+        .executableTarget(name: "ToolKitMac", path: "Sources/ToolKitMac"),
     ]
 )

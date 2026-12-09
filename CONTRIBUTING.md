@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve local.kit.
+Thank you for helping improve ToolKit.
 
 ## Before you start
 

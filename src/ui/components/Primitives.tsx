@@ -5,9 +5,10 @@ import { asset } from "../../core/routes";
 import { useApp } from "../lib/context";
 import { count } from "../lib/format";
 import { registry } from "../lib/bridge";
-import { categoryVisual } from "../lib/categoryMeta";
+import { categoryVisual, categoryIcon } from "../lib/categoryMeta";
+import { cn } from "../../lib/utils";
 
-/** One italic accent word per heading. The last word is the accent. */
+/** One accent word per heading. The last word is the accent. */
 export function AccentHeading({ children, as: Tag = "h2", className = "" }: {
   children: string;
   as?: "h1" | "h2" | "h3";
@@ -18,17 +19,17 @@ export function AccentHeading({ children, as: Tag = "h2", className = "" }: {
   return (
     <Tag className={className}>
       {words.length > 0 && <>{words.join(" ")} </>}
-      <i>{last}</i>
+      <em className="not-italic text-accent-ink">{last}</em>
     </Tag>
   );
 }
 
 export function SectionHead({ title, detail, action }: { title: string; detail?: string | null; action?: ReactNode }) {
   return (
-    <div className="section-head">
+    <div className="mb-6 flex items-end justify-between gap-5">
       <div>
         <AccentHeading as="h2">{title}</AccentHeading>
-        {detail && <p className="muted">{detail}</p>}
+        {detail && <p className="mt-1.5 max-w-[56ch] text-sm text-muted-foreground">{detail}</p>}
       </div>
       {action}
     </div>
@@ -40,29 +41,27 @@ export function StatusPulse({ once = false, label }: { once?: boolean; label?: s
   return <span className={`pulse-dot${once ? " pulse-dot--once" : ""}`} role="img" aria-label={label ?? t("status.localStatus")} />;
 }
 
+/** Watermelon-style category tile: tinted rounded square with the category icon. */
 export function CoverArt({ category, label, className = "", pinned = false }: {
   category: CategoryId;
   label: string;
   className?: string;
   pinned?: boolean;
 }) {
+  const visual = categoryVisual(category);
+  const Icon = categoryIcon(category);
+  const { effectiveTheme } = useApp();
+  const dark = effectiveTheme === "dark";
+  const tileAccent = dark ? visual.darkAccent : visual.accent;
   return (
-    <div className={`folder${pinned ? " is-pinned" : ""} ${className}`.trim()} aria-hidden="true">
-      <span className="folder__tab" />
-      <div className="folder__face">
-        <div className="folder__plate">
-          <img
-            src={asset(`/art/cover-${category}.webp`)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
-          />
-        </div>
-        <span className="folder__grain" />
-        <span className="folder__caption cover-label">{label}</span>
-      </div>
-    </div>
+    <span
+      className={`folder__face inline-grid size-12 shrink-0 place-items-center rounded-lg border ${pinned ? "is-pinned" : ""} ${className}`.trim()}
+      style={{ background: dark ? tileAccent + "26" : visual.tint, color: tileAccent, borderColor: tileAccent + "33" }}
+      aria-hidden="true"
+    >
+      <Icon className="size-6" />
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }
 
@@ -70,11 +69,16 @@ export function CategoryBadge({ id, label }: { id: CategoryId; label?: string })
   const categories = useCategories();
   const meta = categories.find((category) => category.id === id);
   const visual = categoryVisual(id);
+  const { effectiveTheme } = useApp();
+  const dark = effectiveTheme === "dark";
   const tint = meta?.tint ?? visual.tint;
-  const accent = visual.accent;
+  const accent = dark ? visual.darkAccent : visual.accent;
   return (
-    <span className="category-badge" style={{ background: tint, color: accent }}>
-      <span className="category-badge__dot" style={{ background: accent }} />
+    <span
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium"
+      style={{ background: dark ? accent + "26" : tint, color: accent, borderColor: accent + "33" }}
+    >
+      <span className="size-1.5 rounded-full" style={{ background: accent }} />
       {label ?? meta?.label ?? id}
     </span>
   );
@@ -108,25 +112,25 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
   const category = categories.find((item) => item.id === tool.category);
   const visual = categoryVisual(tool.category);
   return (
-    <div className={`tool-row st-li${pinned ? " is-pinned" : ""}`}>
-      {index !== undefined && <span className="tool-row__index tnum">{String(index + 1).padStart(2, "0")}</span>}
-      <button className="tool-row__main" onClick={() => openTool(tool.id)}>
-        <span className="tool-row__title">
+    <div className={cn("tool-row st-li group flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 hover:bg-secondary/60", pinned && "is-pinned")}>
+      {index !== undefined && <span className="tnum w-7 shrink-0 font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>}
+      <button className="tool-row__main min-w-0 flex-1 text-start" onClick={() => openTool(tool.id)}>
+        <span className="tool-row__title flex flex-wrap items-center gap-2 text-[15px] font-medium tracking-[-0.01em]">
           {tool.name}
-          {tool.featured && <span className="tag tag--accent">{t("tag.featured")}</span>}
-          {tool.popular && <span className="tag">{t("tag.popular")}</span>}
+          {tool.featured && <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground">{t("tag.featured")}</span>}
+          {tool.popular && <span className="rounded-full border border-border bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">{t("tag.popular")}</span>}
         </span>
-        <span className="tool-row__description">{tool.description}</span>
+        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{tool.description}</span>
       </button>
       {showCategory && (
-        <span className="category-badge" style={{ background: category?.tint ?? visual.tint, color: visual.accent }}>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium" style={{ background: category?.tint ?? visual.tint, color: visual.accent, borderColor: visual.accent + "33" }}>
           {category?.label ?? tool.category}
         </span>
       )}
-      <span className="tool-row__kind micro">{kindLabel(tool.input, t)}</span>
+      <span className="micro hidden shrink-0 sm:inline">{kindLabel(tool.input, t)}</span>
       {showStar && (
         <button
-          className={`star-btn${favorite ? " is-starred" : ""}`}
+          className={cn("icon-btn size-9 shrink-0", favorite && "border-primary bg-primary/15 text-accent-ink")}
           onClick={() => toggleFavorite(tool.id)}
           aria-label={t(favorite ? "row.removeFavorite" : "row.addFavorite", { name: tool.name })}
           aria-pressed={favorite}
@@ -134,7 +138,7 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
           {favorite ? <Check size={15} /> : <Star size={15} />}
         </button>
       )}
-      <button className="row-open" onClick={() => openTool(tool.id)} aria-label={t("row.openNamed", { name: tool.name })}>
+      <button className="icon-btn row-open size-9 shrink-0" onClick={() => openTool(tool.id)} aria-label={t("row.openNamed", { name: tool.name })}>
         <ArrowUpRight className="icon-flip" size={17} />
       </button>
     </div>
@@ -151,11 +155,11 @@ export function EmptyState({ icon, title, detail, action, art, artSrc = "/art/em
   heading?: boolean;
 }) {
   return (
-    <div className="empty-state card">
-      {art && <img className="empty-state__art" src={asset(artSrc)} alt="" />}
-      <span className="empty-state__icon">{icon}</span>
-      <strong role={heading ? "heading" : undefined} aria-level={heading ? 2 : undefined}>{title}</strong>
-      <p className="muted">{detail}</p>
+    <div className="empty-state card flex flex-col items-center gap-2.5 px-6 py-10 text-center">
+      {art && <img className="mb-2 w-full max-w-[220px] rounded-lg" src={asset(artSrc)} alt="" />}
+      <span className="grid size-11 place-items-center rounded-lg bg-primary/15 text-accent-ink">{icon}</span>
+      <strong role={heading ? "heading" : undefined} aria-level={heading ? 2 : undefined} className="text-[15px] font-semibold">{title}</strong>
+      <p className="max-w-[42ch] text-[13px] text-muted-foreground">{detail}</p>
       {action}
     </div>
   );
@@ -163,10 +167,10 @@ export function EmptyState({ icon, title, detail, action, art, artSrc = "/art/em
 
 export function StatStrip({ items }: { items: Array<{ value: string; label: string }> }) {
   return (
-    <div className="stat-strip">
-      {items.map((item) => (
-        <div className="stat-strip__item" key={item.label}>
-          <strong className="tnum">{item.value}</strong>
+    <div className="grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+      {items.map((item, index) => (
+        <div className={cn("flex flex-col items-center gap-1 px-4 py-5 text-center", index > 0 && "border-s border-border")} key={item.label}>
+          <strong className="tnum text-2xl font-semibold tracking-tight">{item.value}</strong>
           <span className="micro">{item.label}</span>
         </div>
       ))}

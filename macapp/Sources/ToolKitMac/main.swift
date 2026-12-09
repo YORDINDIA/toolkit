@@ -106,7 +106,7 @@ private final class WebCoordinator: NSObject, WKNavigationDelegate, WKUIDelegate
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.name == "keepAwake", let enabled = message.body as? Bool else { return }
         if enabled {
-            keepAwakeActivity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "Toolkit Love Keep Awake")
+            keepAwakeActivity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep, reason: "ToolKit Keep Awake")
         } else if let activity = keepAwakeActivity {
             ProcessInfo.processInfo.endActivity(activity)
             keepAwakeActivity = nil
@@ -288,7 +288,7 @@ private struct ToolkitWebView: NSViewRepresentable {
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
-        webView.customUserAgent = "ToolkitLoveMac/1.0 macOS"
+        webView.customUserAgent = "ToolKitMac/1.0 macOS"
         context.coordinator.installLauncher(on: webView)
         webView.load(URLRequest(url: hasBundledBuild ? Self.appURL : Self.developmentURL))
         return webView
@@ -298,11 +298,11 @@ private struct ToolkitWebView: NSViewRepresentable {
 }
 
 @main
-struct ToolkitLoveMacApp: App {
+struct ToolKitMacApp: App {
     @StateObject private var nativeTools = NativeMacTools()
 
     var body: some Scene {
-        WindowGroup("Toolkit Love") {
+        WindowGroup("ToolKit") {
             if #available(macOS 15.0, *) {
                 ToolkitWebView()
                     .translationTask(nativeTools.translationConfiguration) { session in

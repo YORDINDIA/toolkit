@@ -53,7 +53,7 @@ async function createSamplePdf(): Promise<File> {
   for (let i = 1; i <= 3; i += 1) {
     const page = doc.addPage([595, 842]);
     page.drawRectangle({ x: 40, y: 760, width: 515, height: 42, color: rgb(0.95, 0.94, 0.91) });
-    page.drawText(`local.kit Sample PDF — Page ${i}`, { x: 56, y: 775, size: 16, font: bold, color: rgb(0.11, 0.11, 0.1) });
+    page.drawText(`ToolKit Sample PDF — Page ${i}`, { x: 56, y: 775, size: 16, font: bold, color: rgb(0.11, 0.11, 0.1) });
     page.drawText("This document was generated in your browser for local testing.", { x: 56, y: 710, size: 12, font, color: rgb(0.3, 0.29, 0.27) });
     page.drawText("Use Organizer to reorder, rotate, or extract pages, or Editor to stamp marks.", { x: 56, y: 684, size: 11, font, color: rgb(0.4, 0.38, 0.35) });
   }
@@ -346,7 +346,7 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                       style={{
                         padding: 8,
                         borderRadius: 12,
-                        borderColor: isSelected || isActive ? "var(--accent)" : "var(--rule)",
+                        borderColor: isSelected || isActive ? "var(--primary)" : "var(--rule)",
                         background: isSelected ? "var(--accent-soft)" : "var(--card-2)",
                         display: "grid",
                         gap: 6,

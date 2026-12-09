@@ -591,7 +591,7 @@ const OPTIONS = {
     { key: "markup", label: "Sample HTML (CSS playground)", type: "textarea", default: "<h1>Hello</h1><p>Style this text.</p>" },
   ],
   codeImage: [
-    { key: "code", label: "Code or text", type: "textarea", default: "const greeting = 'Hello, local.kit!';\nconsole.log(greeting);", placeholder: "Paste code or text to render" },
+    { key: "code", label: "Code or text", type: "textarea", default: "const greeting = 'Hello, ToolKit!';\nconsole.log(greeting);", placeholder: "Paste code or text to render" },
     { key: "title", label: "Title", type: "text", default: "", placeholder: "Optional title" },
     { key: "width", label: "Width (px)", type: "number", default: 900, min: 320, max: 4096 },
     { key: "height", label: "Height (px)", type: "number", default: 480, min: 200, max: 4096 },
@@ -601,7 +601,7 @@ const OPTIONS = {
     { key: "accent", label: "Accent bar", type: "color", default: "#ff8a5b" },
   ],
   ogImage: [
-    { key: "title", label: "Title", type: "text", default: "local.kit", placeholder: "Open Graph title" },
+    { key: "title", label: "Title", type: "text", default: "ToolKit", placeholder: "Open Graph title" },
     { key: "code", label: "Subtitle or description", type: "textarea", default: "Free, private browser tools. Your files stay on your device.", placeholder: "Card body text" },
     { key: "width", label: "Width (px)", type: "number", default: 1200, min: 320, max: 4096 },
     { key: "height", label: "Height (px)", type: "number", default: 630, min: 200, max: 4096 },

@@ -148,10 +148,12 @@ describe("D-INT-7: erase removes invoice drafts from localStorage", () => {
     vi.resetModules();
     vi.stubGlobal("indexedDB", undefined);
     localStorage.setItem("lk:doc:test", JSON.stringify({ lines: [] }));
+    localStorage.setItem("toolkit:doc:test", JSON.stringify({ lines: [] }));
     localStorage.setItem("lk:other", "keep");
     const storage = await import("../../src/core/storage");
     expect(await storage.eraseAllLocalData()).toBe(true);
     expect(localStorage.getItem("lk:doc:test")).toBeNull();
+    expect(localStorage.getItem("toolkit:doc:test")).toBeNull();
     expect(localStorage.getItem("lk:other")).toBe("keep");
   });
 

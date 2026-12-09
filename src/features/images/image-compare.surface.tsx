@@ -230,7 +230,7 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
                 bottom: 0,
                 left: `${position}%`,
                 width: 2,
-                background: "var(--accent)",
+                background: "var(--primary)",
                 boxShadow: "0 0 0 1px rgba(0,0,0,0.35)",
                 pointerEvents: "none",
               }}

@@ -18,7 +18,7 @@ function hash(value) {
   return (result >>> 0).toString(36);
 }
 
-const CACHE = `local-kit-v${hash(PRECACHE.join("|"))}`;
+const CACHE = `toolkit-v${hash(PRECACHE.join("|"))}`;
 
 function sameOrigin(url) {
   try {
@@ -112,7 +112,7 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => key.startsWith("local-kit-") && key !== CACHE)
+        .filter((key) => (key.startsWith("local-kit-") || key.startsWith("toolkit-")) && key !== CACHE)
         .map((key) => caches.delete(key)),
     );
     await self.clients.claim();

@@ -38,7 +38,7 @@ const VIEW_TABS: Array<{ id: JsonView; labelKey: string }> = [
 ];
 
 const SAMPLE_JSON = JSON.stringify({
-  project: "local.kit",
+  project: "ToolKit",
   version: 2,
   private: true,
   features: ["offline", "zero-upload", "fast"],
@@ -53,7 +53,7 @@ const SAMPLE_JSON = JSON.stringify({
 }, null, 2);
 
 const SAMPLE_DIFF_RIGHT = JSON.stringify({
-  project: "local.kit",
+  project: "ToolKit",
   version: 3,
   private: true,
   features: ["offline", "zero-upload", "fast", "webcrypto"],
@@ -67,7 +67,7 @@ const SAMPLE_DIFF_RIGHT = JSON.stringify({
 }, null, 2);
 
 const SAMPLE_FLAT = JSON.stringify({
-  "app.name": "local.kit",
+  "app.name": "ToolKit",
   "app.port": 4173,
   "features.offline": true,
   "features.workers": true,
@@ -267,9 +267,9 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
     } else if (view === "unescape") {
       props.setInput({ text: SAMPLE_ESCAPED });
     } else if (view === "escape") {
-      props.setInput({ text: 'Hello "local.kit"\nLine 2\tTab' });
+      props.setInput({ text: 'Hello "ToolKit"\nLine 2\tTab' });
     } else if (view === "yaml") {
-      props.setInput({ text: "name: local.kit\nprivate: true\ntags:\n  - browser\n  - fast\n" });
+      props.setInput({ text: "name: ToolKit\nprivate: true\ntags:\n  - browser\n  - fast\n" });
     } else if (view === "path") {
       props.setInput({ text: SAMPLE_JSON, options: { ...opts, path: "$.store.books[*].title" } });
     } else {

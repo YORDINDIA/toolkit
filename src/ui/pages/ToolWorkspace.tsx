@@ -693,7 +693,7 @@ function OptionField({ option, value, set, accept, toolId, t }: { option: Option
       control = <button id={id} className={`toggle${value ? " is-on" : ""}`} role="switch" aria-checked={Boolean(value)} onClick={() => set(!value)}><span /></button>;
       break;
     case "color":
-      control = <div className="option-color"><input id={id} type="color" value={String(value ?? "#ff5a1f")} onChange={(event) => set(event.target.value)} /><span className="micro">{String(value ?? "#ff5a1f")}</span></div>;
+      control = <div className="option-color"><input id={id} type="color" value={String(value ?? "#80cd00")} onChange={(event) => set(event.target.value)} /><span className="micro">{String(value ?? "#80cd00")}</span></div>;
       break;
     case "multiselect": {
       const selected = Array.isArray(value) ? value as string[] : [];
@@ -811,7 +811,7 @@ function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }
   }
   if (kind === "color") {
     const color = typeof result.preview?.data === "string" ? result.preview.data : text.trim();
-    return <div className="preview preview--color"><span className="color-swatch" style={{ background: /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#ff5a1f" }} /><code>{color || t("tool.preview.noColor")}</code></div>;
+    return <div className="preview preview--color"><span className="color-swatch" style={{ background: /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#80cd00" }} /><code>{color || t("tool.preview.noColor")}</code></div>;
   }
   if (kind === "audio" || kind === "video") {
     const url = urls.find((entry) => entry.type.startsWith(kind));

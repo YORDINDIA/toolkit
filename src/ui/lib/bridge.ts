@@ -112,12 +112,17 @@ function buildCoreRegistry(): RegistryApi {
 function fallbackStorage() {
   const read = <T,>(key: string, fallback: T): T => {
     try {
-      const raw = localStorage.getItem(`local.kit.${key}`);
-      return raw === null ? fallback : JSON.parse(raw) as T;
+      const raw = localStorage.getItem(`toolkit.${key}`);
+      if (raw !== null) return JSON.parse(raw) as T;
+      // One-time migration from the local.kit storage prefix.
+      const legacy = localStorage.getItem(`local.kit.${key}`);
+      if (legacy === null) return fallback;
+      try { localStorage.setItem(`toolkit.${key}`, legacy); localStorage.removeItem(`local.kit.${key}`); } catch { /* quota */ }
+      return JSON.parse(legacy) as T;
     } catch { return fallback; }
   };
   const write = (key: string, value: unknown) => {
-    try { localStorage.setItem(`local.kit.${key}`, JSON.stringify(value)); } catch { /* quota */ }
+    try { localStorage.setItem(`toolkit.${key}`, JSON.stringify(value)); } catch { /* quota */ }
   };
   let prefs = read<Preferences>("preferences", DEFAULT_PREFERENCES);
   return {

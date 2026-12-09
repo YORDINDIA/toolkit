@@ -8,7 +8,7 @@ async function waitForPrecache(page: import("@playwright/test").Page) {
       if (!("serviceWorker" in navigator)) return -1;
       await navigator.serviceWorker.ready;
       const keys = await caches.keys();
-      const key = keys.find((name) => name.startsWith("local-kit-v"));
+      const key = keys.find((name) => name.startsWith("toolkit-v"));
       if (!key) return -1;
       return (await (await caches.open(key)).keys()).length;
     }),
@@ -27,11 +27,11 @@ test("service worker precaches the built manifest", async ({ page }) => {
   await waitForPrecache(page);
   const detail = await page.evaluate(async () => {
     const keys = await caches.keys();
-    const key = keys.find((name) => name.startsWith("local-kit-v")) ?? "";
+    const key = keys.find((name) => name.startsWith("toolkit-v")) ?? "";
     const entries = (await (await caches.open(key)).keys()).map((request) => new URL(request.url).pathname);
     return { key, total: entries.length, assets: entries.filter((path) => path.startsWith("/assets/")).length, art: entries.filter((path) => path.startsWith("/art/")).length };
   });
-  expect(detail.key).toMatch(/^local-kit-v/);
+  expect(detail.key).toMatch(/^toolkit-v/);
   expect(detail.total, JSON.stringify(detail)).toBeGreaterThanOrEqual(560);
   expect(detail.assets, JSON.stringify(detail)).toBeGreaterThan(500);
   expect(detail.art, JSON.stringify(detail)).toBeGreaterThan(10);

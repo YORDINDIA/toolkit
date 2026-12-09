@@ -38,6 +38,6 @@ export const AppContext = createContext<AppContextValue | null>(null);
 
 export function useApp(): AppContextValue {
   const value = useContext(AppContext);
-  if (!value) throw new Error("useApp must be used inside the local.kit app shell");
+  if (!value) throw new Error("useApp must be used inside the ToolKit app shell");
   return value;
 }

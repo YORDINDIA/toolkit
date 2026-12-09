@@ -82,13 +82,13 @@ test.describe("home", () => {
     await expect(page.locator("main")).toContainText("A tool can appear in more than one folder.");
   });
 
-  test("dark theme shows the dark hero art", async ({ page }) => {
+  test("dark theme applies the dark class", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await ready(page, "/");
     await page.locator('[data-qa="theme-toggle"]').click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.locator(".hero__art--dark")).toBeVisible();
-    await expect(page.locator(".hero__art--light")).toBeHidden();
+    await expect(page.locator("html.dark")).toHaveCount(1);
+    await expect(page.locator('[data-qa="universal-drop"]')).toBeVisible();
   });
 
   test("career is absent from main, rail, breadcrumb and command palette", async ({ page }) => {

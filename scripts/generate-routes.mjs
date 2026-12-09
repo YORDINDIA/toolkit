@@ -27,14 +27,14 @@ const PAGES = {
   favorites: ["Favorites", "Your starred tools and quick actions in this browser."],
   settings: ["Settings", "Theme, recent files, and data controls."],
   privacy: ["Privacy", "No uploads, no account, and no cloud processing."],
-  contact: ["Contact", "Ways to reach the local.kit project."],
+  contact: ["Contact", "Ways to reach the ToolKit project."],
   shortcuts: ["Keyboard shortcuts", "Search, open, paste, and editor shortcuts."],
 };
 const TOOL_FALLBACK = "Use this free browser tool. Nothing is uploaded.";
 // dist/404.html serves unknown paths on GitHub Pages. It is not indexed.
 const NOT_FOUND_META = {
-  title: "Page not found — local.kit",
-  description: "This address does not match a page in local.kit. Check the spelling, or start again from home.",
+  title: "Page not found — ToolKit",
+  description: "This address does not match a page in ToolKit. Check the spelling, or start again from home.",
   type: "website",
 };
 
@@ -61,7 +61,7 @@ function metaFor(route, registry) {
   const label = (id) => CATEGORY_META.find((c) => c.id === id)?.label ?? "Tools";
   if (route.kind === "home") {
     return {
-      title: `local.kit — ${TOOLS.length} tools that run in your browser`,
+      title: `ToolKit — ${TOOLS.length} tools that run in your browser`,
       description: `Free local-first toolbox for files, images, PDFs, data, code, text, and media. ${TOOLS.length} tools, zero uploads, no account.`,
       type: "website",
     };
@@ -69,7 +69,7 @@ function metaFor(route, registry) {
   if (route.kind === "category") {
     const meta = CATEGORY_META.find((c) => c.id === route.id);
     return {
-      title: `${meta.label} tools (${meta.count}) — local.kit`,
+      title: `${meta.label} tools (${meta.count}) — ToolKit`,
       description: `${meta.description} ${meta.count} ${meta.label.toLowerCase()} tools run locally in your browser, with no upload.`,
       type: "website",
     };
@@ -79,13 +79,13 @@ function metaFor(route, registry) {
     if (!tool) throw new Error(`Unknown tool route: ${route.id}`);
     const category = label(tool.category);
     return {
-      title: `${tool.name} — ${category} tool | local.kit`,
+      title: `${tool.name} — ${category} tool | ToolKit`,
       description: `${tool.description}. Use ${tool.name} free in your browser. No upload, no account, no sign-up.`,
       type: "website",
     };
   }
   const [title, description] = PAGES[route.id];
-  return { title: `${title} — local.kit`, description, type: "website" };
+  return { title: `${title} — ToolKit`, description, type: "website" };
 }
 
 function rewriteHtml(template, routePath, locale, meta, { indexable = true } = {}) {
@@ -121,7 +121,7 @@ function rewriteHtml(template, routePath, locale, meta, { indexable = true } = {
   alternates.push(`<link rel="alternate" hreflang="x-default" href="${canonical}" />`);
   const og = [
     `<meta property="og:type" content="${meta.type}" />`,
-    `<meta property="og:site_name" content="local.kit" />`,
+    `<meta property="og:site_name" content="ToolKit" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${esc(canonical)}" />`,

@@ -1,4 +1,4 @@
-# local.kit
+# ToolKit
 
 [![Deploy to GitHub Pages](https://github.com/YORDINDIA/local-kit/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/YORDINDIA/local-kit/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -6,9 +6,9 @@
 
 **546 free browser tools. No sign-up. No upload. Your files stay on your device.**
 
-[Live demo](https://yordindia.github.io/local-kit/) · [Report a bug](https://github.com/YORDINDIA/local-kit/issues/new/choose) · [Contributing](CONTRIBUTING.md)
+[Live demo](https://toolkit.love/) · [Report a bug](https://github.com/YORDINDIA/local-kit/issues/new/choose) · [Contributing](CONTRIBUTING.md)
 
-local.kit edits images, PDFs, CSV and JSON, code, text, files, audio, video, and business documents directly in the browser. Files are read by the tab, processed in memory or a Web Worker, and downloaded with a Blob URL. There is no server-side processing, account, or file upload endpoint. Where Cloudflare Web Analytics is enabled for the host, the page loads its script from static.cloudflareinsights.com and sends page-view beacons to cloudflareinsights.com. The Content Security Policy allows no other third-party origin. Tool files and their contents stay in the browser and are not stored, except small preview thumbnails.
+ToolKit edits images, PDFs, CSV and JSON, code, text, files, audio, video, and business documents directly in the browser. Files are read by the tab, processed in memory or a Web Worker, and downloaded with a Blob URL. There is no server-side processing, account, or file upload endpoint. Where Cloudflare Web Analytics is enabled for the host, the page loads its script from static.cloudflareinsights.com and sends page-view beacons to cloudflareinsights.com. The Content Security Policy allows no other third-party origin. Tool files and their contents stay in the browser and are not stored, except small preview thumbnails.
 
 ## Why use it
 
@@ -31,7 +31,7 @@ Build the native macOS app bundle:
 
 ```bash
 npm run build:mac
-open "dist-mac/Toolkit Love.app"
+open "dist-mac/ToolKit.app"
 ```
 
 The bundle uses the same Vite build in a SwiftUI/WKWebView window and keeps tool processing local to the Mac. URL video downloads are explicit network actions.

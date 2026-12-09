@@ -122,10 +122,11 @@ export default function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = effectiveTheme;
+    root.classList.toggle("dark", effectiveTheme === "dark");
     root.dataset.reducedMotion = String(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     root.lang = locale === "zh" ? "zh-CN" : locale;
     root.dir = isRTL(locale) ? "rtl" : "ltr";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", effectiveTheme === "dark" ? "#121110" : "#e8e6e1");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", effectiveTheme === "dark" ? "#0a0a0a" : "#ffffff");
   }, [effectiveTheme, locale]);
 
   // The document title follows the route and locale, including the not-found view.
@@ -312,13 +313,13 @@ export default function App() {
 
   return (
     <AppContext.Provider value={context}>
-      <div className="mac-app-window">
+      <div className="native-window-host mx-auto flex min-h-dvh w-full max-w-[1680px] flex-col border-border bg-background md:my-3 md:min-h-[calc(100dvh-24px)] md:overflow-clip md:rounded-2xl md:border md:shadow-xl">
         <MacTitlebar />
-        <div className={`app-shell${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
+        <div className={`flex flex-1 items-start${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
           <Rail />
-          <main className="main-content" id="main">
+          <main className="min-w-0 flex-1" id="main">
             <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
-            <div className="content-wrap" data-qa="content">
+            <div className="mx-auto w-full max-w-[1240px] px-4 pb-28 pt-2 md:pb-20 lg:px-6" data-qa="content">
               <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")} locale={locale}>
                 {content}
               </RouteErrorBoundary>
@@ -329,7 +330,7 @@ export default function App() {
           {paletteOpen && <CommandPalette />}
           {shortcutsOpen && <ShortcutsDialog />}
           {notice && (
-            <div className="shell-toast" role="status" data-qa="shell-toast">
+            <div className="fixed bottom-[calc(86px+env(safe-area-inset-bottom,0px))] end-4 z-[80] flex max-w-[min(420px,calc(100vw-32px))] items-center gap-2.5 rounded-lg border border-border bg-card p-2 ps-3.5 text-[13px] leading-relaxed text-foreground shadow-lg md:bottom-4" role="status" data-qa="shell-toast">
               <span>{notice}</span>
               <button className="icon-btn" onClick={() => setNotice(null)} aria-label={translate("action.close", locale)}><X size={14} /></button>
             </div>

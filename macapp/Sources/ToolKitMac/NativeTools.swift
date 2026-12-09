@@ -22,7 +22,7 @@ final class NativeMacTools: NSObject, ObservableObject {
     private var metadataQuery: NSMetadataQuery?
     private var metadataObserver: NSObjectProtocol?
     private var pendingTranslationText: String?
-    private let outputFolderKey = "ToolkitLove.outputFolder"
+    private let outputFolderKey = "ToolKit.outputFolder"
 
     func toggleKeepAwake() {
         if let activity {
@@ -33,7 +33,7 @@ final class NativeMacTools: NSObject, ObservableObject {
         }
         activity = ProcessInfo.processInfo.beginActivity(
             options: [.idleDisplaySleepDisabled, .idleSystemSleepDisabled],
-            reason: "Toolkit Love Keep Awake"
+            reason: "ToolKit Keep Awake"
         )
         keepAwake = true
     }
@@ -274,12 +274,18 @@ final class NativeMacTools: NSObject, ObservableObject {
     }
 
     private func downloadsFolder() -> URL {
+        // One-time migration from the ToolkitLove defaults key.
+        if UserDefaults.standard.string(forKey: outputFolderKey) == nil,
+           let legacyPath = UserDefaults.standard.string(forKey: "ToolkitLove.outputFolder") {
+            UserDefaults.standard.set(legacyPath, forKey: outputFolderKey)
+            UserDefaults.standard.removeObject(forKey: "ToolkitLove.outputFolder")
+        }
         let folder: URL
         if let path = UserDefaults.standard.string(forKey: outputFolderKey), !path.isEmpty {
             folder = URL(fileURLWithPath: path, isDirectory: true)
         } else {
             let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
-            folder = downloads.appendingPathComponent("Toolkit Love", isDirectory: true)
+            folder = downloads.appendingPathComponent("ToolKit", isDirectory: true)
         }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
@@ -385,9 +391,9 @@ final class NativeMacTools: NSObject, ObservableObject {
                 sampleRate: input.fileFormat.sampleRate,
                 channels: input.fileFormat.channelCount,
                 interleaved: false
-            ) else { throw NSError(domain: "ToolkitLove", code: 1, userInfo: [NSLocalizedDescriptionKey: "The audio format is not supported."]) }
+            ) else { throw NSError(domain: "ToolKit", code: 1, userInfo: [NSLocalizedDescriptionKey: "The audio format is not supported."]) }
             guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(input.length)) else {
-                throw NSError(domain: "ToolkitLove", code: 2, userInfo: [NSLocalizedDescriptionKey: "The audio file is too large to process."])
+                throw NSError(domain: "ToolKit", code: 2, userInfo: [NSLocalizedDescriptionKey: "The audio file is too large to process."])
             }
             try input.read(into: buffer)
 
@@ -416,7 +422,7 @@ final class NativeMacTools: NSObject, ObservableObject {
             let destination = audioCleanupDestination(for: url)
             let output = try AVAudioFile(forWriting: destination, settings: format.settings, commonFormat: .pcmFormatFloat32, interleaved: false)
             guard let renderedBuffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4096) else {
-                throw NSError(domain: "ToolkitLove", code: 3, userInfo: [NSLocalizedDescriptionKey: "The output buffer could not be created."])
+                throw NSError(domain: "ToolKit", code: 3, userInfo: [NSLocalizedDescriptionKey: "The output buffer could not be created."])
             }
             var remaining = AVAudioFramePosition(buffer.frameLength)
             while remaining > 0 {
@@ -424,7 +430,7 @@ final class NativeMacTools: NSObject, ObservableObject {
                 let status = try engine.renderOffline(frames, to: renderedBuffer)
                 guard status == .success else {
                     if status == .insufficientDataFromInputNode { break }
-                    throw NSError(domain: "ToolkitLove", code: 4, userInfo: [NSLocalizedDescriptionKey: "Audio processing stopped before the output was complete."])
+                    throw NSError(domain: "ToolKit", code: 4, userInfo: [NSLocalizedDescriptionKey: "Audio processing stopped before the output was complete."])
                 }
                 try output.write(from: renderedBuffer)
                 remaining -= Int64(frames)
