@@ -46,3 +46,7 @@ Every implementation must honor `context.signal`, report progress for long work,
 - One component per file. Prefer existing primitives in `src/ui/components/Primitives.tsx`.
 - Follow the tokens in `src/styles/tokens.css`. Do not introduce a second design system.
 - Keep UI copy short and sentence case. Never claim a capability the browser cannot provide.
+
+The browser video-quality tests require the FFmpeg CLI with the VP8 encoder
+(`libvpx`) on PATH. They generate a synthetic clip locally; no media download
+or FFmpeg installation is needed by the shipped app.
