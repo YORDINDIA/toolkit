@@ -64,8 +64,12 @@ jobs:
           xcodebuild test -scheme "ToolKit-$PLATFORM" -destination "$destination" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
 
   android:
-    runs-on: ubuntu-latest
+    # This image includes the Android SDK and emulator support. ubuntu-latest
+    # advanced to 26.04, where sdkmanager was not available on PATH.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
     defaults:
       run:
         working-directory: native/android
@@ -76,7 +80,15 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - run: sdkmanager "platforms;android-35"
+      - name: Select the hosted Android tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          test -x "$tools/sdkmanager"
+          test -x "$tools/avdmanager"
+          printf '%s\n' "$tools" >> "$GITHUB_PATH"
+          "$tools/sdkmanager" "platforms;android-35"
       - run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
 
       - name: Run the offline workflow on an Android emulator
