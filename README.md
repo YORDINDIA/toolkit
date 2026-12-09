@@ -1,12 +1,11 @@
 # ToolKit
 
-[![Deploy to GitHub Pages](https://github.com/YORDINDIA/local-kit/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/YORDINDIA/local-kit/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **546 free browser tools. No sign-up. No upload. Your files stay on your device.**
 
-[Live demo](https://toolkit.love/) · [Report a bug](https://github.com/YORDINDIA/local-kit/issues/new/choose) · [Contributing](CONTRIBUTING.md)
+[Live demo](https://toolkit.love/) · [Report a bug](https://github.com/YORDINDIA/toolkit/issues/new/choose) · [Contributing](CONTRIBUTING.md)
 
 ToolKit edits images, PDFs, CSV and JSON, code, text, files, audio, video, and business documents directly in the browser. Files are read by the tab, processed in memory or a Web Worker, and downloaded with a Blob URL. There is no server-side processing, account, or file upload endpoint. Where Cloudflare Web Analytics is enabled for the host, the page loads its script from static.cloudflareinsights.com and sends page-view beacons to cloudflareinsights.com. The Content Security Policy allows no other third-party origin. Tool files and their contents stay in the browser and are not stored, except small preview thumbnails.
 
@@ -55,11 +54,10 @@ npm run preview
 - `scripts/` — catalog validation, implementation manifest generation, static route prerendering, and sitemap generation.
 - `public/art/` — original artwork generated with Agnes AI.
 - `reports/` — research, design, audit, and QA reports.
-- `.github/workflows/deploy-pages.yml` — builds the site and deploys it to GitHub Pages.
 
 ## Deployment
 
-Pushes to `main` build with `VITE_BASE=/local-kit/` and deploy to <https://yordindia.github.io/local-kit/>. For a custom domain, set `SITE_URL` and `BASE_PATH` in the workflow.
+The site deploys to Cloudflare Workers at <https://toolkit.love/>. Wrangler reads `wrangler.jsonc` and serves the static assets in `dist/`, which `npm run build` creates. Deploy with Wrangler using `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the local `.env` file. Do not push to `main` without approval.
 
 ## Honest limits
 
