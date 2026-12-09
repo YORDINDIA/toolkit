@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "webSource": "8ab9f6a49a9d770a119ceba9bbf4e7fa3f9ac75c",
+  "cases": [
+    {
+      "id": "base64",
+      "input": "नमस्ते 🌍 + café",
+      "options": {},
+      "outcome": "text",
+      "expected": "4KSo4KSu4KS44KWN4KSk4KWHIPCfjI0gKyBjYWbDqQ=="
+    },
+    {
+      "id": "base64",
+      "input": "ToolKit",
+      "options": {
+        "dataUrl": true
+      },
+      "outcome": "text",
+      "expected": "data:text/plain;base64,VG9vbEtpdA=="
+    },
+    {
+      "id": "base64-decode",
+      "input": "data:text/plain;base64,4KSo4KSu4KS44KWN4KSk4KWHIPCfjI0gKyBjYWbDqQ==",
+      "options": {},
+      "outcome": "text",
+      "expected": "नमस्ते 🌍 + café"
+    },
+    {
+      "id": "base64-decode",
+      "input": "VG9v bEtp\ndA==",
+      "options": {},
+      "outcome": "text",
+      "expected": "ToolKit"
+    },
+    {
+      "id": "base64-decode",
+      "input": "VG9v*",
+      "options": {},
+      "outcome": "error"
+    },
+    {
+      "id": "base64-decode",
+      "input": "YQ",
+      "options": {},
+      "outcome": "error"
+    },
+    {
+      "id": "url-encoder",
+      "input": "नमस्ते 🌍 + café",
+      "options": {},
+      "outcome": "text",
+      "expected": "%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%8C%8D%20%2B%20caf%C3%A9"
+    },
+    {
+      "id": "url-encoder",
+      "input": "https://example.org/a b?q=🌍+#x",
+      "options": {
+        "mode": "uri"
+      },
+      "outcome": "text",
+      "expected": "https://example.org/a%20b?q=%F0%9F%8C%8D+#x"
+    },
+    {
+      "id": "url-decoder",
+      "input": "a+b%20c",
+      "options": {},
+      "outcome": "text",
+      "expected": "a+b c"
+    },
+    {
+      "id": "url-decoder",
+      "input": "%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%8C%8D%20%2B%20caf%C3%A9",
+      "options": {},
+      "outcome": "text",
+      "expected": "नमस्ते 🌍 + café"
+    },
+    {
+      "id": "url-decoder",
+      "input": "https://example.org/a%20b%3Fq=%E2%9C%93",
+      "options": {
+        "mode": "uri"
+      },
+      "outcome": "text",
+      "expected": "https://example.org/a b%3Fq=✓"
+    },
+    {
+      "id": "url-decoder",
+      "input": "incomplete%",
+      "options": {},
+      "outcome": "error"
+    },
+    {
+      "id": "url-decoder",
+      "input": "%F0%9F",
+      "options": {},
+      "outcome": "error"
+    },
+    {
+      "id": "html-entities",
+      "input": "<a title=\"Bob's\">A & B</a>",
+      "options": {},
+      "outcome": "text",
+      "expected": "&lt;a title=&quot;Bob&#39;s&quot;&gt;A &amp; B&lt;/a&gt;"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+name: Native verification
+
+on:
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/native-verify.yml"
+      - "src/core/**"
+      - "scripts/validate-catalog.mjs"
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-verify.yml"
+      - "src/core/**"
+      - "scripts/validate-catalog.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node native/docs/catalog.mjs && node native/docs/check-vectors.mjs
+
+  apple:
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macOS, iOS]
+    defaults:
+      run:
+        working-directory: native/apple
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Run native launch and text-flow tests
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          if [[ "$PLATFORM" == macOS ]]; then
+            destination="platform=macOS"
+          else
+            simulator="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime, devices in sorted(data.items(),reverse=True) if ".iOS-" in runtime for device in devices if device["name"].startswith("iPhone")))')"
+            destination="platform=iOS Simulator,id=$simulator"
+          fi
+          xcodebuild test -scheme "ToolKit-$PLATFORM" -destination "$destination" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: native/android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sdkmanager "platforms;android-35"
+      - run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
+
+      - name: Run the offline workflow on an Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -e /dev/kvm ]]; then
+            echo "::error::Android device validation requires the runner's KVM device"
+            exit 1
+          fi
+          sudo chmod a+rw /dev/kvm
+          sdkmanager "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          printf 'no\n' | avdmanager create avd --name toolkit-ci --package "system-images;android-35;google_apis;x86_64" --force
+          "$ANDROID_HOME/emulator/emulator" -avd toolkit-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect >"$RUNNER_TEMP/toolkit-emulator.log" 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          adb_bin="$ANDROID_HOME/platform-tools/adb"
+          timeout 300 "$adb_bin" wait-for-device
+          for _ in {1..120}; do
+            [[ "$("$adb_bin" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]] && break
+            sleep 2
+          done
+          [[ "$("$adb_bin" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
+          "$adb_bin" shell input keyevent 82
+          "$adb_bin" shell svc wifi disable
+          "$adb_bin" shell svc data disable
+          ./gradlew --no-daemon connectedDebugAndroidTest
