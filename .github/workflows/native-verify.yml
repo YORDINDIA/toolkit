@@ -163,12 +163,18 @@ jobs:
           "$adb_bin" shell input keyevent 82
           "$adb_bin" shell svc wifi disable
           "$adb_bin" shell svc data disable
-          ./gradlew --no-daemon connectedDebugAndroidTest
+          # Retain the test output until adb has exported the screenshots.
+          ./gradlew --no-daemon -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true connectedDebugAndroidTest
           mkdir -p "$RUNNER_TEMP/toolkit-android-screenshots"
           for name in 01-catalog 02-editor 03-validation 04-result; do
             output="$RUNNER_TEMP/toolkit-android-screenshots/$name.png"
-            "$adb_bin" exec-out run-as dev.yord.toolkit cat "files/$name.png" >"$output"
-            test "$(od -An -tx1 -N8 "$output" | tr -d ' \n')" = '89504e470d0a1a0a'
+            if ! "$adb_bin" exec-out run-as dev.yord.toolkit cat "files/$name.png" >"$output" ||
+              [[ "$(od -An -tx1 -N8 "$output" | tr -d ' \n')" != 89504e470d0a1a0a ]]; then
+              echo "::error::Android test screenshot $name.png could not be exported as PNG"
+              "$adb_bin" shell pm path dev.yord.toolkit || true
+              "$adb_bin" shell run-as dev.yord.toolkit ls -l files || true
+              exit 1
+            fi
           done
       - name: Upload native Android screenshots
         uses: actions/upload-artifact@v4
