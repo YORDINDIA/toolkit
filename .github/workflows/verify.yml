@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   web:
-    runs-on: ubuntu-latest
+    # Pin the Playwright-supported image and its browser font packages.
+    runs-on: ubuntu-24.04
     # The complete browser suite can exceed 45 minutes on hosted runners.
     timeout-minutes: 75
     steps:

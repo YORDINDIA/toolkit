@@ -22,6 +22,7 @@ import * as coreStorage from "../../core/storage";
 import * as coreSearch from "../../core/search";
 import * as coreI18n from "../../core/i18n";
 import * as coreShortcuts from "../../core/shortcuts";
+import { SURFACE_LOADERS } from "../../core/surface-manifest.generated";
 import { registerSurface, type FeatureSurface } from "../../core/ui-contract";
 import { categoryVisual } from "./categoryMeta";
 
@@ -188,7 +189,6 @@ const state: {
   i18n: I18nApi;
   search: typeof fallbackSearch | null;
   shortcuts: ((handlers: ShortcutHandlers) => void | (() => void)) | null;
-  coreLoaded: boolean;
 } = {
   registry: buildCoreRegistry(),
   storage: { ...fallbackStorage(), ...(coreStorage as unknown as Partial<StorageApi>) } as StorageApi,
@@ -199,41 +199,37 @@ const state: {
   },
   search: coreSearch as unknown as typeof fallbackSearch,
   shortcuts: coreShortcuts.installGlobalShortcuts,
-  coreLoaded: true,
 };
-
-let initPromise: Promise<void> | null = null;
 
 export function registry(): RegistryApi { return state.registry; }
 export function i18n(): I18nApi { return state.i18n; }
-export function isCoreLoaded(): boolean { return state.coreLoaded; }
 
 export function t(key: string, locale = "en", vars?: Record<string, string | number>): string {
   try { return state.i18n.t(key, locale, vars); } catch { return fallbackI18n.t(key, locale, vars); }
 }
 
-/** Load optional generated surface manifest. Safe to call more than once. */
-export function initCore(): Promise<void> {
-  if (initPromise) return initPromise;
-  initPromise = (async () => {
-    const manifestFiles = import.meta.glob<{ SURFACE_LOADERS: Record<string, () => Promise<{ default: FeatureSurface }>> }>(
-      "../../core/surface-manifest.generated.ts",
-    );
-    const loadManifest = Object.values(manifestFiles)[0];
-    if (loadManifest) {
-      try {
-        const module = await loadManifest();
-        await Promise.all(Object.entries(module.SURFACE_LOADERS ?? {}).map(async ([impl, loader]) => {
-          try {
-            const surface = await loader();
-            if (typeof surface.default === "function") registerSurface(impl, surface.default);
-          } catch { /* a broken surface must not block the app */ }
-        }));
-      } catch { /* generated manifest not available yet */ }
+// This is a small loader table; importing it does not fetch any tool surface.
+const surfaceLoaders: Partial<Record<string, () => Promise<{ default: FeatureSurface }>>> = SURFACE_LOADERS;
+const surfaceLoads = new Map<string, { promise: Promise<void>; ready: boolean }>();
+
+export function isToolSurfaceReady(impl: string): boolean {
+  return surfaceLoads.get(impl)?.ready ?? false;
+}
+
+/** Only the active tool needs its optional custom surface. All other routes are independent. */
+export function loadToolSurface(impl: string): Promise<void> {
+  const pending = surfaceLoads.get(impl);
+  if (pending) return pending.promise;
+  const entry = { ready: false, promise: (async () => {
+    try {
+      const surface = await surfaceLoaders[impl]?.();
+      if (typeof surface?.default === "function") registerSurface(impl, surface.default);
+    } catch {
+      // Preserve the generic workspace fallback for an unavailable custom surface.
     }
-    state.coreLoaded = true;
-  })();
-  return initPromise;
+  })().then(() => { entry.ready = true; }) };
+  surfaceLoads.set(impl, entry);
+  return entry.promise;
 }
 
 /* ------------------------------ storage API -------------------------------- */
