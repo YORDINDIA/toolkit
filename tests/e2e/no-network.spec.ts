@@ -7,7 +7,7 @@
 //    career has no tools in the registry, so it cannot be sampled. Reported as a gap.
 // 4. color-blindness-simulator. Its input is a text palette, so rule 2 does not select it. It is kept
 //    so that the palette tool is covered too.
-// http-client is excluded: it sends a request only after an explicit Run. privacy.spec.ts covers it.
+// http-client is excluded: privacy.spec.ts verifies Run generates code without making a request.
 //
 // Rule per run: every request is recorded. Requests to the app origin, blob:, data:, and about: are allowed.
 // Analytics hosts (cloudflareinsights) are allowed during page load only. Any other origin fails the test.

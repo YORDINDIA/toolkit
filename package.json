@@ -10,10 +10,12 @@
     "check:catalog": "node scripts/validate-catalog.mjs",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
+    "test:static-deploy": "node --test scripts/check-static-deploy.test.mjs",
     "test:e2e": "playwright test",
-    "build": "npm run generate:impls && tsc -b && vite build && npm run generate:routes",
+    "build": "npm run generate:impls && tsc -b && vite build && npm run generate:routes && npm run check:static-deploy",
+    "check:static-deploy": "node scripts/check-static-deploy.mjs",
     "build:mac": "./macapp/build-mac-app.sh",
-    "verify": "npm run check:catalog && npm run typecheck && npm run test && npm run build && npm run test:e2e",
+    "verify": "npm run check:catalog && npm run typecheck && npm run test && npm run test:static-deploy && npm run build && npm run test:e2e",
     "preview": "vite preview"
   },
   "dependencies": {
