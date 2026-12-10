@@ -39,27 +39,33 @@ for (const [label, path] of [
   });
 }
 
-test("HTTP Client sends no request without explicit user action", async ({ page, context }) => {
-  const requests = recordRequests(context, page);
-  await page.goto("/tools/http-client/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("h1")).toContainText("HTTP Client");
-  await page.waitForTimeout(1500);
-  let bad = external(requests.seen);
-  expect(bad, `passive load sent ${bad.join(", ")}`).toEqual([]);
+test.describe("HTTP Client request generation", () => {
+  // Measure the tool, not the offline worker’s install-time precache traffic.
+  test.use({ serviceWorkers: "block" });
 
-  const area = page.locator('[data-qa="tool-input"]').first();
-  if (await area.count()) await area.fill("https://example.invalid/api?q=1");
-  await page.locator('[data-qa="tool-run"]').first().click();
-  await page.waitForFunction(() => {
-    const pane = document.querySelector('[data-qa="tool-output"]');
-    return Boolean(pane && (pane.querySelector('[data-qa="tool-output-actions"]') || pane.querySelector('[data-qa="tool-error"]')));
-  }, null, { timeout: 20000 });
-  await page.waitForTimeout(1200);
-  bad = external(requests.seen);
-  expect(bad, `explicit Run sent ${bad.join(", ")}`).toEqual([]);
-  const output = await page.locator('[data-qa="tool-output"]').innerText();
-  expect(output, "HTTP Client must produce generated request code, not a stub").toMatch(/fetch\(|curl|axios|Request/);
-  requests.stop();
+  for (const [scope, target] of [
+    ["third-party", "https://example.invalid/api/toolkit-must-not-send"],
+    ["same-origin", `${ORIGIN}/api/toolkit-must-not-send`],
+  ] as const) {
+    test(`HTTP Client generates code without sending a ${scope} request`, async ({ page, context }) => {
+      const requests = recordRequests(context, page);
+      await page.goto("/tools/http-client/", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toContainText("HTTP Client");
+
+      // Populate the actual Request URL option, not the generic text editor.
+      await page.getByPlaceholder("https://example.com", { exact: true }).fill(target);
+      await page.locator('[data-qa="tool-input"]').first().fill(target);
+      await page.locator('[data-qa="tool-run"]').first().click();
+      const output = page.locator('[data-qa="tool-output"]');
+      await expect(output).toContainText(target);
+      await expect(output).toContainText("fetch(");
+
+      const bad = external(requests.seen);
+      expect(bad, `external requests: ${bad.join(", ")}`).toEqual([]);
+      expect(requests.seen.filter((url) => url.includes("/api/")), "no same-origin API calls").toEqual([]);
+      requests.stop();
+    });
+  }
 });
 
 test("no third-party origins appear in the built HTML shell", async ({ page }) => {

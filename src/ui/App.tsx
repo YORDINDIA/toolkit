@@ -1,10 +1,10 @@
 import { guideMarkup } from "../core/tool-guides.mjs";
 import { Component, useCallback, useEffect, useMemo, useLayoutEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { RotateCcw, UploadCloud, X } from "lucide-react";
-import { DEFAULT_PREFERENCES, type CategoryId, type Preferences, type RecentFileRecord } from "../core/types";
+import { DEFAULT_PREFERENCES, type CategoryId, type Preferences, type RecentFileRecord, type ToolSpec } from "../core/types";
 import { parsePath, navigate as routeNavigate, type Locale, type ParsedLocation } from "../core/routes";
 import { isRTL } from "../core/i18n";
-import { initCore, installShortcuts, registry, storage, t as translate } from "./lib/bridge";
+import { installShortcuts, isToolSurfaceReady, loadToolSurface, registry, storage, t as translate } from "./lib/bridge";
 import { AppContext, type Handoff } from "./lib/context";
 import { collectDroppedFiles } from "./lib/recommend";
 import { pageTitle } from "./lib/pageTitle";
@@ -60,8 +60,6 @@ class RouteErrorBoundary extends Component<
 
 export default function App() {
   const [location, setLocation] = useState<ParsedLocation>(() => parsePath(window.location.pathname));
-  const [coreTick, setCoreTick] = useState(0);
-  const [coreReady, setCoreReady] = useState(false);
   const [prefsReady, setPrefsReady] = useState(false);
   const [prefs, setPrefsState] = useState<Preferences>(DEFAULT_PREFERENCES);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -78,7 +76,14 @@ export default function App() {
   const [systemDark, setSystemDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   const locale = location.locale;
-  const routeKind = location.route.kind;
+  const route = location.route;
+  // Resolve canonical slugs only. Start the active surface alongside local preferences.
+  const routeSpec = route.kind === "tool" ? registry().TOOLS.find((tool) => tool.id === route.id) : undefined;
+  const routeImpl = routeSpec?.impl;
+  useEffect(() => {
+    if (routeImpl) void loadToolSurface(routeImpl);
+  }, [routeImpl]);
+  const routeKind = route.kind;
   const routeId = "id" in location.route ? location.route.id : undefined;
   // The visible guide is outside the React root: do not remove it during core startup.
   // SPA navigation must still replace or clear it before the next paint.
@@ -91,17 +96,12 @@ export default function App() {
   const effectiveTheme: "light" | "dark" = prefs.theme === "system" ? (systemDark ? "dark" : "light") : prefs.theme;
 
   useEffect(() => {
-    void initCore().then(() => {
-      setCoreTick((value) => value + 1);
-      setCoreReady(true);
-    });
     const onPop = () => setLocation(parsePath(window.location.pathname));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   useEffect(() => {
-    if (!coreReady) return;
     let live = true;
     void Promise.all([storage.prefs(), storage.favorites(), storage.recentTools(), storage.recentFiles()]).then(([loadedPrefs, favs, recent, files]) => {
       if (!live) return;
@@ -112,7 +112,7 @@ export default function App() {
       setPrefsReady(true);
     });
     return () => { live = false; };
-  }, [coreReady]);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -310,7 +310,7 @@ export default function App() {
     paletteOpen, shortcutsOpen, handoff, navigate, openTool, openCategory, setPrefs,
     toggleFavorite, toggleTheme, refreshRecentFiles, refreshLocalState, t]);
 
-  if (!coreReady || !prefsReady) {
+  if (!prefsReady) {
     return (
       <div className="app-boot" role="status">
         <span className="pulse-dot" />
@@ -319,7 +319,7 @@ export default function App() {
     );
   }
 
-  const content = renderRoute(location, { openTool, openCategory, navigate, locale, favorites, coreTick });
+  const content = renderRoute(location, routeSpec);
   const routeKey = `${location.locale}:${location.route.kind}:${"id" in location.route ? location.route.id : "home"}`;
 
   return (
@@ -357,27 +357,29 @@ export default function App() {
   );
 }
 
-function renderRoute(
-  location: ParsedLocation,
-  actions: {
-    openTool: (id: string) => void;
-    openCategory: (id: CategoryId) => void;
-    navigate: (path: string) => void;
-    locale: Locale;
-    favorites: string[];
-    coreTick: number;
-  },
-) {
-  void actions.coreTick;
+function ToolRoute({ spec, locale }: { spec: ToolSpec; locale: Locale }) {
+  const [surfaceReady, setSurfaceReady] = useState(() => isToolSurfaceReady(spec.impl));
+  useEffect(() => {
+    let active = true;
+    void loadToolSurface(spec.impl).then(() => {
+      if (active) setSurfaceReady(true);
+    });
+    return () => { active = false; };
+  }, [spec.impl]);
+  if (!surfaceReady) {
+    return <div className="flex min-h-40 items-center justify-center gap-2.5 text-sm text-muted-foreground" role="status"><span className="pulse-dot" /><span>{translate("app.opening", locale)}</span></div>;
+  }
+  return <ToolWorkspace spec={spec} />;
+}
+
+function renderRoute(location: ParsedLocation, spec?: ToolSpec) {
   const route = location.route;
   if (route.kind === "notfound") return <NotFound />;
   if (route.kind === "home") return <Home />;
   if (route.kind === "category") return <CategoryPage id={route.id} />;
   if (route.kind === "tool") {
-    // Only the canonical tool slugs that generate-routes prerenders. Aliases do not count.
-    const spec = registry().TOOLS.find((tool) => tool.id === route.id);
     if (!spec) return <NotFound />;
-    return <ToolWorkspace key={spec.id} spec={spec} />;
+    return <ToolRoute key={spec.id} spec={spec} locale={location.locale} />;
   }
   if (route.kind === "page") {
     switch (route.id) {

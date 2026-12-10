@@ -478,6 +478,8 @@ export async function clearRecentFiles(): Promise<boolean> {
     await writeLocal("recents", RECENT_FILES_KEY, order.slice(index));
     return false;
   }
+  // A failed IndexedDB put can leave an unlisted row only in the fallback mirror.
+  memStore("files").clear();
   // Every row is gone. A failed list write does not fail the clear: getRecentFiles drops stale ids.
   await writeLocal("recents", RECENT_FILES_KEY, []);
   return true;
@@ -544,8 +546,9 @@ async function runFileBodyMigration(): Promise<void> {
 
   // Every write below must succeed. Any failure leaves the flag unset, so the next load retries.
   let complete = true;
+  const persistent = hasIndexedDb();
 
-  if (hasIndexedDb()) {
+  if (persistent) {
     // A failed read leaves the flag unset. Each stored row is stripped under its own key.
     const rows = await readStoredRows("files");
     if (rows === null) {
@@ -569,8 +572,15 @@ async function runFileBodyMigration(): Promise<void> {
   // pdfBlobs holds file bodies. No code path writes to it in this version.
   if (!(await clearStore("pdfBlobs"))) complete = false;
 
-  // Preference removed in this version. Drop the stored key too.
-  const stored = await readLocal<Record<string, unknown>>("kv", KV_PREFERENCES, {});
+  // A failed durable read is not an absent preference. Do not publish the
+  // migration flag on a fallback value: a later load must retry the cleanup.
+  const preferenceRow = persistent
+    ? await readRequest<StoredRecord | undefined>("kv", (os) => os.get(KV_PREFERENCES))
+    : undefined;
+  if (preferenceRow === null) return;
+  const stored = persistent
+    ? (preferenceRow?.value ?? {}) as Record<string, unknown>
+    : await readLocal<Record<string, unknown>>("kv", KV_PREFERENCES, {});
   if ("keepFileCopies" in stored) {
     const { keepFileCopies: _removed, ...rest } = stored;
     if (!(await writeLocal("kv", KV_PREFERENCES, rest))) complete = false;

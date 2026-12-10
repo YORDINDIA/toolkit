@@ -5,6 +5,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: process.env.VITE_BASE || "/",
+  // Production serves same-origin assets without Vary: Origin. Matching that
+  // here lets the offline precache satisfy later module requests in preview.
+  preview: { cors: false },
   build: {
     target: "es2022",
     // bwip-js/browser is one 925 kB module (symbology data included) and cannot be split.
