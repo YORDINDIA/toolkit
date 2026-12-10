@@ -3,22 +3,36 @@ import XCTest
 @testable import ToolKitCore
 
 private struct TextVector: Decodable { let id: String, input: String, expected: String }
+private struct WebTextContract: Decodable {
+    struct Row: Decodable {
+        struct Options: Decodable { let mode: String?, dataUrl: Bool? }
+        let id: String, input: String, outcome: String
+        let options: Options
+        let expected: String?
+        // A numeric representation keeps a leading-BOM expectation independent of
+        // platform string decoding behavior.
+        let expectedUTF8: [UInt8]?
+    }
+    let cases: [Row]
+}
 
 final class LocalToolTests: XCTestCase {
     func testSharedWebContract() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("contracts/text-tools.v1.json")
-        let object = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
-        let rows = try XCTUnwrap(object["cases"] as? [[String: Any]])
+        let contract = try JSONDecoder().decode(WebTextContract.self, from: Data(contentsOf: url))
         var covered = Set<LocalTool>()
-        for row in rows {
-            guard let id = row["id"] as? String, let tool = LocalTool(rawValue: id) else { continue }
+        for row in contract.cases {
+            let tool = try XCTUnwrap(LocalTool(rawValue: row.id), row.id)
             covered.insert(tool)
-            let source = try XCTUnwrap(row["input"] as? String), opts = try XCTUnwrap(row["options"] as? [String: Any])
-            let run = { try tool.run(source, decode: opts["mode"] as? String == "decode",
-                                     dataURL: opts["dataUrl"] as? Bool == true, fullURI: opts["mode"] as? String == "uri") }
-            if row["outcome"] as? String == "error" { XCTAssertThrowsError(try run(), id) }
-            else { XCTAssertEqual(try run(), row["expected"] as? String, id) }
+            let run = { try tool.run(row.input, decode: row.options.mode == "decode",
+                                     dataURL: row.options.dataUrl == true, fullURI: row.options.mode == "uri") }
+            if row.outcome == "error" {
+                XCTAssertThrowsError(try run(), row.id)
+            } else {
+                let expectedBytes = try row.expectedUTF8 ?? Array(XCTUnwrap(row.expected, row.id).utf8)
+                XCTAssertEqual(Array(try run().utf8), expectedBytes, row.id + ": " + row.input.debugDescription)
+            }
         }
         let newURL = try XCTUnwrap(Bundle.module.url(forResource: "text-counters.v1", withExtension: "json", subdirectory: "Fixtures"))
         let newRows = try JSONDecoder().decode([TextVector].self, from: Data(contentsOf: newURL))
