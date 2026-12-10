@@ -49,8 +49,8 @@ npm run preview
 
 - `src/core/` — shared contracts, tool registry, strict runner dispatch, IndexedDB storage, search, shortcuts, i18n, typed Web Worker bridge.
 - `src/ui/` — shell, home dashboard, category and tool pages, command palette, workspace, settings, privacy, responsive styles.
-- `src/features/` — tool implementations grouped by domain. Each implementation is a pure default-exported function; optional `*.surface.tsx` files provide custom React views.
-- `src/core/impl-manifest.generated.ts` and `surface-manifest.generated.ts` — generated from `src/features/` by `npm run generate:impls`.
+- `src/features/` — tool implementations grouped by domain. Dedicated modules default-export the tool function; grouped tools dispatch through `scripts/impl-aliases.json` to a shared helper. Optional `*.surface.tsx` files provide custom React views.
+- `src/core/impl-manifest.generated.ts` and `surface-manifest.generated.ts` — generated from `src/features/` and `scripts/impl-aliases.json` by `npm run generate:impls`.
 - `scripts/` — catalog validation, implementation manifest generation, static route prerendering, and sitemap generation.
 - `public/art/` — original artwork generated with Agnes AI.
 - `reports/` — research, design, audit, and QA reports.

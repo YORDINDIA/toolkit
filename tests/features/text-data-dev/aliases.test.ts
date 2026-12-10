@@ -1,11 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import type { ToolImplementation, ToolRunContext, ToolRunInput } from "../../../src/core/types";
+import { loadImplementation } from "../../../src/core/runner";
+import type { ToolRunContext, ToolRunInput } from "../../../src/core/types";
 
 const ROOT = process.cwd();
 const map = readFileSync(join(ROOT, "reports/impl-map.md"), "utf8");
-const loaders = (import.meta as unknown as { glob: (pattern: string) => Record<string, () => Promise<{ default: ToolImplementation }>> }).glob("../../../src/features/{data,text,developer}/*.ts") as Record<string, () => Promise<{ default: ToolImplementation }>>;
 
 interface Alias { name: string; preset: Record<string, unknown> }
 interface Entry { id: string; aliases: Alias[] }
@@ -24,13 +24,6 @@ function parseEntries(): Entry[] {
     entries.push({ id: match[1], aliases });
   }
   return entries;
-}
-
-function familyOf(id: string): string {
-  for (const family of ["data", "text", "developer"]) {
-    if (existsSync(join(ROOT, "src/features", family, `${id}.ts`))) return family;
-  }
-  throw new Error(`No module found for impl "${id}".`);
 }
 
 function baseInput(id: string, alias: Alias): ToolRunInput {
@@ -111,13 +104,9 @@ describe("catalog alias coverage", () => {
 
   for (const entry of entries) {
     it(`runs every alias of ${entry.id}`, async () => {
-      const family = familyOf(entry.id);
-      const loader = loaders[`../../../src/features/${family}/${entry.id}.ts`];
-      expect(loader, `No loader for ${entry.id}`).toBeDefined();
-      const module = await loader!();
-      expect(typeof module.default).toBe("function");
+      const implementation = await loadImplementation(entry.id);
       for (const alias of entry.aliases) {
-        const result = await module.default(baseInput(entry.id, alias), context());
+        const result = await implementation(baseInput(entry.id, alias), context());
         const payload = result.text ?? result.html ?? result.json ?? result.preview?.data;
         expect(payload, `${entry.id} / ${alias.name} produced no result`).toBeDefined();
         expect(String(payload).length, `${entry.id} / ${alias.name} produced an empty result`).toBeGreaterThan(0);

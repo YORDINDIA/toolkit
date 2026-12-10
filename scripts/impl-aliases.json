@@ -1,0 +1,32 @@
+{
+  "data": [
+    "csv-chart", "csv-cleaner", "csv-delimiter-converter", "csv-duplicates", "csv-formatter",
+    "csv-merge-columns", "csv-missing", "csv-sort-filter", "csv-split-column", "csv-to-tsv",
+    "csv-validator", "json-escape", "json-formatter", "json-minifier", "json-sort-keys",
+    "json-studio", "json-to-sql", "json-unescape", "json-viewer", "mock-data-generator",
+    "percentile-calculator", "standard-deviation", "tsv-to-csv"
+  ],
+  "developer": [
+    "ascii-converter", "ascii-table", "axios-generator", "binary-converter", "browser-info",
+    "chmod-calculator", "cidr-splitter", "code-point-converter", "conventional-commit", "css-formatter",
+    "css-minifier", "css-playground", "diff-checker", "git-branch-name", "git-commands",
+    "github-url-parser", "gitignore-generator", "html-decode", "html-entities", "html-minifier",
+    "html-playground", "http-client", "http-headers-reference", "httpie-generator", "ip-converter",
+    "ip-range-to-cidr", "ipv6-calculator", "keyboard-tester", "octal-converter", "query-string-builder",
+    "query-string-parser", "regex-escape", "regex-library", "regex-match-extractor", "regex-splitter",
+    "semver-parser", "sql-in-clause", "sql-insert-generator", "sql-minifier", "timezone-converter",
+    "unicode-converter", "unix-timestamp", "url-decoder", "url-encoder", "utm-builder",
+    "utm-cleaner", "xml-validator", "yaml-formatter"
+  ],
+  "text": [
+    "bold-text-generator", "bubble-text", "character-counter", "constant-case", "cursive-text-generator",
+    "dot-case", "extract-hashtags", "extract-mentions", "extract-numbers", "extract-phone-numbers",
+    "html-to-markdown", "italic-text-generator", "kebab-case", "line-counter", "line-numbers",
+    "lorem-ipsum", "lowercase", "markdown-editor", "markdown-formatter",
+    "markdown-link-extractor", "markdown-preview", "paragraph-counter", "pascal-case", "path-case",
+    "remove-empty-lines", "remove-extra-spaces", "repeated-phrase-finder", "reverse-lines", "sentence-case",
+    "sentence-counter", "shuffle-lines", "small-caps-text", "smart-quotes", "snake-case",
+    "strikethrough-text", "strip-html-tags", "text-cleaner", "title-case", "trim-whitespace",
+    "unicode-inspector", "uppercase", "upside-down-text"
+  ]
+}

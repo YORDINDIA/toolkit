@@ -45,6 +45,39 @@
       "outcome": "error"
     },
     {
+      "id": "base64-decode",
+      "input": "\ufeffdata:text/plain;base64,T\ufeffW\u2028E=\u3000",
+      "options": {},
+      "outcome": "text",
+      "expected": "Ma"
+    },
+    {
+      "id": "base64-decode",
+      "input": "T\u0085WE=",
+      "options": {},
+      "outcome": "error"
+    },
+    {
+      "id": "base64-decode",
+      "input": "T\u180eWE=",
+      "options": {},
+      "outcome": "error"
+    },
+    {
+      "id": "base64-decode",
+      "input": "77u/77u/QQ==",
+      "options": {},
+      "outcome": "text",
+      "expected": "\ufeffA"
+    },
+    {
+      "id": "base64-decode",
+      "input": "Y\u2000Q\u2029=\u00a0=",
+      "options": {},
+      "outcome": "text",
+      "expected": "a"
+    },
+    {
       "id": "url-encoder",
       "input": "नमस्ते 🌍 + café",
       "options": {},

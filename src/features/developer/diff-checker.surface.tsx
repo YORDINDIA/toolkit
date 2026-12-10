@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, Check, Copy, Download, Play, RotateCcw, Sparkles, Square } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
-import { diffLines, diffToText, type DiffRow } from "../text/helpers/shared";
+import { diffLines, diffToText, visitLineDiff, type DiffRow } from "../text/helpers/shared";
 import { t as coreT } from "../../core/i18n";
 
 const SAMPLE_LEFT = `function greet(name) {
@@ -43,46 +43,25 @@ function computeDiff(
     if (ignoreCase) v = v.toLowerCase();
     return v;
   };
-  const a = rawLeft.map(normalize);
-  const b = rawRight.map(normalize);
-  const n = a.length;
-  const m = b.length;
-  const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-    }
-  }
+  const normalizeLines = ignoreWhitespace || ignoreCase;
+  const a = normalizeLines ? rawLeft.map(normalize) : rawLeft;
+  const b = normalizeLines ? rawRight.map(normalize) : rawRight;
   const rows: NumberedRow[] = [];
-  let i = 0;
-  let j = 0;
-  let lNum = 1;
-  let rNum = 1;
   let added = 0;
   let removed = 0;
   let equal = 0;
-  while (i < n && j < m) {
-    if (a[i] === b[j]) {
-      rows.push({ type: "equal", text: rawRight[j], leftLine: lNum++, rightLine: rNum++ });
-      equal++;
-      i++;
-      j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      rows.push({ type: "remove", text: rawLeft[i++], leftLine: lNum++, rightLine: null });
+  visitLineDiff(a, b, (i, j) => {
+    if (i < 0) {
+      rows.push({ type: "add", text: rawRight[j], leftLine: null, rightLine: j + 1 });
+      added++;
+    } else if (j < 0) {
+      rows.push({ type: "remove", text: rawLeft[i], leftLine: i + 1, rightLine: null });
       removed++;
     } else {
-      rows.push({ type: "add", text: rawRight[j++], leftLine: null, rightLine: rNum++ });
-      added++;
+      rows.push({ type: "equal", text: rawRight[j], leftLine: i + 1, rightLine: j + 1 });
+      equal++;
     }
-  }
-  while (i < n) {
-    rows.push({ type: "remove", text: rawLeft[i++], leftLine: lNum++, rightLine: null });
-    removed++;
-  }
-  while (j < m) {
-    rows.push({ type: "add", text: rawRight[j++], leftLine: null, rightLine: rNum++ });
-    added++;
-  }
+  });
   return { rows, added, removed, equal, tooLarge: false };
 }
 
