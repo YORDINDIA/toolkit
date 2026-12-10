@@ -1,0 +1,402 @@
+[
+  {
+    "id": "word-counter",
+    "input": "",
+    "expected": "Words: 0\nUnique words: 0"
+  },
+  {
+    "id": "word-counter",
+    "input": "\r\n",
+    "expected": "Words: 0\nUnique words: 0"
+  },
+  {
+    "id": "word-counter",
+    "input": "\r\nA\nA\rB\r\n\r\r\n",
+    "expected": "Words: 3\nUnique words: 2"
+  },
+  {
+    "id": "word-counter",
+    "input": "\n\n",
+    "expected": "Words: 0\nUnique words: 0"
+  },
+  {
+    "id": "word-counter",
+    "input": "👨‍👩‍👧‍👦 🌍\nΔ Σ",
+    "expected": "Words: 2\nUnique words: 2"
+  },
+  {
+    "id": "word-counter",
+    "input": "Mum mum MUM\nWord word",
+    "expected": "Words: 5\nUnique words: 2"
+  },
+  {
+    "id": "word-counter",
+    "input": "twenty-one 123 abc123 01a 3D",
+    "expected": "Words: 4\nUnique words: 4"
+  },
+  {
+    "id": "word-counter",
+    "input": "𐐀𐐁 𐐨𐐩",
+    "expected": "Words: 2\nUnique words: 1"
+  },
+  {
+    "id": "word-counter",
+    "input": "Arabic العربية 中文हिन्दी",
+    "expected": "Words: 5\nUnique words: 5"
+  },
+  {
+    "id": "word-counter",
+    "input": "á Á á Á",
+    "expected": "Words: 4\nUnique words: 2"
+  },
+  {
+    "id": "word-counter",
+    "input": "ΟΣ ΟΣΑ ος οσ",
+    "expected": "Words: 4\nUnique words: 3"
+  },
+  {
+    "id": "word-counter",
+    "input": "I'll i’ll ’Here’ A--a ¾n42 １２３",
+    "expected": "Words: 5\nUnique words: 5"
+  },
+  {
+    "id": "word-counter",
+    "input": "A\n﻿\n \nA\rE\r",
+    "expected": "Words: 3\nUnique words: 2"
+  },
+  {
+    "id": "word-counter",
+    "input": "a\n\rر\n𝐀\na",
+    "expected": "Words: 4\nUnique words: 3"
+  },
+  {
+    "id": "word-counter",
+    "input": "K and K, ß SS; İ I ı i",
+    "expected": "Words: 9\nUnique words: 7"
+  },
+  {
+    "id": "word-counter",
+    "input": "\r",
+    "expected": "Words: 0\nUnique words: 0"
+  },
+  {
+    "id": "word-counter",
+    "input": "\u0000a\n\u0000",
+    "expected": "Words: 1\nUnique words: 1"
+  },
+  {
+    "id": "word-counter",
+    "input": "a\n\r\n \n\n  keep me \t\n",
+    "expected": "Words: 3\nUnique words: 3"
+  },
+  {
+    "id": "word-counter",
+    "input": "A𑼂B",
+    "expected": "Words: 1\nUnique words: 1"
+  },
+  {
+    "id": "word-counter",
+    "input": "﻿👩🏽‍💻\t",
+    "expected": "Words: 0\nUnique words: 0"
+  },
+  {
+    "id": "character-counter",
+    "input": "",
+    "expected": "Characters: 0\nWithout spaces: 0\nBytes: 0"
+  },
+  {
+    "id": "character-counter",
+    "input": "\r\n",
+    "expected": "Characters: 2\nWithout spaces: 0\nBytes: 2"
+  },
+  {
+    "id": "character-counter",
+    "input": "\r\nA\nA\rB\r\n\r\r\n",
+    "expected": "Characters: 12\nWithout spaces: 3\nBytes: 12"
+  },
+  {
+    "id": "character-counter",
+    "input": "\n\n",
+    "expected": "Characters: 2\nWithout spaces: 0\nBytes: 2"
+  },
+  {
+    "id": "character-counter",
+    "input": "👨‍👩‍👧‍👦 🌍\nΔ Σ",
+    "expected": "Characters: 18\nWithout spaces: 15\nBytes: 36"
+  },
+  {
+    "id": "character-counter",
+    "input": "Mum mum MUM\nWord word",
+    "expected": "Characters: 21\nWithout spaces: 17\nBytes: 21"
+  },
+  {
+    "id": "character-counter",
+    "input": "twenty-one 123 abc123 01a 3D",
+    "expected": "Characters: 28\nWithout spaces: 24\nBytes: 28"
+  },
+  {
+    "id": "character-counter",
+    "input": "𐐀𐐁 𐐨𐐩",
+    "expected": "Characters: 9\nWithout spaces: 8\nBytes: 17"
+  },
+  {
+    "id": "character-counter",
+    "input": "Arabic العربية 中文हिन्दी",
+    "expected": "Characters: 23\nWithout spaces: 21\nBytes: 46"
+  },
+  {
+    "id": "character-counter",
+    "input": "á Á á Á",
+    "expected": "Characters: 9\nWithout spaces: 6\nBytes: 13"
+  },
+  {
+    "id": "character-counter",
+    "input": "ΟΣ ΟΣΑ ος οσ",
+    "expected": "Characters: 12\nWithout spaces: 9\nBytes: 21"
+  },
+  {
+    "id": "character-counter",
+    "input": "I'll i’ll ’Here’ A--a ¾n42 １２３",
+    "expected": "Characters: 30\nWithout spaces: 25\nBytes: 43"
+  },
+  {
+    "id": "character-counter",
+    "input": "A\n﻿\n \nA\rE\r",
+    "expected": "Characters: 11\nWithout spaces: 4\nBytes: 16"
+  },
+  {
+    "id": "character-counter",
+    "input": "a\n\rر\n𝐀\na",
+    "expected": "Characters: 9\nWithout spaces: 5\nBytes: 12"
+  },
+  {
+    "id": "character-counter",
+    "input": "K and K, ß SS; İ I ı i",
+    "expected": "Characters: 22\nWithout spaces: 14\nBytes: 27"
+  },
+  {
+    "id": "character-counter",
+    "input": "\r",
+    "expected": "Characters: 1\nWithout spaces: 0\nBytes: 1"
+  },
+  {
+    "id": "character-counter",
+    "input": "\u0000a\n\u0000",
+    "expected": "Characters: 4\nWithout spaces: 3\nBytes: 4"
+  },
+  {
+    "id": "character-counter",
+    "input": "a\n\r\n \n\n  keep me \t\n",
+    "expected": "Characters: 19\nWithout spaces: 7\nBytes: 20"
+  },
+  {
+    "id": "character-counter",
+    "input": "A𑼂B",
+    "expected": "Characters: 4\nWithout spaces: 4\nBytes: 6"
+  },
+  {
+    "id": "character-counter",
+    "input": "﻿👩🏽‍💻\t",
+    "expected": "Characters: 9\nWithout spaces: 7\nBytes: 19"
+  },
+  {
+    "id": "line-counter",
+    "input": "",
+    "expected": "Lines: 1\nNon-blank: 0\nBlank: 1\nLongest line: 0 characters (line 0)"
+  },
+  {
+    "id": "line-counter",
+    "input": "\r\n",
+    "expected": "Lines: 2\nNon-blank: 0\nBlank: 2\nLongest line: 0 characters (line 0)"
+  },
+  {
+    "id": "line-counter",
+    "input": "\r\nA\nA\rB\r\n\r\r\n",
+    "expected": "Lines: 5\nNon-blank: 2\nBlank: 3\nLongest line: 3 characters (line 3)"
+  },
+  {
+    "id": "line-counter",
+    "input": "\n\n",
+    "expected": "Lines: 3\nNon-blank: 0\nBlank: 3\nLongest line: 0 characters (line 0)"
+  },
+  {
+    "id": "line-counter",
+    "input": "👨‍👩‍👧‍👦 🌍\nΔ Σ",
+    "expected": "Lines: 2\nNon-blank: 2\nBlank: 0\nLongest line: 14 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "Mum mum MUM\nWord word",
+    "expected": "Lines: 2\nNon-blank: 2\nBlank: 0\nLongest line: 11 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "twenty-one 123 abc123 01a 3D",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 28 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "𐐀𐐁 𐐨𐐩",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 9 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "Arabic العربية 中文हिन्दी",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 23 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "á Á á Á",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 9 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "ΟΣ ΟΣΑ ος οσ",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 12 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "I'll i’ll ’Here’ A--a ¾n42 １２３",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 30 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "A\n﻿\n \nA\rE\r",
+    "expected": "Lines: 4\nNon-blank: 2\nBlank: 2\nLongest line: 4 characters (line 4)"
+  },
+  {
+    "id": "line-counter",
+    "input": "a\n\rر\n𝐀\na",
+    "expected": "Lines: 4\nNon-blank: 4\nBlank: 0\nLongest line: 2 characters (line 2)"
+  },
+  {
+    "id": "line-counter",
+    "input": "K and K, ß SS; İ I ı i",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 22 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "\r",
+    "expected": "Lines: 1\nNon-blank: 0\nBlank: 1\nLongest line: 1 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "\u0000a\n\u0000",
+    "expected": "Lines: 2\nNon-blank: 2\nBlank: 0\nLongest line: 2 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "a\n\r\n \n\n  keep me \t\n",
+    "expected": "Lines: 6\nNon-blank: 2\nBlank: 4\nLongest line: 11 characters (line 5)"
+  },
+  {
+    "id": "line-counter",
+    "input": "A𑼂B",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 4 characters (line 1)"
+  },
+  {
+    "id": "line-counter",
+    "input": "﻿👩🏽‍💻\t",
+    "expected": "Lines: 1\nNon-blank: 1\nBlank: 0\nLongest line: 9 characters (line 1)"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "",
+    "expected": ""
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "\r\n",
+    "expected": ""
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "\r\nA\nA\rB\r\n\r\r\n",
+    "expected": "A\nA\rB"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "\n\n",
+    "expected": ""
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "👨‍👩‍👧‍👦 🌍\nΔ Σ",
+    "expected": "👨‍👩‍👧‍👦 🌍\nΔ Σ"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "Mum mum MUM\nWord word",
+    "expected": "Mum mum MUM\nWord word"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "twenty-one 123 abc123 01a 3D",
+    "expected": "twenty-one 123 abc123 01a 3D"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "𐐀𐐁 𐐨𐐩",
+    "expected": "𐐀𐐁 𐐨𐐩"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "Arabic العربية 中文हिन्दी",
+    "expected": "Arabic العربية 中文हिन्दी"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "á Á á Á",
+    "expected": "á Á á Á"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "ΟΣ ΟΣΑ ος οσ",
+    "expected": "ΟΣ ΟΣΑ ος οσ"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "I'll i’ll ’Here’ A--a ¾n42 １２３",
+    "expected": "I'll i’ll ’Here’ A--a ¾n42 １２３"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "A\n﻿\n \nA\rE\r",
+    "expected": "A\nA\rE\r"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "a\n\rر\n𝐀\na",
+    "expected": "a\n\rر\n𝐀\na"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "K and K, ß SS; İ I ı i",
+    "expected": "K and K, ß SS; İ I ı i"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "\r",
+    "expected": ""
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "\u0000a\n\u0000",
+    "expected": "\u0000a\n\u0000"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "a\n\r\n \n\n  keep me \t\n",
+    "expected": "a\n  keep me \t"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "A𑼂B",
+    "expected": "A𑼂B"
+  },
+  {
+    "id": "remove-empty-lines",
+    "input": "﻿👩🏽‍💻\t",
+    "expected": "﻿👩🏽‍💻\t"
+  }
+]

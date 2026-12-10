@@ -1,0 +1,191 @@
+name: Native verification
+
+on:
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/native-verify.yml"
+      - "src/core/**"
+      - "scripts/validate-catalog.mjs"
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-verify.yml"
+      - "src/core/**"
+      - "scripts/validate-catalog.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node native/docs/catalog.mjs && node native/docs/check-vectors.mjs
+
+  apple:
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macOS, iOS]
+    defaults:
+      run:
+        working-directory: native/apple
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Run native launch and text-flow tests
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          if [[ "$PLATFORM" == macOS ]]; then
+            destination="platform=macOS"
+          else
+            simulator="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime, devices in sorted(data.items(),reverse=True) if ".iOS-" in runtime for device in devices if device["name"].startswith("iPhone")))')"
+            destination="platform=iOS Simulator,id=$simulator"
+          fi
+          xcodebuild test -scheme "ToolKit-$PLATFORM" -destination "$destination" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            -resultBundlePath "$RUNNER_TEMP/toolkit-$PLATFORM.xcresult"
+          mkdir -p "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots"
+          xcrun xcresulttool export attachments \
+            --path "$RUNNER_TEMP/toolkit-$PLATFORM.xcresult" \
+            --output-path "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots"
+          find "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots" -name '*.png' -print | grep .
+      - name: Upload native Apple screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-${{ matrix.platform }}-screenshots
+          path: ${{ runner.temp }}/toolkit-${{ matrix.platform }}-screenshots
+          if-no-files-found: error
+
+  android:
+    # This image includes the Android SDK and emulator support. ubuntu-latest
+    # advanced to 26.04, where sdkmanager was not available on PATH.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    defaults:
+      run:
+        working-directory: native/android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Select the hosted Android tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          test -x "$tools/sdkmanager"
+          test -x "$tools/avdmanager"
+          printf '%s\n' "$tools" >> "$GITHUB_PATH"
+          "$tools/sdkmanager" "platforms;android-35"
+      - run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
+
+      - name: Install the emulator host runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+
+      - name: Run the offline workflow on an Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -e /dev/kvm ]]; then
+            echo "::error::Android device validation requires the runner's KVM device"
+            exit 1
+          fi
+          sudo chmod a+rw /dev/kvm
+          # No app flow depends on Google Play services. Use the standard image
+          # and a fixed serial so a stray adb transport cannot satisfy this gate.
+          image="system-images;android-35;default;x86_64"
+          sdkmanager "emulator" "platform-tools" "$image"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/toolkit-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --name toolkit-ci --package "$image" --device pixel_6 --force
+          adb_bin="$ANDROID_HOME/platform-tools/adb"
+          emulator="$ANDROID_HOME/emulator/emulator"
+          export ANDROID_SERIAL=emulator-5554
+          "$adb_bin" start-server
+          "$emulator" -accel-check
+          "$emulator" -version
+          "$emulator" -avd toolkit-ci -port 5554 -accel on -no-window -no-audio \
+            -no-snapshot -no-boot-anim -no-metrics -gpu swiftshader >"$RUNNER_TEMP/toolkit-emulator.log" 2>&1 &
+          emulator_pid=$!
+          cleanup() {
+            local status=$?
+            if (( status != 0 )); then
+              timeout 10 "$adb_bin" devices -l || true
+              tail -n 160 "$RUNNER_TEMP/toolkit-emulator.log" || true
+            fi
+            kill "$emulator_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          deadline=$((SECONDS + 360))
+          booted=false
+          while (( SECONDS < deadline )); do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then
+              echo "::error::Android emulator exited before boot"
+              exit 1
+            fi
+            if [[ "$(timeout 8 "$adb_bin" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then
+              booted=true
+              break
+            fi
+            sleep 3
+          done
+          if [[ "$booted" != true ]]; then
+            echo "::error::Android emulator did not boot within six minutes"
+            exit 1
+          fi
+          "$adb_bin" shell input keyevent 82
+          "$adb_bin" shell svc wifi disable
+          "$adb_bin" shell svc data disable
+          # Retain the test output until adb has exported the screenshots.
+          ./gradlew --no-daemon -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true connectedDebugAndroidTest
+          mkdir -p "$RUNNER_TEMP/toolkit-android-screenshots"
+          for name in 01-catalog 02-editor 03-validation 04-result; do
+            output="$RUNNER_TEMP/toolkit-android-screenshots/$name.png"
+            if ! "$adb_bin" exec-out run-as dev.yord.toolkit cat "files/$name.png" >"$output" ||
+              [[ "$(od -An -tx1 -N8 "$output" | tr -d ' \n')" != 89504e470d0a1a0a ]]; then
+              echo "::error::Android test screenshot $name.png could not be exported as PNG"
+              "$adb_bin" shell pm path dev.yord.toolkit || true
+              "$adb_bin" shell run-as dev.yord.toolkit ls -l files || true
+              exit 1
+            fi
+          done
+      - name: Upload native Android screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-Android-screenshots
+          path: ${{ runner.temp }}/toolkit-android-screenshots
+          if-no-files-found: error
+      - name: Preserve emulator diagnostics after a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolkit-android-emulator-log
+          path: ${{ runner.temp }}/toolkit-emulator.log
+          if-no-files-found: ignore
