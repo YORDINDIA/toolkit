@@ -1,40 +1,73 @@
-import { expect, test } from "@playwright/test";
+import { readdir } from "node:fs/promises";
+import { expect, test, type Page } from "@playwright/test";
 
-async function waitForPrecache(page: import("@playwright/test").Page) {
+async function waitForActivation(page: Page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("h1").first()).toBeVisible();
   await expect.poll(
-    () => page.evaluate(async () => {
-      if (!("serviceWorker" in navigator)) return -1;
-      await navigator.serviceWorker.ready;
-      const keys = await caches.keys();
-      const key = keys.find((name) => name.startsWith("toolkit-v"));
-      if (!key) return -1;
-      return (await (await caches.open(key)).keys()).length;
-    }),
-    { timeout: 120000, intervals: [500, 1000] },
-  ).toBeGreaterThan(500);
-  // A second online load makes sure the service worker controls the document.
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await expect.poll(
     () => page.evaluate(() => Boolean(navigator.serviceWorker?.controller)),
-    { timeout: 15000 },
+    { timeout: 120000, intervals: [500, 1000] },
   ).toBe(true);
+}
+
+async function waitForPrecache(page: Page) {
+  await waitForActivation(page);
+  // Reload with an active controller before the tests that exercise warm navigation.
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker?.controller))).toBe(true);
 }
 
 test("service worker precaches the built manifest", async ({ page }) => {
   test.setTimeout(180000);
-  await waitForPrecache(page);
-  const detail = await page.evaluate(async () => {
-    const keys = await caches.keys();
-    const key = keys.find((name) => name.startsWith("toolkit-v")) ?? "";
-    const entries = (await (await caches.open(key)).keys()).map((request) => new URL(request.url).pathname);
-    return { key, total: entries.length, assets: entries.filter((path) => path.startsWith("/assets/")).length, art: entries.filter((path) => path.startsWith("/art/")).length };
-  });
-  expect(detail.key).toMatch(/^toolkit-v/);
-  expect(detail.total, JSON.stringify(detail)).toBeGreaterThanOrEqual(560);
-  expect(detail.assets, JSON.stringify(detail)).toBeGreaterThan(500);
-  expect(detail.art, JSON.stringify(detail)).toBeGreaterThan(10);
+  // Inspect the install before an online reload can repopulate missing assets.
+  await waitForActivation(page);
+  const scriptUrl = await page.evaluate(() => navigator.serviceWorker.controller!.scriptURL);
+  const scriptResponse = await page.request.get(scriptUrl);
+  expect(scriptResponse.ok(), "active service worker script should be served").toBe(true);
+  const script = await scriptResponse.text();
+  const manifest = /^self\.__PRECACHE__ = (\[.*\]);$/.exec(script.split("\n", 1)[0].trimEnd())?.[1];
+  expect(manifest, "generated runtime precache manifest").toBeDefined();
+  const expected = new Set((JSON.parse(manifest!) as string[]).map((path) => new URL(path, scriptUrl).href));
+
+  // Independently check the built asset inventory so omissions in manifest
+  // generation cannot make the browser-cache comparison vacuously pass.
+  const builtAssets = await readdir(new URL("../../dist/assets/", import.meta.url));
+  expect(builtAssets).toEqual(expect.arrayContaining([
+    expect.stringMatching(/^index-.+\.js$/),
+    expect.stringMatching(/^index-.+\.css$/),
+    expect.stringMatching(/^entry-.+\.js$/),
+  ]));
+  const required = [
+    "./", "./index.html", "./art/favicon.svg", "./art/home-hero.webp",
+    "./images/", "./tools/json-studio/", "./ar/tools/json-studio/",
+    ...builtAssets.map((name) => `./assets/${name}`),
+  ];
+  expect(required.filter((path) => !expected.has(new URL(path, scriptUrl).href)), "required paths missing from manifest").toEqual([]);
+  expect([...expected].filter((url) => new URL(url).pathname.includes("/icons/")), "tool icons are runtime-cached separately").toEqual([]);
+
+  const keys = await page.evaluate(async () => (await caches.keys()).filter((name) => name.startsWith("toolkit-v")));
+  expect(keys, "the active precache, not the separate icon cache").toHaveLength(1);
+  const cached = await page.evaluate(async (key) => {
+    const cache = await caches.open(key);
+    const requests = await cache.keys();
+    const invalidAssets: string[] = [];
+    for (const request of requests) {
+      const path = new URL(request.url).pathname;
+      if (!path.includes("/assets/")) continue;
+      const expectedTypes = /\.m?js$/.test(path) ? ["text/javascript", "application/javascript"]
+        : path.endsWith(".css") ? ["text/css"]
+        : path.endsWith(".wasm") ? ["application/wasm"] : null;
+      if (!expectedTypes) continue;
+      const response = await cache.match(request);
+      const type = response?.headers.get("content-type")?.split(";")[0] ?? "";
+      if (!response?.ok || !expectedTypes.includes(type)) invalidAssets.push(`${path}: ${type || "missing response"}`);
+    }
+    return { urls: requests.map((request) => request.url), invalidAssets };
+  }, keys[0]);
+  const actual = new Set(cached.urls);
+  expect([...expected].filter((url) => !actual.has(url)), "manifest paths missing from Cache Storage after install").toEqual([]);
+  // A development host can answer a missing script with a 200 HTML fallback.
+  expect(cached.invalidAssets, "cached executable and stylesheet assets must have the expected content types").toEqual([]);
 });
 
 test("offline reload renders home and a cached tool route", async ({ page, context }) => {

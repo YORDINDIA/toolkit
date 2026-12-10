@@ -1,7 +1,7 @@
 # Implementation map (generated)
 
 Source of truth: `src/core/registry.ts`. Regenerate with `node scripts/validate-catalog.mjs --generate`.
-Each impl id maps to exactly one module basename under `src/features/<owner>/<impl-id>.ts`.
+Each impl id maps to a dedicated feature module or a shared helper alias in `scripts/impl-aliases.json`.
 An impl may be owned by one agent only; cross-category aliases share that module.
 
 Distinct impl ids: 117. Tools: 546.

@@ -4,6 +4,7 @@
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ALIAS_FAMILIES, readImplementationAliases } from "./impl-aliases.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -181,25 +182,46 @@ async function main() {
       mainThread.push(id);
     }
   }
+  const aliases = await readImplementationAliases();
   for (const id of DOM_DEPENDENT_IMPLS) {
-    if (impls.has(id)) mainThread.push(id);
+    if (impls.has(id) || aliases.has(id)) mainThread.push(id);
   }
 
   checkDuplicates(impls, "implementation");
   checkDuplicates(surfaces, "surface");
 
-  const implLines = [...impls.keys()].sort().map((id) =>
-    `  ${JSON.stringify(id)}: () => import(${JSON.stringify(importPath(impls.get(id)[0]))}),`,
+  const familyLines = Object.entries(ALIAS_FAMILIES).map(([family, name]) =>
+    `const load_${family} = () => import("../features/${family}/helpers/shared").then((module) => module.${name});`,
   );
+  for (const id of aliases.keys()) {
+    if (impls.has(id)) throw new Error(`Implementation alias "${id}" conflicts with ${impls.get(id).join(", ")}.`);
+  }
+  const implLines = [...impls.keys(), ...aliases.keys()].sort().map((id) => {
+    const family = aliases.get(id);
+    const load = family
+      ? `dispatchAlias(${JSON.stringify(id)}, load_${family})`
+      : `() => import(${JSON.stringify(importPath(impls.get(id)[0]))})`;
+    return `  ${JSON.stringify(id)}: ${load},`;
+  });
   const surfaceLines = [...surfaces.keys()].sort().map((id) =>
     `  ${JSON.stringify(id)}: () => import(${JSON.stringify(importPath(surfaces.get(id)[0]))}),`,
   );
 
   const implSource = [
     "// GENERATED FILE. Regenerate with: node scripts/generate-impl-manifest.mjs",
-    '// Do not edit by hand. Source: src/features/**/*.ts',
+    '// Do not edit by hand. Source: src/features/**/*.ts and scripts/impl-aliases.json.',
     '',
     'import type { ToolImplementation } from "./types";',
+    '',
+    'type FamilyRun = (id: string, ...args: Parameters<ToolImplementation>) => ReturnType<ToolImplementation>;',
+    'function dispatchAlias(id: string, load: () => Promise<FamilyRun>) {',
+    '  let loaded: Promise<{ default: ToolImplementation }> | undefined;',
+    '  return () => loaded ??= load().then((run) => ({',
+    '    default: (...args: Parameters<ToolImplementation>) => run(id, ...args),',
+    '  })).catch((error) => { loaded = undefined; throw error; });',
+    '}',
+    '',
+    ...familyLines,
     '',
     "export const IMPL_LOADERS: Record<string, () => Promise<{ default: ToolImplementation }>> = {",
     ...implLines,
@@ -224,7 +246,7 @@ async function main() {
   await mkdir(OUTPUT_DIR, { recursive: true });
   await writeFile(path.join(OUTPUT_DIR, IMPL_FILE), implSource);
   await writeFile(path.join(OUTPUT_DIR, SURFACE_FILE), surfaceSource);
-  console.log(`Generated ${impls.size} impl loaders (${mainThread.length} main-thread) and ${surfaces.size} surface loaders.`);
+  console.log(`Generated ${impls.size + aliases.size} impl loaders (${mainThread.length} main-thread) and ${surfaces.size} surface loaders.`);
 }
 
 main().catch((error) => {

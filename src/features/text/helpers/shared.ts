@@ -180,34 +180,57 @@ export function toPlainFancy(text: string): string {
 
 export interface DiffRow { type: "equal" | "add" | "remove"; text: string }
 
+/** Visit the deterministic line alignment; -1 means that side has no line. */
+export function visitLineDiff(
+  a: readonly string[],
+  b: readonly string[],
+  visit: (leftIndex: number, rightIndex: number) => void,
+): void {
+  let prefix = 0;
+  // Backtracking always consumes equal leading lines. Starting at that
+  // same cell preserves ordering even when repeated lines make ties possible.
+  while (prefix < a.length && prefix < b.length && a[prefix] === b[prefix]) {
+    visit(prefix, prefix);
+    prefix++;
+  }
+  const n = a.length - prefix;
+  const m = b.length - prefix;
+  let i = 0;
+  let j = 0;
+  if (n && m) {
+    const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let x = n - 1; x >= 0; x--) {
+      const line = a[prefix + x];
+      const row = dp[x];
+      const next = dp[x + 1];
+      for (let y = m - 1; y >= 0; y--) {
+        row[y] = line === b[prefix + y] ? next[y + 1] + 1 : Math.max(next[y], row[y + 1]);
+      }
+    }
+    while (i < n && j < m) {
+      if (a[prefix + i] === b[prefix + j]) {
+        visit(prefix + i++, prefix + j++);
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        visit(prefix + i++, -1);
+      } else {
+        visit(-1, prefix + j++);
+      }
+    }
+  }
+  while (i < n) visit(prefix + i++, -1);
+  while (j < m) visit(-1, prefix + j++);
+}
+
 export function diffLines(left: string, right: string): DiffRow[] {
   const a = toLines(left);
   const b = toLines(right);
   if (a.length * b.length > 4_000_000) throw new Error("Diff input is too large (limit 4 million line pairs).");
-  const n = a.length;
-  const m = b.length;
-  const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-    }
-  }
   const rows: DiffRow[] = [];
-  let i = 0;
-  let j = 0;
-  while (i < n && j < m) {
-    if (a[i] === b[j]) {
-      rows.push({ type: "equal", text: a[i] });
-      i++;
-      j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      rows.push({ type: "remove", text: a[i++] });
-    } else {
-      rows.push({ type: "add", text: b[j++] });
-    }
-  }
-  while (i < n) rows.push({ type: "remove", text: a[i++] });
-  while (j < m) rows.push({ type: "add", text: b[j++] });
+  visitLineDiff(a, b, (i, j) => {
+    if (i < 0) rows.push({ type: "add", text: b[j] });
+    else if (j < 0) rows.push({ type: "remove", text: a[i] });
+    else rows.push({ type: "equal", text: a[i] });
+  });
   return rows;
 }
 
@@ -566,12 +589,18 @@ T["markdown-formatter"] = async (input, ctx) => {
 T["duplicate-word-finder"] = async (input, ctx) => {
   const words = requiredText(input).toLowerCase().match(/\p{L}[\p{L}'’-]*/gu) ?? [];
   const counts = new Map<string, number>();
-  for (let i = 0; i < words.length; i++) { tick(ctx, i, words.length, "Counting"); counts.set(words[i], (counts.get(words[i]) ?? 0) + 1); }
-  const repeated = Array.from(counts.entries()).filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).map(([word, count]) => `${word}: ${count}`);
-  const doubles: string[] = [];
-  for (let i = 1; i < words.length; i++) if (words[i] === words[i - 1] && !doubles.includes(words[i])) doubles.push(words[i]);
+  const adjacent = new Set<string>();
+  for (let i = 0; i < words.length; i++) {
+    tick(ctx, i, words.length, "Counting");
+    const word = words[i];
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+    if (word === words[i - 1]) adjacent.add(word);
+  }
+  const repeatedEntries = Array.from(counts.entries()).filter(([, count]) => count > 1);
+  const repeated = [...repeatedEntries].sort((a, b) => b[1] - a[1]).map(([word, count]) => `${word}: ${count}`);
+  const doubles = [...adjacent];
   const text = `Repeated words\n${repeated.join("\n") || "none"}\n\nImmediate doubles\n${doubles.join(", ") || "none"}`;
-  return output(text, { json: { repeated: Array.from(counts.entries()).filter(([, c]) => c > 1), doubles }, metadata: { repeated: repeated.length, doubles: doubles.length } });
+  return output(text, { json: { repeated: repeatedEntries, doubles }, metadata: { repeated: repeated.length, doubles: doubles.length } });
 };
 
 T["repeated-phrase-finder"] = async (input, ctx) => {

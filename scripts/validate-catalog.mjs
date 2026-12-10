@@ -5,6 +5,7 @@
 
 import { readFile, writeFile, readdir, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { readImplementationAliases } from "./impl-aliases.mjs";
 
 const REGISTRY_URL = new URL("../src/core/registry.ts", import.meta.url);
 const IMPL_MAP_URL = new URL("../reports/impl-map.md", import.meta.url);
@@ -2267,7 +2268,7 @@ function emitImplMap(data, implIds) {
     "# Implementation map (generated)",
     "",
     "Source of truth: `src/core/registry.ts`. Regenerate with `node scripts/validate-catalog.mjs --generate`.",
-    "Each impl id maps to exactly one module basename under `src/features/<owner>/<impl-id>.ts`.",
+    "Each impl id maps to a dedicated feature module or a shared helper alias in `scripts/impl-aliases.json`.",
     "An impl may be owned by one agent only; cross-category aliases share that module.",
     "",
     `Distinct impl ids: ${implIds.length}. Tools: ${data.tools.length}.`,
@@ -2447,7 +2448,7 @@ export async function validate() {
     warnings.push("src/features/ not present yet; module-name check skipped.");
   }
   if (featureFiles.length) {
-    const present = new Set(featureFiles);
+    const present = new Set([...featureFiles, ...(await readImplementationAliases()).keys()]);
     for (const id of implIds) if (!present.has(id)) warnings.push(`Missing feature module for impl: ${id}`);
   }
 
