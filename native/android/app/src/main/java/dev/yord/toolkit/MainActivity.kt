@@ -1,6 +1,9 @@
 package dev.yord.toolkit
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentResolver
+import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -55,6 +58,13 @@ class Workspace : ViewModel() {
     private var pendingExport: String? = null
     var exportStatus by mutableStateOf<String?>(null); private set
     var exporting by mutableStateOf(false); private set
+    fun copyResult(context: Context): Boolean {
+        val snapshot = output ?: return false
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return false
+        clipboard.setPrimaryClip(ClipData.newPlainText("ToolKit result", snapshot))
+        exportStatus = "Result copied to clipboard."
+        return true
+    }
     fun prepareExport(): Boolean {
         if (exporting || output == null) return false
         pendingExport = output; exporting = true; exportStatus = null
@@ -101,7 +111,8 @@ class Workspace : ViewModel() {
 
 @Composable
 fun Toolkit(state: Workspace = viewModel()) {
-    val resolver = LocalContext.current.contentResolver
+    val context = LocalContext.current
+    val resolver = context.contentResolver
     val saveText = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) {
         state.finishExport(it, resolver)
     }
@@ -143,6 +154,7 @@ fun Toolkit(state: Workspace = viewModel()) {
                     Text("Result", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
                     if (it.isEmpty()) Text("Empty result") else SelectionContainer { Text(it.take(8192)) }
                     if (it.length > 8192) Text("Preview limited to 8,192 characters. Save the full result below.")
+                    OutlinedButton(onClick = { state.copyResult(context) }) { Text("Copy result") }
                     OutlinedButton(enabled = !state.exporting, onClick = {
                         if (state.prepareExport()) saveText.launch(selected.slug + ".txt")
                     }) { Text("Save text file") }
