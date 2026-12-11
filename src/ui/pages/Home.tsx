@@ -17,9 +17,9 @@ export function Home() {
   const api = registry();
   // Categories with no tools (Career) are hidden until they have tools.
   const categories = visibleCategories(api.CATEGORY_META);
-  // Keep the homepage count and browse map aligned with the full catalog, including
-  // sponsor-only categories that do not yet expose tools (for example Career).
-  const allCategories = api.CATEGORY_META;
+  // The stat represents the complete catalog, including empty sponsor-only categories.
+  // Browse cards intentionally use visibleCategories and remain tool-focused.
+  const categoryCount = api.CATEGORY_META.length;
   const toolCount = publicToolCount(api.TOOLS);
   const { t, navigate, favorites, recentFiles, locale, openTool, openCategory, setPaletteOpen, toggleFavorite } = useApp();
   const resolve = (id: string) => api.findTool(id) ?? api.TOOLS.find((tool) => tool.id === id);
@@ -87,7 +87,7 @@ export function Home() {
       <section className={cn(sectionClass, "mt-10 md:mt-12")} aria-label={t("home.workspaceNumbers")}>
         <StatStrip items={[
           { value: String(toolCount), label: t("common.tools") },
-          { value: String(allCategories.length), label: t("nav.categories") },
+          { value: String(categoryCount), label: t("nav.categories") },
           { value: "0", label: t("home.statUploads") },
         ]} />
       </section>
@@ -187,15 +187,15 @@ export function Home() {
       <section className={sectionClass} id="browse">
         <SectionHead
           title={t("home.browse")}
-          detail={t("home.browseDetail", { count: allCategories.length })}
+          detail={t("home.browseDetail", { count: categories.length })}
         />
         <p className="muted micro">{t("home.foldersNote")}</p>
         <div className="folder-grid mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {allCategories.map((category, position) => (
+          {categories.map((category, position) => (
             <button key={category.id} className="folder-card card card--lift group flex gap-4 p-5 text-start" onClick={() => navigate(`/${category.id}`)}>
               <CoverArt category={category.id} label={category.label} />
               <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <span className="micro tnum">{String(position + 1).padStart(2, "0")} / {allCategories.length}</span>
+                <span className="micro tnum">{String(position + 1).padStart(2, "0")} / {categories.length}</span>
                 <strong className="tile-title">{category.label}</strong>
                 <span className="line-clamp-2 text-sm text-muted-foreground">{category.description}</span>
                 <span className="folder-card__foot micro mt-auto inline-flex items-center gap-1.5 pt-2"><span className="tnum">{folderToolCount(api.toolsForCategory, category.id)}</span> {t("common.tools").toLowerCase()} <ArrowRight className="icon-flip" size={13} /></span>
