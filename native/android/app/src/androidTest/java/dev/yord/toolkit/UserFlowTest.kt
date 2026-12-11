@@ -1,5 +1,6 @@
 package dev.yord.toolkit
 
+import android.content.ClipboardManager
 import android.graphics.Bitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -24,6 +25,11 @@ class UserFlowTest {
         app.onNodeWithText("Run tool").performClick()
         app.waitUntil { app.onAllNodesWithText("a+b c").fetchSemanticsNodes().isNotEmpty() }
         screenshot("04-result")
+        app.onNodeWithText("Copy result").performClick()
+        val clipboard = InstrumentationRegistry.getInstrumentation().targetContext
+            .getSystemService(ClipboardManager::class.java)
+        assert(clipboard.primaryClip?.getItemAt(0)?.text?.toString() == "a+b c")
+        app.onNodeWithText("Result copied to clipboard.").assertExists()
         app.onNodeWithText("Save text file").assertExists()
         app.onNodeWithText("Back to tools").performClick()
         app.onNodeWithText("URL Decoder").assertExists()
