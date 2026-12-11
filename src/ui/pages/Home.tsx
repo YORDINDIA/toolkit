@@ -17,6 +17,9 @@ export function Home() {
   const api = registry();
   // Categories with no tools (Career) are hidden until they have tools.
   const categories = visibleCategories(api.CATEGORY_META);
+  // The stat represents the complete catalog, including empty sponsor-only categories.
+  // Browse cards intentionally use visibleCategories and remain tool-focused.
+  const categoryCount = api.CATEGORY_META.length;
   const toolCount = publicToolCount(api.TOOLS);
   const { t, navigate, favorites, recentFiles, locale, openTool, openCategory, setPaletteOpen, toggleFavorite } = useApp();
   const resolve = (id: string) => api.findTool(id) ?? api.TOOLS.find((tool) => tool.id === id);
@@ -84,7 +87,7 @@ export function Home() {
       <section className={cn(sectionClass, "mt-10 md:mt-12")} aria-label={t("home.workspaceNumbers")}>
         <StatStrip items={[
           { value: String(toolCount), label: t("common.tools") },
-          { value: String(categories.length), label: t("nav.categories") },
+          { value: String(categoryCount), label: t("nav.categories") },
           { value: "0", label: t("home.statUploads") },
         ]} />
       </section>
