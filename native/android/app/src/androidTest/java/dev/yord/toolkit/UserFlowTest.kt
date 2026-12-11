@@ -6,6 +6,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
@@ -28,7 +29,7 @@ class UserFlowTest {
         app.onNodeWithText("Copy result").performClick()
         val clipboard = InstrumentationRegistry.getInstrumentation().targetContext
             .getSystemService(ClipboardManager::class.java)
-        assert(clipboard.primaryClip?.getItemAt(0)?.text?.toString() == "a+b c")
+        assertEquals("a+b c", clipboard.primaryClip?.getItemAt(0)?.text?.toString())
         app.onNodeWithText("Result copied to clipboard.").assertExists()
         app.onNodeWithText("Save text file").assertExists()
         app.onNodeWithText("Back to tools").performClick()
