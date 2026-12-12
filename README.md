@@ -12,7 +12,7 @@ ToolKit edits images, PDFs, CSV and JSON, code, text, files, audio, video, and b
 ## Why use it
 
 - **Private by design.** Zero uploads. Only optional local metadata is stored in IndexedDB.
-- **Broad coverage.** 546 tools across 12 categories, with cross-listed tools and 8 locales.
+- **Broad coverage.** 546 tools across 13 categories, with cross-listed tools and 8 locales.
 - **Works offline.** The service worker caches the static site and every tool route after the first visit.
 - **Keyboard fast.** `Cmd/Ctrl+K` search, `Ctrl+Option+Space` launcher, `Cmd/Ctrl+O` open, `Cmd/Ctrl+V` paste, `Shift+?` shortcuts.
 - **Accessible.** WCAG A/AA checked in light and dark themes, with reduced-motion support.
@@ -43,7 +43,7 @@ npm run verify
 npm run preview
 ```
 
-`npm run verify` runs catalog validation, TypeScript, 333 unit tests, a production build, 4,528 static route pages, and 1,745 Playwright browser tests. It also checks that no external network request is made, that offline routes render, and that axe reports zero WCAG A/AA violations.
+`npm run verify` runs catalog validation, TypeScript, 363 unit tests, a production build, 4,528 static route pages, and the Playwright browser suite (1,758 tests at the current revision). It also checks that no external network request is made, that offline routes render, and that axe reports zero WCAG A/AA violations.
 
 ## Structure
 
