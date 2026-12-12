@@ -31,6 +31,7 @@ class UserFlowTest {
             .getSystemService(ClipboardManager::class.java)
         assertEquals("a+b c", clipboard.primaryClip?.getItemAt(0)?.text?.toString())
         app.onNodeWithText("Result copied to clipboard.").assertExists()
+        app.onNodeWithText("Share result").assertExists()
         app.onNodeWithText("Save text file").assertExists()
         app.onNodeWithText("Back to tools").performClick()
         app.onNodeWithText("URL Decoder").assertExists()
