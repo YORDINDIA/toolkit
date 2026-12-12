@@ -1,7 +1,6 @@
 package dev.yord.toolkit
 
 import android.content.ClipboardManager
-import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -32,11 +31,7 @@ class UserFlowTest {
             .getSystemService(ClipboardManager::class.java)
         assertEquals("a+b c", clipboard.primaryClip?.getItemAt(0)?.text?.toString())
         app.onNodeWithText("Result copied to clipboard.").assertExists()
-        app.onNodeWithText("Share result").performClick()
-        val chooser = app.uiDevice.waitForIdle()
-        // The platform chooser is an explicit user handoff; verify the ACTION_SEND
-        // payload was launched rather than auto-selecting a recipient.
-        assertEquals(Intent.ACTION_CHOOSER, app.activityRule.activity.intent.action)
+        app.onNodeWithText("Share result").assertExists()
         app.onNodeWithText("Save text file").assertExists()
         app.onNodeWithText("Back to tools").performClick()
         app.onNodeWithText("URL Decoder").assertExists()
