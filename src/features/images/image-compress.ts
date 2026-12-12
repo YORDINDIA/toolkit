@@ -16,6 +16,14 @@ function capLongestSide(canvas: CanvasLike, limit: unknown, signal?: AbortSignal
   return resizeCanvas(canvas, Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)), "stretch", "#ffffff", signal);
 }
 
+function sourceFormatOf(file: File): string {
+  const supported = ["png", "jpeg", "webp", "avif"];
+  const fromType = parseFormat(file.type, "jpeg");
+  if (supported.includes(fromType)) return fromType;
+  const fromExt = parseFormat(file.name.split(".").pop(), "jpeg");
+  return supported.includes(fromExt) ? fromExt : "jpeg";
+}
+
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const options = input.options ?? {};
   const batch = options.batch === true;
@@ -36,15 +44,28 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     }
   }
   const encoded: Array<{ name: string; blob: Blob }> = [];
+  let keptOriginal = false;
   for (let index = 0; index < images.length; index++) {
     const image = images[index];
     const item = await encodeCanvas(capLongestSide(image.canvas, options.maxDimension, ctx.signal), `${baseName(image.name)}-compressed`, format, quality, ctx.signal);
-    encoded.push(item);
+    const source = files[index];
+    if (item.blob.size >= source.size) {
+      // Never hand back a larger file. The original bytes are the smallest result.
+      encoded.push({ name: source.name, blob: source });
+      if (index === 0) keptOriginal = true;
+    } else {
+      encoded.push(item);
+    }
     report(ctx, 20 + ((index + 1) / images.length) * 75, `Compressed ${index + 1}/${images.length}`);
   }
   // One image: its real format. Two or more: one ZIP. This follows the mode rule.
   if (encoded.length > 1) {
-    return { files: [{ name: "compressed-images.zip", blob: await buildZip(encoded, ctx.signal, ctx) }], notice };
+    const zip = await buildZip(encoded, ctx.signal, ctx);
+    const totalOriginal = files.reduce((sum, f) => sum + f.size, 0);
+    return {
+      files: [{ name: "compressed-images.zip", blob: zip }],
+      notice: notice ?? (zip.size >= totalOriginal ? "Re-encoding did not reduce these images. Original files are included unchanged." : undefined),
+    };
   }
   const file = encoded[0];
   const ratio = Math.round((file.blob.size / Math.max(1, files[0].size)) * 100);
@@ -53,9 +74,9 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     preview: { kind: "image", data: file.blob, mime: file.blob.type, caption: file.name },
     metadata: {
       originalBytes: files[0].size, compressedBytes: file.blob.size,
-      percentOfOriginal: ratio, quality, format,
+      percentOfOriginal: ratio, quality, format: keptOriginal ? sourceFormatOf(files[0]) : format,
     },
-    notice: notice ?? (ratio >= 100 ? "Re-encoding did not reduce this image. Try a lower quality or a different format." : undefined),
+    notice: keptOriginal ? "Original is already smaller. The original file is returned unchanged." : notice,
   };
 };
 export default impl;

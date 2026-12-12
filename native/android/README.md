@@ -10,7 +10,7 @@ A Kotlin / Jetpack Compose application, not a browser shell. Only runnable opera
 | `word-counter`, `character-counter`, `line-counter` | Unicode word/unique-word counts; UTF-16 character/UTF-8 byte counts; blank, nonblank and longest-line counts. |
 | `remove-empty-lines` | Remove blank lines and normalize CRLF separators to LF. |
 
-Each tool runs on-device and saves UTF-8 text through the Android system file picker only when **Save text file** is tapped. No network/storage permission, automatic clipboard access, account, analytics or input persistence. Configuration changes retain the current input in memory; leaving a tool or process death clears it. A document provider selected by the user can itself be cloud-backed. Inputs are bounded to 65,536 UTF-16 units and result preview to 8,192; saving writes the complete output.
+Each tool runs on-device. Open text files through the Android system document picker, then copy, share or save results through explicit system actions. No network/storage permission, automatic clipboard reads, account, analytics or input persistence. Configuration changes retain the current input in memory; leaving a tool or process death clears it. A document provider selected by the user can itself be cloud-backed. Inputs are bounded to 65,536 UTF-16 units and result preview to 8,192; saving writes the complete output.
 
 ## Build and test
 
@@ -33,7 +33,8 @@ The parent directory must contain `contracts/text-tools.v1.json` and `docs/commo
 - Search by title, category and slug; verify no-match recovery and that system Back restores the search filter.
 - With TalkBack, use headings, labels and the option switch. With an external keyboard, tab through controls and activate Run / Save without tapping.
 - Rotate while editing and after running; verify the current data remains. Back out and reopen; input must be cleared.
-- Save a short and long result as text. Verify output bytes, cancel without writing, and try an unwritable provider.
+- Open a valid UTF-8 text file, an invalid UTF-8 file, and an oversized file. Verify clear errors and that existing input is retained.
+- Copy, share, and save a short and long result as text. Verify output bytes, cancel without writing, and try an unwritable provider.
 - Exercise errors, retry, dark mode, large fonts and the on-screen keyboard on a small phone. These are device checks, not claims of manual verification.
 
-No media/PDF workflows, arbitrary file inputs, binary Base64 exports, share-in intents, a general web fallback, or device performance benchmark is claimed in this slice.
+No media/PDF workflows, arbitrary binary file inputs, binary Base64 exports, share-in intents, a general web fallback, or device performance benchmark is claimed in this slice.

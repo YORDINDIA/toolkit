@@ -78,9 +78,26 @@ async function createSampleImage(): Promise<File> {
   return new File([blob], "sample-photo.png", { type: "image/png" });
 }
 
-function resolveInitialFormat(spec: FeatureSurfaceProps["spec"], options: Record<string, unknown> | undefined): string {
+function formatFromSourceFile(file: File | undefined): string | undefined {
+  if (!file) return undefined;
+  const type = file.type.toLowerCase();
+  if (type.includes("png")) return "png";
+  if (type.includes("jpeg") || type.includes("jpg")) return "jpeg";
+  if (type.includes("webp")) return "webp";
+  if (type.includes("avif")) return "avif";
+  const ext = file.name.split(".").pop()?.toLowerCase();
+  if (ext === "png" || ext === "webp" || ext === "avif") return ext;
+  if (ext === "jpg" || ext === "jpeg") return "jpeg";
+  return undefined;
+}
+
+function resolveInitialFormat(spec: FeatureSurfaceProps["spec"], options: Record<string, unknown> | undefined, sourceFile?: File): string {
   const raw = String(options?.format ?? spec.preset?.format ?? "jpeg").toLowerCase();
-  if (raw === "same" || !["jpeg", "webp", "png", "avif"].includes(raw)) {
+  if (raw === "same") {
+    if (spec.id === "image-optimizer") return "webp";
+    return formatFromSourceFile(sourceFile) ?? "jpeg";
+  }
+  if (!["jpeg", "webp", "png", "avif"].includes(raw)) {
     return spec.id === "image-optimizer" ? "webp" : "jpeg";
   }
   return raw;
@@ -97,7 +114,11 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   const fileRef = useRef<HTMLInputElement>(null);
   const isBatch = spec.multiple || spec.id === "batch-compress" || Boolean(spec.preset?.batch);
   const [qualityPct, setQualityPct] = useState<number>(() => resolveQualityPct(input.options));
-  const [format, setFormat] = useState<string>(() => resolveInitialFormat(spec, input.options));
+  const [format, setFormat] = useState<string>(() => resolveInitialFormat(spec, input.options, input.files?.[0]));
+  // True once the user picks a format explicitly. Until then, "same as
+  // source" follows the selected file (see the derive effect below).
+  const [formatTouched, setFormatTouched] = useState(false);
+  const sameForRef = useRef("");
   const [sourceDims, setSourceDims] = useState<Record<string, ImageDims>>({});
   const [outputDims, setOutputDims] = useState<ImageDims | null>(null);
   const [copied, setCopied] = useState(false);
@@ -112,7 +133,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   // Normalize quality scale (1..100 UI -> 0.01..1.00 encoder) and default format on mount / spec change.
   useEffect(() => {
     const pct = resolveQualityPct(input.options);
-    const fmt = resolveInitialFormat(spec, input.options);
+    const fmt = resolveInitialFormat(spec, input.options, input.files?.[0]);
     setQualityPct(pct);
     setFormat(fmt);
     const currentQ = Number(input.options?.quality);
@@ -184,6 +205,20 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
     });
   }, [input.options, isBatch, setInput]);
 
+  // "Same as source" follows each newly selected file until the user picks
+  // a format explicitly. The ref guard derives once per file identity.
+  useEffect(() => {
+    const first = files[0];
+    // Image Optimizer is strict WebP. Source derivation must not override it.
+    if (formatTouched || !first || spec.id === "image-optimizer") return;
+    const key = `${first.name}:${first.size}`;
+    if (sameForRef.current === key) return;
+    sameForRef.current = key;
+    const derived = formatFromSourceFile(first);
+    if (derived && derived !== format) updateControls(qualityPct, derived);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [files, formatTouched]);
+
   useEffect(() => {
     let active = true;
     void canEncode("avif").then((ok) => {
@@ -222,6 +257,8 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   };
 
   const resetAll = () => {
+    setFormatTouched(false);
+    sameForRef.current = "";
     setInput({ files: [] });
     updateControls(spec.id === "image-optimizer" ? 82 : 80, spec.id === "image-optimizer" ? "webp" : "jpeg");
   };
@@ -230,10 +267,14 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   const outputFile = result?.files?.[0];
   const outputBytes = outputFile?.blob.size ?? 0;
   const savedPct = totalOriginalBytes > 0 && outputBytes > 0 ? Math.round((1 - outputBytes / totalOriginalBytes) * 100) : 0;
+  const keptOriginal = outputBytes > 0 && Number(result?.metadata?.percentOfOriginal ?? 0) >= 100;
+  const outputFormat = String(result?.metadata?.format ?? format).toUpperCase();
   const firstDims = files[0] ? sourceDims[files[0].name + files[0].size] : undefined;
-  const changeLabel = savedPct >= 0
-    ? t("image.compress.smaller", { percent: savedPct })
-    : t("image.compress.larger", { percent: Math.abs(savedPct) });
+  const changeLabel = keptOriginal
+    ? t("image.compress.keptOriginal")
+    : savedPct >= 0
+      ? t("image.compress.smaller", { percent: savedPct })
+      : t("image.compress.larger", { percent: Math.abs(savedPct) });
 
   const summaryText = outputFile
     ? `${t("image.compress.summary", { name: outputFile.name, before: formatBytes(totalOriginalBytes), after: formatBytes(outputBytes), change: changeLabel })}${outputDims ? ` · ${outputDims.width}×${outputDims.height}` : ""}`
@@ -345,6 +386,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
                   value={format}
                   onChange={(e) => {
                     setAvifFellBack(false);
+                    setFormatTouched(true);
                     updateControls(qualityPct, e.target.value);
                   }}
                 >
@@ -477,7 +519,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
                 )}
                 <div>
                   <dt className="micro">{t("image.compress.settings")}</dt>
-                  <dd className="tnum">{format.toUpperCase()} · {qualityPct}%</dd>
+                  <dd className="tnum">{outputFormat} · {qualityPct}%</dd>
                 </div>
               </dl>
             </>

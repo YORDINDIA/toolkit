@@ -16,7 +16,7 @@ struct ToolKitApp: App {
 
 private struct ToolCatalog: View {
     @State private var query = ""
-    var matches: [LocalTool] { LocalTool.allCases.filter { query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) } }
+    var matches: [LocalTool] { LocalTool.allCases.filter { query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) || $0.rawValue.localizedCaseInsensitiveContains(query) } }
     var body: some View {
         List {
             Section("Available on this device") {

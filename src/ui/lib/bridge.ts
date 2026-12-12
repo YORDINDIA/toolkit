@@ -23,7 +23,7 @@ import * as coreSearch from "../../core/search";
 import * as coreI18n from "../../core/i18n";
 import * as coreShortcuts from "../../core/shortcuts";
 import { SURFACE_LOADERS } from "../../core/surface-manifest.generated";
-import { registerSurface, type FeatureSurface } from "../../core/ui-contract";
+import { getSurface, registerSurface, type FeatureSurface } from "../../core/ui-contract";
 import { categoryVisual } from "./categoryMeta";
 
 /* ------------------------------ public types ------------------------------ */
@@ -216,14 +216,31 @@ export function isToolSurfaceReady(impl: string): boolean {
   return surfaceLoads.get(impl)?.ready ?? false;
 }
 
+export function getRegisteredSurface(impl: string): FeatureSurface | undefined {
+  return getSurface(impl);
+}
+
 /** Only the active tool needs its optional custom surface. All other routes are independent. */
 export function loadToolSurface(impl: string): Promise<void> {
   const pending = surfaceLoads.get(impl);
   if (pending) return pending.promise;
   const entry = { ready: false, promise: (async () => {
     try {
-      const surface = await surfaceLoaders[impl]?.();
-      if (typeof surface?.default === "function") registerSurface(impl, surface.default);
+      const loader = surfaceLoaders[impl];
+      if (loader) {
+        // Registration continues in the background even if the caller stops
+        // waiting, so a slow chunk still becomes the surface on a later visit.
+        const loaded = loader().then((surface) => {
+          if (typeof surface?.default === "function") registerSurface(impl, surface.default);
+          return surface;
+        }, () => undefined);
+        // The waiting caller never blocks longer than the timeout. A chunk
+        // that never settles falls back to the generic workspace.
+        await Promise.race([
+          loaded,
+          new Promise<undefined>((resolve) => { window.setTimeout(() => resolve(undefined), 5000); }),
+        ]);
+      }
     } catch {
       // Preserve the generic workspace fallback for an unavailable custom surface.
     }

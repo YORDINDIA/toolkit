@@ -184,7 +184,7 @@ export function Rail() {
 /* --------------------------------- top bar --------------------------------- */
 
 export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
-  const { location, locale, t, navigate, setPaletteOpen, setShortcutsOpen } = useApp();
+  const { location, locale, t, navigate, setPaletteOpen, setShortcutsOpen, setPrefs } = useApp();
   const lang = usePopover();
   const local = usePopover();
   const crumbs = breadcrumbs(location);
@@ -208,7 +208,10 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
       <button
         className="search-pill flex h-9 w-[min(420px,40vw)] min-w-[180px] items-center gap-2 rounded-md border border-border bg-card px-3 text-start text-[13px] text-muted-foreground shadow-sm transition-colors hover:border-field-line hover:text-foreground max-[900.98px]:w-auto max-[900.98px]:min-w-0 max-[720.98px]:size-10 max-[720.98px]:justify-center max-[720.98px]:rounded-full max-[720.98px]:px-0"
         onClick={() => setPaletteOpen(true)}
-        aria-label={`${t("palette.placeholder")} ${searchShortcut()}`}
+        // Keep the accessible name aligned with the visible label. The
+        // keyboard hint is supplementary content and must not change the
+        // button name for label-content-name checks.
+        aria-label={t("palette.placeholder")}
       >
         <Search size={16} className="shrink-0" />
         <span className="flex-1 truncate max-[900.98px]:hidden">{t("palette.placeholder")}</span>
@@ -229,7 +232,7 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
                     className={popoverItemClass(code === locale)}
                     role="menuitemradio"
                     aria-checked={code === locale}
-                    onClick={() => { changeLocale(code); lang.setOpen(false); }}
+                    onClick={() => { setPrefs({ locale: code }); changeLocale(code); lang.setOpen(false); }}
                   >
                     {i18n().LOCALE_LABELS[code] ?? code}
                     <span className="ms-auto font-mono text-[11px] text-muted-foreground">{code}</span>
@@ -328,7 +331,14 @@ function toggleThemeSafe() {
 }
 
 function changeLocale(locale: Locale) {
-  const parts = window.location.pathname.split("/").filter(Boolean);
+  // Remove Vite's deployment base before rebuilding the localized route. This
+  // keeps language switching correct for both `/` and repository subpaths.
+  const baseRoot = localeHref("/");
+  const base = baseRoot === "/" ? "" : baseRoot;
+  const pathname = base && (window.location.pathname === base || window.location.pathname.startsWith(`${base}/`))
+    ? window.location.pathname.slice(base.length) || "/"
+    : window.location.pathname;
+  const parts = pathname.split("/").filter(Boolean);
   if (LOCALES.includes(parts[0] as Locale)) parts.shift();
   routeNavigate(`/${parts.join("/")}`, locale);
 }

@@ -133,10 +133,10 @@ export function UniversalDrop() {
           onDragEnter={(event) => { event.preventDefault(); setHot(true); }}
           onDragOver={(event) => { event.preventDefault(); setHot(true); }}
           onDragLeave={(event) => { event.preventDefault(); if (!event.currentTarget.contains(event.relatedTarget as Node)) setHot(false); }}
-          onDrop={(event) => { event.preventDefault(); setHot(false); void acceptFiles(Array.from(event.dataTransfer.files), "drop"); }}
+          onDrop={(event) => { event.preventDefault(); event.stopPropagation(); setHot(false); void acceptFiles(Array.from(event.dataTransfer.files), "drop"); }}
         >
-          <input ref={fileRef} type="file" multiple className="sr-only" aria-label={t("action.upload")} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
-          <input ref={folderRef} type="file" multiple className="sr-only" aria-label={t("drop.chooseFolder")} {...{ webkitdirectory: "" }} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
+          <input ref={fileRef} type="file" multiple className="sr-only" aria-label={t("action.upload")} onClick={(event) => { event.currentTarget.value = ""; }} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
+          <input ref={folderRef} type="file" multiple className="sr-only" aria-label={t("drop.chooseFolder")} {...{ webkitdirectory: "" }} onClick={(event) => { event.currentTarget.value = ""; }} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
           <div className="drop-target__head">
             <span className="drop-target__icon"><Upload size={22} /></span>
             {!hasInput && (

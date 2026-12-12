@@ -4,7 +4,7 @@ import { RotateCcw, UploadCloud, X } from "lucide-react";
 import { DEFAULT_PREFERENCES, type CategoryId, type Preferences, type RecentFileRecord, type ToolSpec } from "../core/types";
 import { parsePath, navigate as routeNavigate, type Locale, type ParsedLocation } from "../core/routes";
 import { isRTL } from "../core/i18n";
-import { installShortcuts, isToolSurfaceReady, loadToolSurface, registry, storage, t as translate } from "./lib/bridge";
+import { getRegisteredSurface, installShortcuts, isToolSurfaceReady, loadToolSurface, registry, storage, t as translate } from "./lib/bridge";
 import { AppContext, type Handoff } from "./lib/context";
 import { collectDroppedFiles } from "./lib/recommend";
 import { pageTitle } from "./lib/pageTitle";
@@ -103,15 +103,28 @@ export default function App() {
 
   useEffect(() => {
     let live = true;
-    void Promise.all([storage.prefs(), storage.favorites(), storage.recentTools(), storage.recentFiles()]).then(([loadedPrefs, favs, recent, files]) => {
-      if (!live) return;
-      setPrefsState({ ...DEFAULT_PREFERENCES, ...loadedPrefs });
-      setFavorites(favs);
-      setRecentTools(recent.slice(0, 12));
-      setRecentFiles(files);
+    let settled = false;
+    // Boot must never wait forever on a storage promise that never settles.
+    // After the timeout the app boots with defaults; stored data is untouched
+    // and later loads retry the same reads.
+    const timer = window.setTimeout(() => {
+      if (live && !settled) {
+        settled = true;
+        setPrefsReady(true);
+      }
+    }, 4000);
+    void Promise.allSettled([storage.prefs(), storage.favorites(), storage.recentTools(), storage.recentFiles()]).then((results) => {
+      if (!live || settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      const pick = <T,>(result: PromiseSettledResult<T>, fallback: T): T => (result.status === "fulfilled" ? result.value : fallback);
+      setPrefsState({ ...DEFAULT_PREFERENCES, ...pick(results[0], DEFAULT_PREFERENCES) });
+      setFavorites(pick(results[1], []));
+      setRecentTools(pick(results[2], []).slice(0, 12));
+      setRecentFiles(pick(results[3], []));
       setPrefsReady(true);
     });
-    return () => { live = false; };
+    return () => { live = false; window.clearTimeout(timer); };
   }, []);
 
   useEffect(() => {
@@ -276,8 +289,11 @@ export default function App() {
       if (event.relatedTarget === null) setDragging(false);
     };
     const onDrop = async (event: DragEvent) => {
-      event.preventDefault();
       setDragging(false);
+      // A tool-specific drop target owns its event after calling
+      // preventDefault. Do not also route that file to the shell handoff.
+      if (event.defaultPrevented) return;
+      event.preventDefault();
       const incoming = await collectDroppedFiles(event as unknown as import("react").DragEvent);
       if (!incoming.length) return;
       const first = incoming[0];
@@ -310,20 +326,14 @@ export default function App() {
     paletteOpen, shortcutsOpen, handoff, navigate, openTool, openCategory, setPrefs,
     toggleFavorite, toggleTheme, refreshRecentFiles, refreshLocalState, t]);
 
-  if (!prefsReady) {
-    return (
-      <div className="app-boot" role="status">
-        <span className="pulse-dot" />
-        <span>{t("app.opening")}</span>
-      </div>
-    );
-  }
-
   const content = renderRoute(location, routeSpec);
   const routeKey = `${location.locale}:${location.route.kind}:${"id" in location.route ? location.route.id : "home"}`;
 
+  // Overlays render once, outside the boot branch, so search and shortcuts
+  // work during boot and never remount (which would drop palette state).
   return (
     <AppContext.Provider value={context}>
+      {prefsReady ? (
       <div className="native-window-host mx-auto flex min-h-dvh w-full max-w-[1680px] flex-col border-border bg-background md:my-3 md:min-h-[calc(100dvh-24px)] md:overflow-clip md:rounded-2xl md:border md:shadow-xl">
         <MacTitlebar />
         <div className={`flex flex-1 items-start${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
@@ -338,8 +348,6 @@ export default function App() {
           </main>
           <MobileBar onOpenDrawer={() => setDrawerOpen(true)} />
           <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-          {paletteOpen && <CommandPalette />}
-          {shortcutsOpen && <ShortcutsDialog />}
           {notice && (
             <div className="fixed bottom-[calc(86px+env(safe-area-inset-bottom,0px))] end-4 z-[80] flex max-w-[min(420px,calc(100vw-32px))] items-center gap-2.5 rounded-lg border border-border bg-card p-2 ps-3.5 text-[13px] leading-relaxed text-foreground shadow-lg md:bottom-4" role="status" data-qa="shell-toast">
               <span>{notice}</span>
@@ -353,18 +361,51 @@ export default function App() {
           )}
         </div>
       </div>
+      ) : (
+        <div className="app-boot" role="status">
+          <span className="pulse-dot" />
+          <span>{t("app.opening")}</span>
+        </div>
+      )}
+      {paletteOpen && <CommandPalette />}
+      {shortcutsOpen && <ShortcutsDialog />}
     </AppContext.Provider>
   );
 }
 
 function ToolRoute({ spec, locale }: { spec: ToolSpec; locale: Locale }) {
   const [surfaceReady, setSurfaceReady] = useState(() => isToolSurfaceReady(spec.impl));
+  const [, setSurfaceTick] = useState(0);
   useEffect(() => {
     let active = true;
-    void loadToolSurface(spec.impl).then(() => {
-      if (active) setSurfaceReady(true);
-    });
-    return () => { active = false; };
+    let poll: number | undefined;
+    let stopPoll: number | undefined;
+    // A surface import that never settles must not block the tool forever.
+    // The timeout falls back to the generic workspace. If the chunk still
+    // arrives later, it registers in the background; polling then swaps the
+    // custom surface in without a reload.
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      setSurfaceReady(true);
+      stopPoll = window.setTimeout(() => { if (poll !== undefined) window.clearInterval(poll); }, 30000);
+      poll = window.setInterval(() => {
+        if (active && getRegisteredSurface(spec.impl)) {
+          if (poll !== undefined) window.clearInterval(poll);
+          window.clearTimeout(stopPoll);
+          setSurfaceTick((tick) => tick + 1);
+        }
+      }, 500);
+    }, 5000);
+    void loadToolSurface(spec.impl)
+      .then(() => { if (active) setSurfaceReady(true); })
+      .catch(() => { if (active) setSurfaceReady(true); })
+      .finally(() => window.clearTimeout(timer));
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      window.clearTimeout(stopPoll);
+      if (poll !== undefined) window.clearInterval(poll);
+    };
   }, [spec.impl]);
   if (!surfaceReady) {
     return <div className="flex min-h-40 items-center justify-center gap-2.5 text-sm text-muted-foreground" role="status"><span className="pulse-dot" /><span>{translate("app.opening", locale)}</span></div>;
