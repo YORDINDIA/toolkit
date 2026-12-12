@@ -1,9 +1,11 @@
 package dev.yord.toolkit
 
+import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -32,6 +34,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.*
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.charset.CodingErrorAction
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,17 +64,11 @@ class Workspace : ViewModel() {
     var busy by mutableStateOf(false); private set
     private var pendingExport: String? = null
     var exportStatus by mutableStateOf<String?>(null); private set
+    var actionStatus by mutableStateOf<String?>(null); private set
     var exporting by mutableStateOf(false); private set
-    fun copyResult(context: Context): Boolean {
-        val snapshot = output ?: return false
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return false
-        clipboard.setPrimaryClip(ClipData.newPlainText("ToolKit result", snapshot))
-        exportStatus = "Result copied to clipboard."
-        return true
-    }
     fun prepareExport(): Boolean {
         if (exporting || output == null) return false
-        pendingExport = output; exporting = true; exportStatus = null
+        pendingExport = output; exporting = true; exportStatus = null; actionStatus = null
         return true
     }
     fun finishExport(uri: Uri?, resolver: ContentResolver) {
@@ -86,9 +87,81 @@ class Workspace : ViewModel() {
             finally { exporting = false }
         }
     }
+    fun importText(uri: Uri, resolver: ContentResolver) {
+        invalidate()
+        busy = true
+        runner = viewModelScope.launch {
+            try {
+                val text = withContext(Dispatchers.IO) { readUtf8(uri, resolver) }
+                input = text
+                actionStatus = "Text file opened."
+            } catch (_: TooLargeInput) {
+                error = "The file is too large. Open a UTF-8 text file with at most 65,536 characters."
+            } catch (_: CharacterCodingException) {
+                error = "The file is not valid UTF-8."
+            } catch (_: IOException) {
+                error = "Could not open the selected file."
+            } catch (_: SecurityException) {
+                error = "The selected file did not allow reading."
+            } finally {
+                if (isActive) busy = false
+            }
+        }
+    }
+
+    fun copyOutput(context: Context): Boolean {
+        val value = output ?: return false
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return false
+        clipboard.setPrimaryClip(ClipData.newPlainText("ToolKit result", value))
+        actionStatus = "Result copied to the clipboard."
+        return true
+    }
+
+    fun shareOutput(context: Context): Boolean {
+        val value = output ?: return false
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, value)
+        }
+        val chooser = Intent.createChooser(send, "Share ToolKit result").apply {
+            if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return try {
+            context.startActivity(chooser)
+            actionStatus = "Share sheet opened."
+            true
+        } catch (_: android.content.ActivityNotFoundException) {
+            actionStatus = "No app can share text on this device."
+            false
+        }
+    }
+
+    private class TooLargeInput : IOException()
+
+    private fun readUtf8(uri: Uri, resolver: ContentResolver): String {
+        val maxBytes = Engine.LIMIT * 4 + 1
+        val bytes = ByteArrayOutputStream(minOf(maxBytes, 64 * 1024))
+        resolver.openInputStream(uri)?.use { stream ->
+            val buffer = ByteArray(16 * 1024)
+            while (true) {
+                val count = stream.read(buffer)
+                if (count < 0) break
+                if (count == 0) continue
+                if (bytes.size() + count > maxBytes) throw TooLargeInput()
+                bytes.write(buffer, 0, count)
+            }
+        } ?: throw IOException("Could not open the selected file.")
+        val decoder = Charsets.UTF_8.newDecoder()
+            .onMalformedInput(CodingErrorAction.REPORT)
+            .onUnmappableCharacter(CodingErrorAction.REPORT)
+        val text = decoder.decode(ByteBuffer.wrap(bytes.toByteArray())).toString()
+        if (text.length > Engine.LIMIT) throw TooLargeInput()
+        return text
+    }
+
     private var runner: Job? = null
     private fun invalidate() {
-        runner?.cancel(); runner = null; busy = false; error = null; output = null; exportStatus = null
+        runner?.cancel(); runner = null; busy = false; error = null; output = null; exportStatus = null; actionStatus = null
     }
     fun open(next: Tool?) { invalidate(); input = ""; option = false; tool = next }
     fun edit(next: String) {
@@ -113,6 +186,9 @@ class Workspace : ViewModel() {
 fun Toolkit(state: Workspace = viewModel()) {
     val context = LocalContext.current
     val resolver = context.contentResolver
+    val openText = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let { state.importText(it, resolver) }
+    }
     val saveText = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) {
         state.finishExport(it, resolver)
     }
@@ -142,6 +218,9 @@ fun Toolkit(state: Workspace = viewModel()) {
                 TextButton(onClick = { state.open(null) }) { Text("Back to tools") }
                 Text(selected.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
                 OutlinedTextField(state.input, state::edit, Modifier.fillMaxWidth().testTag("tool-source"), label = { Text("Input") }, minLines = 3, maxLines = 8)
+                OutlinedButton(enabled = !state.busy, onClick = {
+                    openText.launch(arrayOf("text/*", "application/json", "application/xml", "application/javascript"))
+                }) { Text("Open text file") }
                 selected.option?.let { label ->
                     Row(Modifier.fillMaxWidth().toggleable(state.option, role = Role.Switch, onValueChange = state::changeOption).heightIn(min = 48.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -150,11 +229,15 @@ fun Toolkit(state: Workspace = viewModel()) {
                 }
                 Button(onClick = state::run, enabled = !state.busy) { Text(if (state.busy) "Running…" else "Run tool") }
                 state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                state.actionStatus?.let { status -> Text(status, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                 state.output?.let {
                     Text("Result", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
                     if (it.isEmpty()) Text("Empty result") else SelectionContainer { Text(it.take(8192)) }
                     if (it.length > 8192) Text("Preview limited to 8,192 characters. Save the full result below.")
-                    OutlinedButton(onClick = { state.copyResult(context) }) { Text("Copy result") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { state.copyOutput(context) }) { Text("Copy result") }
+                        OutlinedButton(onClick = { state.shareOutput(context) }) { Text("Share result") }
+                    }
                     OutlinedButton(enabled = !state.exporting, onClick = {
                         if (state.prepareExport()) saveText.launch(selected.slug + ".txt")
                     }) { Text("Save text file") }

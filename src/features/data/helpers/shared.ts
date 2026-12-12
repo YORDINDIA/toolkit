@@ -256,8 +256,39 @@ function pathTokens(path: string): string[] {
   return tokens;
 }
 
+function assertValidJsonPath(path: string): void {
+  if (path.trim().endsWith(".")) throw new Error("JSONPath syntax error: trailing '.'.");
+  let depth = 0;
+  let quote: string | null = null;
+  let lastSignificant = "";
+  for (let i = 0; i < path.length; i++) {
+    const ch = path[i];
+    if (quote) {
+      if (ch === quote) {
+        quote = null;
+        lastSignificant = ch;
+      }
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch;
+      continue;
+    }
+    if (ch === "[") depth++;
+    else if (ch === "]") {
+      if (depth === 0) throw new Error(`JSONPath syntax error: unmatched ']' at position ${i + 1}.`);
+      if (lastSignificant === "[") throw new Error("JSONPath syntax error: empty brackets [].");
+      depth--;
+    }
+    if (!/\s/.test(ch)) lastSignificant = ch;
+  }
+  if (quote) throw new Error("JSONPath syntax error: unterminated quote.");
+  if (depth > 0) throw new Error("JSONPath syntax error: unmatched '['. Close every '[' with ']'.");
+}
+
 export function jsonPath(doc: unknown, path: string): unknown[] {
   if (!path.trim().startsWith("$")) throw new Error("JSONPath must start with '$'.");
+  assertValidJsonPath(path);
   let current: unknown[] = [doc];
   const tokens = pathTokens(path);
   if (tokens[0] === "key:$") tokens.shift();

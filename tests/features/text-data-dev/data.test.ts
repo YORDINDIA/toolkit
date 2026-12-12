@@ -53,6 +53,13 @@ describe("data tools", () => {
     expect((await jsonPath({ text: doc, options: { path: "$.store.books[?(@.price>10)].title" } }, ctx())).json).toEqual(["B"]);
   });
 
+  it("rejects malformed JSONPath instead of returning empty matches", async () => {
+    const doc = JSON.stringify({ store: { books: [{ title: "A" }] } });
+    for (const bad of ["$.store[[[bad", "$.store]", "$.store[]", "$.store['title", "$.store."]) {
+      await expect(jsonPath({ text: doc, options: { path: bad } }, ctx())).rejects.toThrow(/JSONPath/);
+    }
+  });
+
   it("flattens and unflattens JSON", async () => {
     const flat = await jsonFlatten({ text: '{"a":{"b":1},"c":[2,3]}' }, ctx());
     expect(flat.json).toEqual({ "a.b": 1, c: [2, 3] });

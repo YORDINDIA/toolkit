@@ -25,7 +25,10 @@ export default defineConfig({
     permissions: [],
   },
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
+    // Vite can leave a lock record after an interrupted preview process. The
+    // explicit bypass lets Playwright recover while strictPort still prevents
+    // accidentally attaching to a different server.
+    command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock",
     url: BASE_URL,
     reuseExistingServer: true,
     timeout: 120000,

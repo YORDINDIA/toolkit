@@ -49,7 +49,7 @@ function acceptValue(accepts: unknown): string | undefined {
 }
 
 export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
-  const { locale, effectiveTheme, favorites, toggleFavorite, navigate, openTool, handoff, setHandoff, t, prefs, setPrefs } = useApp();
+  const { locale, effectiveTheme, favorites, toggleFavorite, navigate, openTool, handoff, setHandoff, t, prefs, setPrefs, refreshRecentFiles } = useApp();
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [options, setOptions] = useState<Record<string, unknown>>(() => defaults(spec));
@@ -212,7 +212,23 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
       return;
     }
     try {
-      await navigator.clipboard.writeText(content);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(content);
+      } else {
+        // WKWebView and non-secure local origins can omit Clipboard API
+        // access. A focused, temporary textarea keeps copy working without
+        // persisting the result or requiring a network permission.
+        const fallback = document.createElement("textarea");
+        fallback.value = content;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.append(fallback);
+        fallback.select();
+        const copiedByBrowser = document.execCommand("copy");
+        fallback.remove();
+        if (!copiedByBrowser) throw new Error("Clipboard write was rejected.");
+      }
       setCopied(true);
       setNotice(null);
       window.setTimeout(() => setCopied(false), 1800);
@@ -267,18 +283,26 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   const eyebrowColor = effectiveTheme === "dark" ? visual.darkAccent : visual.accent;
   const related = useMemo(() => registry().toolsForCategory(spec.category).filter((tool) => tool.id !== spec.id).slice(0, 6), [spec]);
   const favorite = favorites.includes(spec.id);
+
+  // Keep the file history in sync for files selected inside a tool. The home
+  // drop surface already records its own files, so this callback is shared by
+  // the generic surface and custom surfaces without persisting file contents.
+  const rememberFiles = useCallback((next: File[]) => {
+    setFiles(next);
+    if (next.length) void storage.addRecentFile(next.slice(0, 12), spec.id).then(() => refreshRecentFiles());
+  }, [refreshRecentFiles, spec.id]);
   const surface = getSurface(spec.impl);
   const managesOptions = surfaceManagesOptions(surface);
   const surfaceProps: FeatureSurfaceProps = { spec, input: { text: text || undefined, files: files.length ? files : undefined, options }, result, status, progress, error, setInput: (patch) => {
     if (patch.text !== undefined) setText(patch.text);
-    if (patch.files !== undefined) setFiles(patch.files);
+    if (patch.files !== undefined) rememberFiles(patch.files);
     if (patch.options !== undefined) setOptions((current) => ({ ...current, ...patch.options }));
   }, run, cancel, download, copy, t, locale };
 
   // Generic tools whose declared input is "text" need text before Run. Tools with no input stay runnable.
   const requiresText = spec.input === "text";
   const requiresFiles = spec.input === "file" || spec.input === "files" || spec.input === "folder";
-  const inputReady = requiresText ? text.trim().length > 0 : !requiresFiles || files.length > 0 || text.trim().length > 0;
+  const inputReady = requiresText ? text.trim().length > 0 : requiresFiles ? files.length > 0 : true;
   const inputHint = requiresText
     ? t("tool.inputHint.text")
     : spec.input === "folder"
@@ -378,7 +402,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
             <div className="custom-surface card graph-paper"><SurfaceRenderer surface={surface} props={surfaceProps} /></div>
           ) : (
             <GenericToolSurface
-              spec={spec} text={text} setText={setText} files={files} setFiles={setFiles}
+              spec={spec} text={text} setText={setText} files={files} setFiles={rememberFiles}
               activeTab={activeTab} setActiveTab={setActiveTab} fileRef={fileRef} folderRef={folderRef}
               status={status} progress={progress} progressLabel={progressLabel} result={result}
               error={error} copied={copied} menuOpen={setMenuOpen} menuIsOpen={menuOpen}
@@ -570,7 +594,7 @@ function GenericToolSurface(props: GenericProps) {
           {status === "running" ? (
             <button className="btn btn--quiet" onClick={cancel}><Square size={14} /> {t("action.cancel")}</button>
           ) : (
-            <button className="btn btn--primary" data-qa="tool-run" aria-disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
+            <button className="btn btn--primary" data-qa="tool-run" disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
           )}
           <span className="micro"><kbd>⌘</kbd><kbd>↵</kbd> {t("tool.runShortcut")}</span>
           {(status === "done" || files.length > 0 || text) && <button className="icon-btn" onClick={() => { setText(""); setFiles([]); }} aria-label={t("tool.resetInput")} title={t("tool.resetInput")}><RotateCcw size={15} /></button>}
@@ -686,13 +710,19 @@ function OptionField({ option, value, set, accept, toolId, t }: { option: Option
       break;
     case "number":
     case "range":
+      {
+        const isRange = option.type === "range";
+        const raw = value === undefined || value === null ? "" : value;
+        const numeric = raw === "" ? "" : Number(raw);
+        const updateNumber = (next: string) => set(next === "" ? "" : Number(next));
       control = (
         <div className="option-range">
-          {option.type === "range" && <input id={id} type="range" min={option.min} max={option.max} step={option.step ?? 1} value={Number(value ?? option.min ?? 0)} onChange={(event) => set(Number(event.target.value))} />}
-          <input id={option.type === "range" ? undefined : id} className="field tnum" type="number" min={option.min} max={option.max} step={option.step ?? 1} value={Number(value ?? "")} onChange={(event) => set(Number(event.target.value))} />
+          {isRange && <input id={id} type="range" min={option.min} max={option.max} step={option.step ?? 1} value={Number(raw === "" ? option.min ?? 0 : raw)} onChange={(event) => updateNumber(event.target.value)} />}
+          <input id={isRange ? undefined : id} className="field tnum" type="number" min={option.min} max={option.max} step={option.step ?? 1} value={numeric} onChange={(event) => updateNumber(event.target.value)} />
         </div>
       );
       break;
+      }
     case "boolean":
       control = <button id={id} className={`toggle${value ? " is-on" : ""}`} role="switch" aria-checked={Boolean(value)} onClick={() => set(!value)}><span /></button>;
       break;

@@ -15,7 +15,14 @@ interface PendingRun {
   onProgress?: ProgressCallback;
   signal?: AbortSignal;
   onAbort?: () => void;
+  timer?: ReturnType<typeof setTimeout>;
 }
+
+// A run with no progress for this long is wedged (a synchronous loop or a
+// chunk import that never settles). The shared worker cannot recover by
+// itself and cancel messages cannot reach a busy thread, so the client
+// terminates it; the next run starts a fresh worker.
+const RUN_TIMEOUT_MS = 30000;
 
 let worker: Worker | null = null;
 let nextId = 1;
@@ -45,9 +52,27 @@ function settle(id: number, outcome: () => void): PendingRun | undefined {
   const entry = pending.get(id);
   if (!entry) return undefined;
   pending.delete(id);
+  if (entry.timer !== undefined) clearTimeout(entry.timer);
   if (entry.signal && entry.onAbort) entry.signal.removeEventListener("abort", entry.onAbort);
   outcome();
   return entry;
+}
+
+function armRunTimer(id: number): void {
+  const entry = pending.get(id);
+  if (!entry) return;
+  if (entry.timer !== undefined) clearTimeout(entry.timer);
+  entry.timer = setTimeout(() => onRunTimeout(id), RUN_TIMEOUT_MS);
+}
+
+function onRunTimeout(id: number): void {
+  const entries = [...pending.entries()];
+  if (!entries.some(([pendingId]) => pendingId === id)) return;
+  const error = new Error("Tool run timed out with no progress. The local worker was restarted; try again.");
+  for (const [pendingId, entry] of entries) {
+    settle(pendingId, () => entry.reject(error));
+  }
+  terminateWorker();
 }
 
 function onMessage(message: WorkerResponse): void {
@@ -55,6 +80,7 @@ function onMessage(message: WorkerResponse): void {
   const entry = pending.get(message.id);
   if (!entry) return;
   if (message.type === "progress") {
+    armRunTimer(message.id);
     entry.onProgress?.(message.value, message.label);
     return;
   }
@@ -81,6 +107,7 @@ function getWorker(): Worker | null {
       const message = event.message || "Worker error";
       for (const [id, entry] of [...pending.entries()]) {
         pending.delete(id);
+        if (entry.timer !== undefined) clearTimeout(entry.timer);
         if (entry.signal && entry.onAbort) entry.signal.removeEventListener("abort", entry.onAbort);
         entry.reject(new Error(message));
       }
@@ -137,6 +164,7 @@ export function runInWorker(
     const id = nextId++;
     const entry: PendingRun = { resolve, reject, onProgress, signal };
     pending.set(id, entry);
+    armRunTimer(id);
     const onAbort = () => {
       const request: WorkerRequest = { type: "cancel", id };
       instance.postMessage(request);
