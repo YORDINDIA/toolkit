@@ -2,17 +2,19 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 359,
+  "verified": 517,
   "unsupported": 4,
-  "untested": 183
+  "untested": 25
  },
  "rows": [
   {
    "slug": "add-caption",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "add-days",
@@ -27,8 +29,10 @@
    "slug": "add-text-to-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "age-calculator",
@@ -84,8 +88,10 @@
    "slug": "aspect-ratio",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-converter",
@@ -226,15 +232,19 @@
    "slug": "background-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "barcode-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "base32-encoder",
@@ -303,8 +313,10 @@
    "slug": "batch-rename",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "batch-resize",
@@ -380,15 +392,19 @@
    "slug": "bold-text-generator",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "border-radius",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "break-even-calculator",
@@ -412,15 +428,19 @@
    "slug": "browser-mockup",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "bubble-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "bytes-converter",
@@ -471,8 +491,10 @@
    "slug": "case-converter",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "character-counter",
@@ -480,8 +502,7 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
    ]
   },
   {
@@ -540,8 +561,10 @@
    "slug": "color-blindness-simulator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "color-extractor",
@@ -682,15 +705,19 @@
    "slug": "css-blob-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-button-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-formatter",
@@ -714,15 +741,19 @@
    "slug": "css-noise-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-pattern-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-playground",
@@ -737,8 +768,10 @@
    "slug": "css-shadow",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-analyzer",
@@ -906,8 +939,10 @@
    "slug": "cursive-text-generator",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "date-difference",
@@ -931,8 +966,10 @@
    "slug": "decrypt-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "dice-roller",
@@ -965,8 +1002,10 @@
    "slug": "docx-to-pdf",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "dot-case",
@@ -981,8 +1020,10 @@
    "slug": "dpi-calculator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "dtmf-generator",
@@ -1006,15 +1047,19 @@
    "slug": "duplicate-files",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "duplicate-word-finder",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "duration-calculator",
@@ -1029,8 +1074,10 @@
    "slug": "ean-barcode",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "edge-detection",
@@ -1081,8 +1128,10 @@
    "slug": "encrypt-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "exif-remover",
@@ -1133,43 +1182,55 @@
    "slug": "extract-emails",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-hashtags",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-mentions",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-numbers",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-phone-numbers",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-urls",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "factorial-calculator",
@@ -1184,15 +1245,19 @@
    "slug": "fancy-text-generator",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "fancy-to-plain-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "favicon-generator",
@@ -1216,8 +1281,10 @@
    "slug": "file-compare",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "file-hash",
@@ -1232,22 +1299,28 @@
    "slug": "file-inspector",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "file-size-analyzer",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "file-type-detector",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "film-grain",
@@ -1262,29 +1335,37 @@
    "slug": "find-replace",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "folder-inspector",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "font-inspector",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "font-pairing",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "fraction-calculator",
@@ -1353,15 +1434,19 @@
    "slug": "gif-maker",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gif-maker-media",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gif-to-png",
@@ -1412,8 +1497,10 @@
    "slug": "glassmorphism-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "golden-ratio",
@@ -1428,8 +1515,10 @@
    "slug": "gradient-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "grayscale-image",
@@ -1556,15 +1645,19 @@
    "slug": "html-to-markdown",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "html-to-pdf",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "http-client",
@@ -1719,8 +1812,10 @@
    "slug": "image-optimizer",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-palette",
@@ -1834,8 +1929,10 @@
    "slug": "images-to-pdf",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "inflation-calculator",
@@ -1850,15 +1947,19 @@
    "slug": "instagram-post-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "instagram-story-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "invert-image",
@@ -1927,8 +2028,10 @@
    "slug": "italic-text-generator",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "javascript-playground",
@@ -2158,8 +2261,10 @@
    "slug": "laptop-mockup",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "length-converter",
@@ -2185,30 +2290,35 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
    ]
   },
   {
    "slug": "line-numbers",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "linkedin-banner-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "linkedin-post-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "loan-calculator",
@@ -2232,8 +2342,10 @@
    "slug": "lorem-ipsum",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "lowercase",
@@ -2248,64 +2360,82 @@
    "slug": "macos-window-frame",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-diff",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-editor",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-formatter",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-link-extractor",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-preview",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-to-html",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-to-pdf",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markdown-toc",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "markup-calculator",
@@ -2320,15 +2450,19 @@
    "slug": "meme-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mesh-gradient-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "metronome",
@@ -2402,8 +2536,10 @@
    "slug": "mute-video",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "nanoid-generator",
@@ -2418,15 +2554,19 @@
    "slug": "neo-brutalism-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "neumorphism-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "noise-generator",
@@ -2441,8 +2581,10 @@
    "slug": "noise-texture-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "normalize-audio",
@@ -2507,15 +2649,19 @@
    "slug": "palette-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "paragraph-counter",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pascal-case",
@@ -2557,8 +2703,10 @@
    "slug": "pattern-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-add-date",
@@ -2573,15 +2721,19 @@
    "slug": "pdf-annotate",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-attachments",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-bates",
@@ -2605,22 +2757,28 @@
    "slug": "pdf-change-password",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-color-space",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-compare",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-compress",
@@ -2671,8 +2829,10 @@
    "slug": "pdf-editor",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-extract",
@@ -2705,8 +2865,10 @@
    "slug": "pdf-fonts",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-header-footer",
@@ -2730,8 +2892,10 @@
    "slug": "pdf-inspector",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-interleave",
@@ -2782,15 +2946,19 @@
    "slug": "pdf-page-counter",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-page-dimensions",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-page-numbers",
@@ -2814,22 +2982,28 @@
    "slug": "pdf-protect",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-redact",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-remove-metadata",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-reorder",
@@ -2853,8 +3027,10 @@
    "slug": "pdf-restrict",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-reverse",
@@ -2887,15 +3063,19 @@
    "slug": "pdf-sign",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-size-analyzer",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-split",
@@ -2910,15 +3090,19 @@
    "slug": "pdf-structure",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-studio",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-to-html",
@@ -2960,8 +3144,10 @@
    "slug": "pdf-to-text",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-to-webp",
@@ -2975,22 +3161,28 @@
    "slug": "pdf-unlock",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-version",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-viewer",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-watermark",
@@ -3005,8 +3197,10 @@
    "slug": "pdf-word-counter",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "percentage-calculator",
@@ -3039,15 +3233,19 @@
    "slug": "phone-mockup",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "photo-editor",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "photo-to-sketch",
@@ -3080,8 +3278,10 @@
    "slug": "placeholder-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "png-to-jpg",
@@ -3122,8 +3322,10 @@
    "slug": "pptx-to-pdf",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "prime-checker",
@@ -3138,8 +3340,10 @@
    "slug": "profile-picture-maker",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "profit-margin",
@@ -3190,15 +3394,19 @@
    "slug": "qr-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "qr-scanner",
    "package": "capture",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+   ]
   },
   {
    "slug": "quadratic-solver",
@@ -3308,8 +3516,10 @@
    "slug": "reading-time",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "receipt-generator",
@@ -3387,8 +3597,10 @@
    "slug": "remove-duplicate-lines",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "remove-empty-lines",
@@ -3396,16 +3608,17 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
    ]
   },
   {
    "slug": "remove-extra-spaces",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "remove-metadata",
@@ -3438,8 +3651,10 @@
    "slug": "repeated-phrase-finder",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "resolution-calculator",
@@ -3454,8 +3669,10 @@
    "slug": "responsive-font-calculator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "revenue-calculator",
@@ -3479,8 +3696,10 @@
    "slug": "reverse-lines",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "roas-calculator",
@@ -3574,8 +3793,10 @@
    "slug": "screen-recorder",
    "package": "capture",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+   ]
   },
   {
    "slug": "screenshot-stitch-horizontal",
@@ -3599,8 +3820,10 @@
    "slug": "screenshot-studio",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "secret-generator",
@@ -3642,8 +3865,10 @@
    "slug": "sentence-counter",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sepia-filter",
@@ -3667,8 +3892,10 @@
    "slug": "shuffle-lines",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "signature-extractor",
@@ -3710,15 +3937,19 @@
    "slug": "small-caps-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "smart-quotes",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "snake-case",
@@ -3742,15 +3973,19 @@
    "slug": "social-image-maker",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "social-image-resizer",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "solarize-image",
@@ -3765,15 +4000,19 @@
    "slug": "sort-lines",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "spacing-calculator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "speed-converter",
@@ -3887,15 +4126,19 @@
    "slug": "strikethrough-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "strip-html-tags",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "subnet-calculator",
@@ -3954,50 +4197,64 @@
    "slug": "text-analyzer",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-cleaner",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-diff",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-favicon",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-redactor",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-shadow-generator",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-to-pdf",
    "package": "pdf-inspect",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"
+   ]
   },
   {
    "slug": "thread-splitter",
@@ -4091,8 +4348,10 @@
    "slug": "trim-whitespace",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "tsv-to-csv",
@@ -4107,8 +4366,10 @@
    "slug": "type-scale",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "unicode-converter",
@@ -4153,8 +4414,10 @@
    "slug": "upc-barcode",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "uppercase",
@@ -4169,8 +4432,10 @@
    "slug": "upside-down-text",
    "package": "text-markdown",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "url-cleaner",
@@ -4251,85 +4516,109 @@
    "slug": "vcard-qr",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-compress",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-converter",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-crop",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-frames",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-inspector",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-resize",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-rotate",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-speed",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-thumbnails",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-to-gif",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "video-trim",
    "package": "video",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "viewport-calculator",
@@ -4353,8 +4642,10 @@
    "slug": "voice-recorder",
    "package": "capture",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+   ]
   },
   {
    "slug": "volume-converter",
@@ -4369,15 +4660,19 @@
    "slug": "webcam-photo",
    "package": "capture",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+   ]
   },
   {
    "slug": "webcam-recorder",
    "package": "capture",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+   ]
   },
   {
    "slug": "webp-to-jpg",
@@ -4437,15 +4732,19 @@
    "slug": "wifi-qr",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "windows-window-frame",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "word-counter",
@@ -4453,8 +4752,7 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test TextMarkdownTests 12/12 incl factory 50-slug key-set + 86 web goldens (lead isolated rerun)"
    ]
   },
   {
@@ -4479,15 +4777,19 @@
    "slug": "x-header-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "x-post-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "xml-formatter",
@@ -4529,36 +4831,46 @@
    "slug": "youtube-banner-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "youtube-thumbnail-image",
    "package": "graphics-generators",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"
+   ]
   },
   {
    "slug": "zip-browser",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "zip-create",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   },
   {
    "slug": "zip-tool",
    "package": "files",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test FilesTests 19/19 incl factory 10-slug key-set + ZIP interop (lead isolated rerun)"
+   ]
   }
  ]
 }

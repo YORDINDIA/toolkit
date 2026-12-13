@@ -22,12 +22,13 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(decoded.text, "ToolKit")
         let counted = try await EngineRegistry.run(spec: spec("word-counter"), text: "one two two")
         XCTAssertEqual(counted.text, "Words: 3\nUnique words: 2")
-        // Unsupported slug must throw a typed error, never empty success.
+        // Implemented slug with missing required file must throw a typed
+        // error, never empty success (photo-editor: malformed, not unsupported).
         do {
             _ = try await EngineRegistry.run(spec: spec("photo-editor"))
-            XCTFail("expected unsupported error")
+            XCTFail("expected invalid-input error")
         } catch let e as EngineError {
-            XCTAssertEqual(e.code, "unsupported")
+            XCTAssertEqual(e.code, "malformed")
         }
     }
 

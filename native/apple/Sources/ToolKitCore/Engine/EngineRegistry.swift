@@ -18,6 +18,12 @@ public enum EngineRegistry {
             RuntimeHttpPackage.engines(),
             GraphicsCorePackage.engines(),
             AudioPackage.engines(),
+            TextMarkdownPackage.engines(),
+            FilesPackage.engines(),
+            CapturePackage.engines(),
+            PdfInspectPackage.engines(),
+            GraphicsGeneratorsPackage.engines(),
+            VideoPackage.engines(),
         ]
     }
 
