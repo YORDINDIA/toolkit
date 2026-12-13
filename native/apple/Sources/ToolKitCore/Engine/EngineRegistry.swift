@@ -16,6 +16,8 @@ public enum EngineRegistry {
             GraphicsEffectsPackage.engines(),
             PdfPagesPackage.engines(),
             RuntimeHttpPackage.engines(),
+            GraphicsCorePackage.engines(),
+            AudioPackage.engines(),
         ]
     }
 

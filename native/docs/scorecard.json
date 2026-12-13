@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 289,
-  "unsupported": 1,
-  "untested": 256
+  "verified": 359,
+  "unsupported": 4,
+  "untested": 183
  },
  "rows": [
   {
@@ -52,8 +52,10 @@
    "slug": "app-icon-generator",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "area-converter",
@@ -89,78 +91,100 @@
    "slug": "audio-converter",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-fade",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-inspector",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-joiner",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-pitch",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-spectrogram",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-speed",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-tempo",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-trimmer",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-volume",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "audio-waveform",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "average-calculator",
@@ -175,15 +199,19 @@
    "slug": "avif-to-jpg",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "avif-to-png",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "axios-generator",
@@ -239,29 +267,37 @@
    "slug": "batch-compress",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "batch-convert",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "batch-crop",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "batch-images",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "batch-rename",
@@ -274,15 +310,19 @@
    "slug": "batch-resize",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "batch-rotate",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "bill-generator",
@@ -304,8 +344,10 @@
    "slug": "binaural-beats",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "blur-image",
@@ -329,8 +371,10 @@
    "slug": "bmp-to-png",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "bold-text-generator",
@@ -462,8 +506,10 @@
    "slug": "circle-crop",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "clamp-generator",
@@ -501,8 +547,10 @@
    "slug": "color-extractor",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "color-tools",
@@ -553,8 +601,10 @@
    "slug": "contact-sheet",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "contrast-checker",
@@ -938,8 +988,10 @@
    "slug": "dtmf-generator",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "duotone-generator",
@@ -1072,8 +1124,10 @@
    "slug": "extract-audio",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-emails",
@@ -1144,8 +1198,10 @@
    "slug": "favicon-generator",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "fetch-generator",
@@ -1252,8 +1308,10 @@
    "slug": "frequency-sweep",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "fuel-cost-calculator",
@@ -1286,8 +1344,10 @@
    "slug": "gif-frames",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "gif-maker",
@@ -1307,8 +1367,10 @@
    "slug": "gif-to-png",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "git-branch-name",
@@ -1382,8 +1444,10 @@
    "slug": "green-screen-remover",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "grid-calculator",
@@ -1547,8 +1611,10 @@
    "slug": "image-border",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-color-blindness",
@@ -1563,43 +1629,55 @@
    "slug": "image-combine",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-compare",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-compress",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-convert",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-crop",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-dimensions",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-effects",
@@ -1623,15 +1701,19 @@
    "slug": "image-flip",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-metadata",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-optimizer",
@@ -1644,8 +1726,10 @@
    "slug": "image-palette",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-pixelate",
@@ -1669,64 +1753,82 @@
    "slug": "image-resize",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-rotate",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-split",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-to-ascii",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-to-base64",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-to-ico",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-transform",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-viewer",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "image-watermark",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "images-to-pdf",
@@ -1841,14 +1943,17 @@
    "slug": "jpg-to-png",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "jpg-to-webp",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
+   "status": "unsupported",
+   "reason": "codec: WebP encoding unavailable in native ImageIO (probe: org.webmproject.webp absent from CGImageDestinationCopyTypeIdentifiers)",
    "evidence": []
   },
   {
@@ -2343,8 +2448,10 @@
    "slug": "normalize-audio",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "number-base-converter",
@@ -2980,14 +3087,17 @@
    "slug": "png-to-jpg",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "png-to-webp",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
+   "status": "unsupported",
+   "reason": "codec: WebP encoding unavailable in native ImageIO (probe: org.webmproject.webp absent from CGImageDestinationCopyTypeIdentifiers)",
    "evidence": []
   },
   {
@@ -3268,8 +3378,10 @@
    "slug": "remove-background",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "remove-duplicate-lines",
@@ -3299,22 +3411,28 @@
    "slug": "remove-metadata",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "remove-silence",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "remove-white-background",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "repeated-phrase-finder",
@@ -3352,8 +3470,10 @@
    "slug": "reverse-audio",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "reverse-lines",
@@ -3400,8 +3520,10 @@
    "slug": "rounded-corners",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "rsa-key-generator",
@@ -3459,15 +3581,19 @@
    "slug": "screenshot-stitch-horizontal",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "screenshot-stitch-vertical",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "screenshot-studio",
@@ -3548,8 +3674,10 @@
    "slug": "signature-extractor",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "simple-interest",
@@ -3669,8 +3797,10 @@
    "slug": "sprite-sheet-generator",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "sql-formatter",
@@ -3739,8 +3869,10 @@
    "slug": "stereo-to-mono",
    "package": "audio",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "stopwatch",
@@ -3778,29 +3910,36 @@
    "slug": "svg-inspector",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "svg-optimizer",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "svg-to-png",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
+   "status": "unsupported",
+   "reason": "codec: no SVG rasterizer in iOS SDK; macOS NSImage path only, iOS branch throws typed unsupported",
    "evidence": []
   },
   {
    "slug": "svg-tools",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "temperature-converter",
@@ -4244,15 +4383,19 @@
    "slug": "webp-to-jpg",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "webp-to-png",
    "package": "graphics-core",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+   ]
   },
   {
    "slug": "week-number",

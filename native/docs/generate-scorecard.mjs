@@ -28,13 +28,18 @@ const PACKAGE_EVIDENCE = {
   "graphics-effects": ["swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"],
   "pdf-pages": ["swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"],
   "runtime-http": ["swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"],
+  "graphics-core": ["swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"],
+  audio: ["swift test AudioTests 28/28 incl factory 19-slug key-set (lead isolated rerun)"],
 };
 // Packages whose entire slug set is verified by a factory key-set test.
-const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code", "graphics-effects", "pdf-pages", "runtime-http"]);
+const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code", "graphics-effects", "pdf-pages", "runtime-http", "graphics-core", "audio"]);
 // slug -> reason code for honest unsupported routes. Keep empty unless a
 // package gate proves a route cannot run natively.
 const UNSUPPORTED = new Map([
   ["pdf-to-webp", "codec: WebP encoding unavailable in native ImageIO (native/docs/probes.md); engine throws unsupported with PNG/JPEG guidance"],
+  ["jpg-to-webp", "codec: WebP encoding unavailable in native ImageIO (probe: org.webmproject.webp absent from CGImageDestinationCopyTypeIdentifiers)"],
+  ["png-to-webp", "codec: WebP encoding unavailable in native ImageIO (probe: org.webmproject.webp absent from CGImageDestinationCopyTypeIdentifiers)"],
+  ["svg-to-png", "codec: no SVG rasterizer in iOS SDK; macOS NSImage path only, iOS branch throws typed unsupported"],
 ]);
 
 const rows = [];
