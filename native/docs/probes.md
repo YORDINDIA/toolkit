@@ -129,3 +129,22 @@ The iOS target uses an explicit `Support/Info-iOS.plist`. It registers
 carries camera, microphone, and local-network usage strings, and omits
 `ITSAppUsesNonExemptEncryption` and speech recognition. The launch screen
 uses the `LaunchBackground` colorset. Export steps: `export-compliance.md`.
+
+## Release signing blocker (2026-12-13)
+
+`xcodebuild archive` for `ToolKit-iOS` Release succeeds with the App Store
+Connect API key at `~/.appstoreconnect/private_keys/AuthKey_BM853C2GAU.p8`,
+but the archive is signed with the iOS Team development profile.
+`xcodebuild -exportArchive -exportOptionsPlist` with `method
+app-store-connect` fails with `Cloud signing permission error` and
+`No profiles for 'com.yord.toolkit.native.ios' were found`. Fix one of:
+
+1. Sign in to Xcode with the team Apple ID (Settings > Accounts), then rerun
+   archive and export with `-allowProvisioningUpdates`.
+2. Create an App Store distribution profile for
+   `com.yord.toolkit.native.ios` in the developer portal, install it, and
+   export with manual signing and the profile UUID.
+3. Raise the App Store Connect API key role to App Manager or Admin.
+
+`CODE_SIGN_IDENTITY: ""` was removed from `project.yml` so archives can be
+signed. Simulator builds still succeed without signing flags.
