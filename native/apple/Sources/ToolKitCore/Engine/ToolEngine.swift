@@ -139,11 +139,38 @@ public struct NullProgressSink: ProgressSink {
     public var isCancelled: Bool { Task.isCancelled }
 }
 
+/// Thread-safe cancellation token shared between the UI and an engine that
+/// runs in a detached task. `Task.isCancelled` is false inside a detached
+/// task even after the caller's task is cancelled, so cancellation must be
+/// carried explicitly.
+public final class CancellationFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var cancelled = false
+    public init() {}
+    public func cancel() {
+        lock.lock()
+        cancelled = true
+        lock.unlock()
+    }
+    public var isCancelled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return cancelled
+    }
+}
+
 public final class CallbackProgressSink: @unchecked Sendable, ProgressSink {
     private let handler: @Sendable (Double, String?) -> Void
-    public init(handler: @escaping @Sendable (Double, String?) -> Void) { self.handler = handler }
+    private let cancellationCheck: @Sendable () -> Bool
+    public init(
+        isCancelled: @escaping @Sendable () -> Bool = { Task.isCancelled },
+        handler: @escaping @Sendable (Double, String?) -> Void
+    ) {
+        self.cancellationCheck = isCancelled
+        self.handler = handler
+    }
     public func report(_ fraction: Double, _ label: String?) async { handler(fraction, label) }
-    public var isCancelled: Bool { Task.isCancelled }
+    public var isCancelled: Bool { cancellationCheck() || Task.isCancelled }
 }
 
 public protocol ToolEngine: Sendable {

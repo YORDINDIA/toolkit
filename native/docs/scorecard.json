@@ -58,7 +58,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -211,7 +211,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -220,7 +220,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -283,7 +283,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -292,7 +292,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -301,7 +301,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -310,7 +310,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -328,7 +328,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -337,7 +337,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -391,7 +391,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -535,7 +535,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -580,7 +580,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -634,7 +634,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1273,7 +1273,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1435,7 +1435,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1462,7 +1462,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1543,7 +1543,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1723,7 +1723,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1741,7 +1741,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1750,7 +1750,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1759,7 +1759,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1768,7 +1768,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1777,7 +1777,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1786,7 +1786,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1813,7 +1813,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1822,7 +1822,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1840,7 +1840,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1867,7 +1867,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1876,7 +1876,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1885,7 +1885,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1894,7 +1894,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1903,7 +1903,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1912,7 +1912,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1921,7 +1921,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1930,7 +1930,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -1939,7 +1939,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -2065,7 +2065,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3314,7 +3314,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3430,7 +3430,7 @@
    "wave": 3,
    "status": "verified",
    "evidence": [
-    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip; iOS app wires camera, QR, voice, webcam video, and ReplayKit screen capture to these engines"
    ]
   },
   {
@@ -3619,7 +3619,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3655,7 +3655,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3673,7 +3673,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3772,7 +3772,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3826,7 +3826,7 @@
    "wave": 3,
    "status": "verified",
    "evidence": [
-    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip; iOS app wires camera, QR, voice, webcam video, and ReplayKit screen capture to these engines"
    ]
   },
   {
@@ -3835,7 +3835,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3844,7 +3844,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -3934,7 +3934,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -4069,7 +4069,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -4186,7 +4186,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -4195,7 +4195,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -4212,7 +4212,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -4689,7 +4689,7 @@
    "wave": 3,
    "status": "verified",
    "evidence": [
-    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip; iOS app wires camera, QR, voice, webcam video, and ReplayKit screen capture to these engines"
    ]
   },
   {
@@ -4707,7 +4707,7 @@
    "wave": 3,
    "status": "verified",
    "evidence": [
-    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip; iOS app wires camera, QR, voice, webcam video, and ReplayKit screen capture to these engines"
    ]
   },
   {
@@ -4716,7 +4716,7 @@
    "wave": 3,
    "status": "verified",
    "evidence": [
-    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip (lead isolated rerun)"
+    "swift test CaptureTests 14/14 incl factory 5-slug key-set + QR round-trip; iOS app wires camera, QR, voice, webcam video, and ReplayKit screen capture to these engines"
    ]
   },
   {
@@ -4725,7 +4725,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {
@@ -4734,7 +4734,7 @@
    "wave": 2,
    "status": "verified",
    "evidence": [
-    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set (lead isolated rerun); webp/gif encode presets throw typed unsupported"
+    "swift test GraphicsCoreTests 23/23 incl factory 54-slug key-set; WebP encode throws typed unsupported, GIF encode verified, AVIF encode macOS-only"
    ]
   },
   {

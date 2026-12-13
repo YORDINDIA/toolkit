@@ -18,11 +18,13 @@ public struct GFXEffectsRegion: Sendable, Equatable {
 public enum GFXEffectsRegions {
     public static func apply(data: inout [UInt8], width: Int, height: Int,
                              regions: [GFXEffectsRegion], mode: String,
-                             options: GFXEffectsOptions = GFXEffectsOptions()) throws {
+                             options: GFXEffectsOptions = GFXEffectsOptions(),
+                             isCancelled: @Sendable () -> Bool = { false }) throws {
         if regions.isEmpty {
             throw GFXEffectsPixelError.message("Mark at least one region to process.")
         }
         for region in regions {
+            if isCancelled() { throw GFXEffectsPixelError.cancelled }
             let x = Int(GFXEffectsPixelOps.clampNum(
                 GFXEffectsPixelOps.jsRound(region.x * Double(width)), 0, Double(width - 1)))
             let y = Int(GFXEffectsPixelOps.clampNum(
@@ -48,14 +50,15 @@ public enum GFXEffectsRegions {
                     i += 4
                 }
             } else if mode == "blur" {
-                GFXEffectsPixelOps.boxBlur(&sub, w, h, max(1, GFXEffectsPixelOps.num(options.radius, 8)))
+                try GFXEffectsPixelOps.boxBlur(&sub, w, h, max(1, GFXEffectsPixelOps.num(options.radius, 8)), isCancelled: isCancelled)
             } else {
                 var pixelateOptions = options
                 if pixelateOptions.size == nil { pixelateOptions.size = 14 }
                 // Web passes { size: options.size ?? 14 } only; strength is not applied here.
                 pixelateOptions.strength = nil
                 try GFXEffectsPixelOps.apply(data: &sub, width: w, height: h,
-                                             effect: "pixelate", options: pixelateOptions)
+                                             effect: "pixelate", options: pixelateOptions,
+                                             isCancelled: isCancelled)
             }
             for row in 0..<h {
                 let dstStart = ((y + row) * width + x) * 4
@@ -336,10 +339,12 @@ public struct GFXEffectsEngine: ToolEngine {
             let options = GFXEffectsOptionReader.effectOptions(input)
             do {
                 try GFXEffectsPixelOps.apply(data: &image.pixels, width: image.width, height: image.height,
-                                             effect: effect, options: options)
+                                             effect: effect, options: options,
+                                             isCancelled: { progress.isCancelled || Task.isCancelled })
             } catch let e as GFXEffectsPixelError {
                 switch e {
                 case .message(let m): throw invalid(m)
+                case .cancelled: throw EngineError.cancelled
                 }
             }
             if progress.isCancelled || Task.isCancelled { throw EngineError.cancelled }
@@ -367,10 +372,12 @@ public struct GFXEffectsEngine: ToolEngine {
             options.type = type
             do {
                 try GFXEffectsPixelOps.apply(data: &image.pixels, width: image.width, height: image.height,
-                                             effect: "colorblind", options: options)
+                                             effect: "colorblind", options: options,
+                                             isCancelled: { progress.isCancelled || Task.isCancelled })
             } catch let e as GFXEffectsPixelError {
                 switch e {
                 case .message(let m): throw invalid(m)
+                case .cancelled: throw EngineError.cancelled
                 }
             }
             return try outputImage(image, sourceName: file.name, suffix: "-\(type)", metadata: ["type": .string(type)])
@@ -388,10 +395,12 @@ public struct GFXEffectsEngine: ToolEngine {
                 GFXEffectsOptionReader.parseFloatOption(input, "size"), fallback: 14, 2, 128)
             do {
                 try GFXEffectsRegions.apply(data: &image.pixels, width: image.width, height: image.height,
-                                            regions: regions, mode: mode, options: options)
+                                            regions: regions, mode: mode, options: options,
+                                            isCancelled: { progress.isCancelled || Task.isCancelled })
             } catch let e as GFXEffectsPixelError {
                 switch e {
                 case .message(let m): throw invalid(m)
+                case .cancelled: throw EngineError.cancelled
                 }
             }
             return try outputImage(image, sourceName: file.name, suffix: "-redacted",
@@ -409,10 +418,12 @@ public struct GFXEffectsEngine: ToolEngine {
                 options.size = GFXEffectsOptionReader.parseNumber(sizeValue, fallback: 14, 2, 128)
                 do {
                     try GFXEffectsRegions.apply(data: &image.pixels, width: image.width, height: image.height,
-                                                regions: regions, mode: "pixelate", options: options)
+                                                regions: regions, mode: "pixelate", options: options,
+                                                isCancelled: { progress.isCancelled || Task.isCancelled })
                 } catch let e as GFXEffectsPixelError {
                     switch e {
                     case .message(let m): throw invalid(m)
+                    case .cancelled: throw EngineError.cancelled
                     }
                 }
             } else {
@@ -424,6 +435,7 @@ public struct GFXEffectsEngine: ToolEngine {
                 } catch let e as GFXEffectsPixelError {
                     switch e {
                     case .message(let m): throw invalid(m)
+                    case .cancelled: throw EngineError.cancelled
                     }
                 }
             }

@@ -113,6 +113,7 @@ struct VideoSourceInfo {
     let height: Int
     let naturalWidth: Int
     let naturalHeight: Int
+    let transform: CGAffineTransform
     let videoTrack: AVAssetTrack
     let audioTrack: AVAssetTrack?
     let fps: Double
@@ -208,6 +209,7 @@ final class VideoWorkspace {
             asset: asset, fileName: file.name, fileBytes: file.data.count,
             duration: duration, width: width, height: height,
             naturalWidth: max(1, Int(natural.width.rounded())), naturalHeight: max(1, Int(natural.height.rounded())),
+            transform: transform,
             videoTrack: videoTrack, audioTrack: audioTrack,
             fps: Double(fps), codec: codec, codecLabel: VideoSupport.codecName(codec),
             bitrate: bitrate, audioChannels: audioChannels, audioSampleRate: audioRate,
@@ -526,9 +528,11 @@ extension VideoWorkspace {
         writer.startSession(atSourceTime: .zero)
 
         let ciContext = CIContext(options: [.cacheIntermediates: false])
-        let srcW = Double(max(1, source.naturalWidth)), srcH = Double(max(1, source.naturalHeight))
-        let cropRect = CGRect(x: request.cropX * srcW, y: request.cropY * srcH,
-                              width: max(1, request.cropW * srcW), height: max(1, request.cropH * srcH))
+        // Display space: the track's preferred transform is applied before
+        // crop, so portrait phone video is not squashed into a landscape frame.
+        let frameW = Double(max(1, source.width)), frameH = Double(max(1, source.height))
+        let cropRect = CGRect(x: request.cropX * frameW, y: request.cropY * frameH,
+                              width: max(1, request.cropW * frameW), height: max(1, request.cropH * frameH))
         let swap = Int(request.rotate.rounded()) % 180 != 0
         let rotatedW = swap ? cropRect.height : cropRect.width
         let rotatedH = swap ? cropRect.width : cropRect.height
@@ -538,8 +542,13 @@ extension VideoWorkspace {
             var dest: CVPixelBuffer?
             guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &dest) == kCVReturnSuccess, let dest else { return nil }
             var ci = CIImage(cvPixelBuffer: srcBuffer)
+            if source.transform != .identity {
+                ci = ci.transformed(by: source.transform)
+                ci = ci.transformed(by: CGAffineTransform(translationX: -ci.extent.minX, y: -ci.extent.minY))
+            }
             // CI space is bottom-up; cropY is top-down in the displayed frame.
-            let ciCrop = CGRect(x: cropRect.minX, y: srcH - cropRect.minY - cropRect.height,
+            let ciH = Double(ci.extent.height)
+            let ciCrop = CGRect(x: cropRect.minX, y: ciH - cropRect.minY - cropRect.height,
                                 width: cropRect.width, height: cropRect.height)
             ci = ci.cropped(to: ciCrop)
             var t = CGAffineTransform(translationX: -cropRect.width / 2, y: -cropRect.height / 2)

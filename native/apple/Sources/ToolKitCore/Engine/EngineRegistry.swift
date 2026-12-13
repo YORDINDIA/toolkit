@@ -42,8 +42,27 @@ public enum EngineRegistry {
         enginesBySlug[slug] ?? UnsupportedEngine(slug: slug)
     }
 
+    /// Routes that are registered but cannot run because the platform lacks a
+    /// required codec or rasterizer. The UI reads this so it can explain the
+    /// limit before a run fails.
+    public static let unsupportedReasons: [String: String] = {
+        var reasons: [String: String] = [
+            "pdf-to-webp": "WebP encoding is not available on this device. Choose PNG or JPEG.",
+            "jpg-to-webp": "WebP encoding is not available on this device. Choose PNG or JPEG.",
+            "png-to-webp": "WebP encoding is not available on this device. Choose PNG or JPEG.",
+        ]
+        #if os(iOS)
+        reasons["svg-to-png"] = "SVG rasterization is not available on iOS. Use the SVG review tools, or convert on a Mac."
+        #endif
+        return reasons
+    }()
+
+    public static func unsupportedReason(for slug: String) -> String? {
+        unsupportedReasons[slug]
+    }
+
     public static func isSupported(slug: String) -> Bool {
-        enginesBySlug[slug] != nil
+        enginesBySlug[slug] != nil && unsupportedReasons[slug] == nil
     }
 
     public static func run(

@@ -84,3 +84,48 @@ build: succeeded. Scorecard: 542 verified, 4 unsupported, 0 untested
 reference exists under `native/apple/Sources` or `native/apple/App`.
 Signed archive still blocked: no App ID, App Store profile, or App Store
 Connect record for `com.yord.toolkit.native.ios` exists yet.
+
+## GIF encode enabled in native presets (2026-12-13)
+
+`gcAssertEncodable` no longer rejects GIF. `image-convert --format gif`
+finalizes through `com.compuserve.gif`, and `GraphicsCoreTests` asserts the
+`GIF89a` header. WebP encode still throws `unsupported(codec)`. The iOS
+picker hides WebP, and `image-optimizer` / `batch-images` seed PNG instead.
+
+## Live capture surfaces (2026-12-13)
+
+The iOS app wires five capture sheets to the existing capture engines:
+`webcam-photo` (AVCapturePhotoOutput), `qr-scanner` (AVCaptureMetadataOutput,
+still photo plus payload fallback), `voice-recorder` (AVAudioRecorder M4A),
+`webcam-recorder` (AVCaptureMovieFileOutput), and `screen-recorder`
+(ReplayKit `startCapture` plus AVAssetWriter H.264/AAC). Recording stops when
+the app leaves the foreground. Camera and ReplayKit are unavailable in the
+simulator, so each sheet shows a fallback and keeps file import. Device
+validation is still required before external TestFlight.
+
+## Cancellation (2026-12-13)
+
+`EnginePipelineTests.testCancelStopsGraphicsWorkWithinOneSecond` starts a
+3200x3200 sketch effect, cancels the `CancellationFlag` after 40 ms, and
+requires `EngineError.cancelled` in under one second. `GFXEffectsPixelOps`
+now checks the token inside per-pixel loops, `convolve`, and `boxBlur`.
+`CancellationFlag` is passed through `CallbackProgressSink`, so a detached
+engine task stops even when `Task.isCancelled` is false.
+
+## Design pass and UI gate (2026-12-13)
+
+iOS simulator `C0C97E47-E43E-4FD8-8281-519E04063B63`: six UI tests pass
+(`ToolFlowTests` plus `DesignFlowTests`) in light and dark appearance.
+`ToolFlowTests` also passes at `content_size accessibility-extra-large`.
+Cancel test skips when the tool finishes before the control appears.
+Screenshots: `/tmp/tk-attachments-light`, `/tmp/tk-attachments-dark`,
+`/tmp/tk-attachments-ax3`. macOS app target builds with
+`CODE_SIGNING_ALLOWED=NO`. SPM suite: 408 tests, 0 failures.
+
+## Info.plist and ATS (2026-12-13)
+
+The iOS target uses an explicit `Support/Info-iOS.plist`. It registers
+`toolkit://tools/<slug>`, allows arbitrary loads and local networking,
+carries camera, microphone, and local-network usage strings, and omits
+`ITSAppUsesNonExemptEncryption` and speech recognition. The launch screen
+uses the `LaunchBackground` colorset. Export steps: `export-compliance.md`.

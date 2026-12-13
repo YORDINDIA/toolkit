@@ -369,9 +369,6 @@ func gcAssertEncodable(_ format: GCImageFormat, slug: String) throws {
     if format == .webp {
         throw gcUnsupported(slug, "WebP encoding is not available in ImageIO on this platform (codec). Choose PNG or JPEG.")
     }
-    if format == .gif {
-        throw gcUnsupported(slug, "GIF encoding is not available in ImageIO on this platform (codec). Choose PNG or JPEG.")
-    }
 }
 
 /// Encodes an image. Returns bytes only when the magic bytes match `format`.

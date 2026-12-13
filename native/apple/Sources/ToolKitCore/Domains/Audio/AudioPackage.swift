@@ -115,6 +115,9 @@ func auCheckCancelled(_ progress: ProgressSink) throws {
 
 let auMaxBytes = 500 * 1024 * 1024
 let auMaxDuration: Double = 30 * 60
+/// Decoded Float32 PCM is 4 bytes per sample per channel. A 30 minute stereo
+/// 48 kHz file would need about 691 MB, which jetsams on a phone.
+let auMaxDecodedBytes = 256 * 1024 * 1024
 
 func auRequiredFile(_ input: ToolInput, slug: String, message: String) throws -> NamedBytes {
     guard let f = input.files.first else {
@@ -212,6 +215,10 @@ func auDecodeWithAVAudioFile(_ f: NamedBytes, slug: String, progress: ProgressSi
     if duration > auMaxDuration {
         throw EngineError.tooLarge(slug: slug, message: "Audio exceeds the 30 minute limit.")
     }
+    let estimatedBytes = Double(file.length) * Double(max(1, fmt.channelCount)) * 4
+    if estimatedBytes > Double(auMaxDecodedBytes) {
+        throw EngineError.tooLarge(slug: slug, message: "This audio is too large to process on this device. The decoded audio is over 256 MB.")
+    }
     let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: fmt.sampleRate,
                                channels: fmt.channelCount, interleaved: false)!
     var channels = [[Float]](repeating: [], count: Int(fmt.channelCount))
@@ -286,6 +293,10 @@ func auDecodeWithAVAsset(_ f: NamedBytes, slug: String, progress: ProgressSink) 
             sampleRate = asbd.pointee.mSampleRate
             channelsCount = Int(asbd.pointee.mChannelsPerFrame)
         }
+    }
+    let estimatedBytes = durationSec * (sampleRate > 0 ? sampleRate : 44100) * Double(max(1, channelsCount)) * 4
+    if estimatedBytes > Double(auMaxDecodedBytes) {
+        throw EngineError.tooLarge(slug: slug, message: "This audio is too large to process on this device. The decoded audio is over 256 MB.")
     }
     let settings: [String: Any] = [
         AVFormatIDKey: kAudioFormatLinearPCM,

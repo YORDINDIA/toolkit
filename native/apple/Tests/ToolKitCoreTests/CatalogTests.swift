@@ -25,6 +25,12 @@ final class CatalogTests: XCTestCase {
         // Every catalog slug has exactly one registered engine.
         let catalogIDs = Set(catalog.tools.map(\.id))
         XCTAssertEqual(Set(EngineRegistry.enginesBySlug.keys), catalogIDs)
+        // Codec-limited routes carry an explicit reason and report unsupported.
+        for slug in ["pdf-to-webp", "jpg-to-webp", "png-to-webp"] {
+            XCTAssertNotNil(EngineRegistry.unsupportedReason(for: slug), slug)
+            XCTAssertFalse(EngineRegistry.isSupported(slug: slug), slug)
+        }
+        XCTAssertTrue(EngineRegistry.isSupported(slug: "base64"))
         // Implemented slug with missing required file must throw a typed
         // error, never empty success (photo-editor: malformed, not unsupported).
         do {

@@ -4,6 +4,7 @@ import Foundation
 
 public enum GFXEffectsPixelError: Error, Sendable, Equatable {
     case message(String)
+    case cancelled
 }
 
 // MARK: - Options
@@ -244,11 +245,13 @@ public enum GFXEffectsPixelOps {
     ]
 
     static func convolve(_ data: inout [UInt8], _ width: Int, _ height: Int,
-                         _ kernel: [Double], divisor: Double = 1, bias: Double = 0) {
+                         _ kernel: [Double], divisor: Double = 1, bias: Double = 0,
+                         isCancelled: @Sendable () -> Bool = { false }) throws {
         let source = data
         let side = Int(jsRound(kernel.count.doubleValue.squareRoot()))
         let half = side / 2
         for y in 0..<height {
+            if y % 64 == 0, isCancelled() { throw GFXEffectsPixelError.cancelled }
             for x in 0..<width {
                 var r = 0.0, g = 0.0, b = 0.0
                 for ky in 0..<side {
@@ -270,7 +273,8 @@ public enum GFXEffectsPixelOps {
         }
     }
 
-    public static func boxBlur(_ data: inout [UInt8], _ width: Int, _ height: Int, _ radius: Double) {
+    public static func boxBlur(_ data: inout [UInt8], _ width: Int, _ height: Int, _ radius: Double,
+                               isCancelled: @Sendable () -> Bool = { false }) throws {
         let r = Int(clampNum(jsRound(radius), 0, 40))
         if r == 0 { return }
         let window = r * 2 + 1
@@ -278,6 +282,7 @@ public enum GFXEffectsPixelOps {
         var dst = [UInt8](repeating: 0, count: data.count)
         // Horizontal pass (all four channels, as in web).
         for y in 0..<height {
+            if y % 64 == 0, isCancelled() { throw GFXEffectsPixelError.cancelled }
             let row = y * width * 4
             for c in 0..<4 {
                 var sum = 0
@@ -296,6 +301,7 @@ public enum GFXEffectsPixelOps {
         src = dst
         dst = [UInt8](repeating: 0, count: data.count)
         for x in 0..<width {
+            if x % 64 == 0, isCancelled() { throw GFXEffectsPixelError.cancelled }
             for c in 0..<4 {
                 var sum = 0
                 for y in -r...r {
@@ -314,14 +320,20 @@ public enum GFXEffectsPixelOps {
 
     /// Apply one named effect in place. RGBA buffer, row-major top-down.
     public static func apply(data: inout [UInt8], width: Int, height: Int,
-                             effect: String, options: GFXEffectsOptions = GFXEffectsOptions()) throws {
+                             effect: String, options: GFXEffectsOptions = GFXEffectsOptions(),
+                             isCancelled: @Sendable () -> Bool = { false }) throws {
+        func checkpoint() throws {
+            if isCancelled() { throw GFXEffectsPixelError.cancelled }
+        }
+        try checkpoint()
         if let strength = options.strength, strength != 1 {
             let original = data
             var inner = options
             inner.strength = nil
-            try apply(data: &data, width: width, height: height, effect: effect, options: inner)
+            try apply(data: &data, width: width, height: height, effect: effect, options: inner, isCancelled: isCancelled)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 for c in 0..<3 {
                     data[i + c] = clampByte(Double(original[i + c]) + (Double(data[i + c]) - Double(original[i + c])) * strength)
                 }
@@ -343,6 +355,7 @@ public enum GFXEffectsPixelOps {
         case "grayscale", "noir":
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let gray = luma(Double(data[i]), Double(data[i + 1]), Double(data[i + 2]))
                 setGray(&data, i, gray)
                 i += 4
@@ -350,6 +363,7 @@ public enum GFXEffectsPixelOps {
             if effect == "noir" {
                 i = 0
                 while i < data.count {
+                    if (i & 0x3FFFF) == 0 { try checkpoint() }
                     let v = Double(data[i])
                     let boosted = min(255, max(0, (v - 128) * 1.12 + 128))
                     data[i] = clampByte(boosted * 0.96)
@@ -362,6 +376,7 @@ public enum GFXEffectsPixelOps {
             let strength = effect == "warm" ? clampNum(amount * 0.45, 0, 1) : clampNum(amount, 0, 1)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let r = Double(data[i]), g = Double(data[i + 1]), b = Double(data[i + 2])
                 let tr = min(255, 0.393 * r + 0.769 * g + 0.189 * b)
                 let tg = min(255, 0.349 * r + 0.686 * g + 0.168 * b)
@@ -375,6 +390,7 @@ public enum GFXEffectsPixelOps {
             let cutoff = num(options.threshold, 128)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 for c in 0..<3 {
                     let value = data[i + c]
                     let active = effect == "invert" ? true : Double(value) >= cutoff
@@ -387,6 +403,7 @@ public enum GFXEffectsPixelOps {
             let highlight = GFXEffectsColor.parseColor(options.highlight ?? "#ffd27f")
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let t = luma(Double(data[i]), Double(data[i + 1]), Double(data[i + 2])) / 255
                 data[i] = clampByte(shadow.r + (highlight.r - shadow.r) * t)
                 data[i + 1] = clampByte(shadow.g + (highlight.g - shadow.g) * t)
@@ -398,6 +415,7 @@ public enum GFXEffectsPixelOps {
             let step = 255.0 / Double(levels - 1)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 for c in 0..<3 {
                     data[i + c] = clampByte(jsRound(Double(data[i + c]) / step) * step)
                 }
@@ -407,14 +425,15 @@ public enum GFXEffectsPixelOps {
             let cutoff = num(options.threshold, 128)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let v = luma(Double(data[i]), Double(data[i + 1]), Double(data[i + 2])) >= cutoff ? 255.0 : 0.0
                 setGray(&data, i, v)
                 i += 4
             }
         case "emboss":
-            convolve(&data, width, height, [-2, -1, 0, -1, 1, 1, 0, 1, 2], divisor: 1, bias: 128)
+            try convolve(&data, width, height, [-2, -1, 0, -1, 1, 1, 0, 1, 2], divisor: 1, bias: 128, isCancelled: isCancelled)
         case "sharpen":
-            convolve(&data, width, height, [0, -1, 0, -1, 5, -1, 0, -1, 0], divisor: 1, bias: 0)
+            try convolve(&data, width, height, [0, -1, 0, -1, 5, -1, 0, -1, 0], divisor: 1, bias: 0, isCancelled: isCancelled)
         case "edges":
             let source = data
             func gray(_ x: Int, _ y: Int) -> Double {
@@ -422,6 +441,7 @@ public enum GFXEffectsPixelOps {
                 return luma(Double(source[idx]), Double(source[idx + 1]), Double(source[idx + 2]))
             }
             for y in 0..<height {
+                if y % 128 == 0 { try checkpoint() }
                 for x in 0..<width {
                     let gx = -gray(x - 1, y - 1) + gray(x + 1, y - 1)
                         - 2 * gray(x - 1, y) + 2 * gray(x + 1, y)
@@ -435,13 +455,15 @@ public enum GFXEffectsPixelOps {
             var grayBuf = data
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let v = luma(Double(data[i]), Double(data[i + 1]), Double(data[i + 2]))
                 setGray(&grayBuf, i, v)
                 i += 4
             }
-            boxBlur(&grayBuf, width, height, max(1, jsRound(num(options.radius, 2))))
+            try boxBlur(&grayBuf, width, height, max(1, jsRound(num(options.radius, 2))), isCancelled: isCancelled)
             i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let tone = Double(grayBuf[i])
                 let inverted = 255 - tone
                 let dodge = tone == 255 ? 255.0 : min(255, (inverted * 255) / (255 - tone))
@@ -454,6 +476,7 @@ public enum GFXEffectsPixelOps {
             let cosA = cos(angle), sinA = sin(angle)
             let cellD = Double(cell)
             for y in 0..<height {
+                if y % 128 == 0 { try checkpoint() }
                 for x in 0..<width {
                     let cx = floor(Double(x) / cellD) * cellD + cellD / 2
                     let cy = floor(Double(y) / cellD) * cellD + cellD / 2
@@ -509,6 +532,7 @@ public enum GFXEffectsPixelOps {
             let scale = mixed == 0 ? 1.0 : 255 / max(1, mixed)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let gray = luma(Double(data[i]), Double(data[i + 1]), Double(data[i + 2]))
                 let r0 = Double(data[i]), g0 = Double(data[i + 1]), b0 = Double(data[i + 2])
                 data[i] = clampByte(r0 * (1 - strength) + gray * (tint.r / 255) * scale * strength)
@@ -524,6 +548,7 @@ public enum GFXEffectsPixelOps {
             if effect == "vintage" {
                 i = 0
                 while i < data.count {
+                    if (i & 0x3FFFF) == 0 { try checkpoint() }
                     let noise = (rand() - 0.5) * 18
                     data[i] = clampByte(Double(data[i]) + noise)
                     data[i + 1] = clampByte(Double(data[i + 1]) + noise)
@@ -536,6 +561,7 @@ public enum GFXEffectsPixelOps {
             let cx = Double(width) / 2, cy = Double(height) / 2
             let maxDist = hypot(cx, cy)
             for y in 0..<height {
+                if y % 128 == 0 { try checkpoint() }
                 for x in 0..<width {
                     let d = hypot(Double(x) - cx, Double(y) - cy) / maxDist
                     let falloff = clampNum((d - 0.35) / 0.65, 0, 1)
@@ -551,6 +577,7 @@ public enum GFXEffectsPixelOps {
             let mono = options.monochrome
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let base = (rand() - 0.5) * strength
                 data[i] = clampByte(Double(data[i]) + base)
                 data[i + 1] = clampByte(Double(data[i + 1]) + (mono ? base : (rand() - 0.5) * strength))
@@ -558,7 +585,7 @@ public enum GFXEffectsPixelOps {
                 i += 4
             }
         case "blur":
-            boxBlur(&data, width, height, num(options.radius, 3))
+            try boxBlur(&data, width, height, num(options.radius, 3), isCancelled: isCancelled)
         case "gamma":
             let gamma = clampNum(num(options.gamma, 1.2), 0.1, 5)
             let exponent = 1 / gamma
@@ -568,6 +595,7 @@ public enum GFXEffectsPixelOps {
             }
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 data[i] = table[Int(data[i])]
                 data[i + 1] = table[Int(data[i + 1])]
                 data[i + 2] = table[Int(data[i + 2])]
@@ -577,6 +605,7 @@ public enum GFXEffectsPixelOps {
             let shift = num(options.hue, 60)
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let hsl = GFXEffectsColor.rgbToHsl(GFXEffectsRGB(r: Double(data[i]), g: Double(data[i + 1]), b: Double(data[i + 2])))
                 let rgb = GFXEffectsColor.hslToRgb(GFXEffectsHSL(h: hsl.h + shift, s: hsl.s, l: hsl.l))
                 data[i] = clampByte(rgb.r)
@@ -592,6 +621,7 @@ public enum GFXEffectsPixelOps {
             }
             var i = 0
             while i < data.count {
+                if (i & 0x3FFFF) == 0 { try checkpoint() }
                 let r = Double(data[i]), g = Double(data[i + 1]), b = Double(data[i + 2])
                 data[i] = clampByte(matrix[0][0] * r + matrix[0][1] * g + matrix[0][2] * b)
                 data[i + 1] = clampByte(matrix[1][0] * r + matrix[1][1] * g + matrix[1][2] * b)

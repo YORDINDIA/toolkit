@@ -1,430 +1,952 @@
-import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
-#if os(macOS)
-import AppKit
-#else
+import Foundation
+#if canImport(UIKit)
 import UIKit
 #endif
-#if canImport(PDFKit)
-import PDFKit
-#endif
 
+/// The tool workspace: input, options, a sticky run bar, and a result card
+/// that previews every output file.
 struct ToolScreen: View {
     let spec: ToolSpec
-    @EnvironmentObject var model: AppModel
+
+    @EnvironmentObject private var model: AppModel
     @State private var input = ""
     @State private var optionValues: [String: OptionValue] = [:]
+    @State private var importedFiles: [NamedBytes] = []
     @State private var output: ToolOutput?
     @State private var errorText: String?
     @State private var busy = false
     @State private var progress: Double = 0
+    @State private var progressLabel: String?
     @State private var importing = false
     @State private var exporting = false
+    @State private var saveTarget: SaveTarget = .text
     @State private var copied = false
-    @State private var shareURL: URL?
     @State private var runTask: Task<Void, Never>?
+    @State private var cancellation: CancellationFlag?
+    @State private var shareURLs: [URL] = []
+    @State private var captureKind: CaptureKind?
+    @State private var pendingAutoRun = false
     @FocusState private var editingInput: Bool
 
+    private enum SaveTarget: Equatable {
+        case text
+        case file(Int)
+    }
+
+    private var unsupportedReason: String? {
+        EngineRegistry.unsupportedReason(for: spec.id)
+    }
+
     private var inputBinding: Binding<String> {
-        Binding(get: { input }, set: { input = $0; invalidateResult() })
+        Binding(
+            get: { input },
+            set: {
+                input = $0
+                invalidateResult()
+            }
+        )
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                hero
-                inputSection
-                optionsSection
-                actionBar
-                statusSection()
-                if let output {
-                    resultSection(output)
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    header
+                    if let unsupportedReason {
+                        unsupportedCard(unsupportedReason)
+                    }
+                    inputCard
+                    optionsCard
+                    if let errorText {
+                        ErrorBanner(message: errorText)
+                            .accessibilityIdentifier("tool.error")
+                    }
+                    if let output {
+                        resultCard(output)
+                            .id("result")
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 760, alignment: .leading)
+                .frame(maxWidth: .infinity)
+            }
+            .background(TKTheme.background)
+            .scrollDismissesKeyboard(.interactively)
+            .onChange(of: output != nil) { hasResult in
+                guard hasResult else { return }
+                withAnimation(.easeInOut(duration: 0.25)) {
+                    proxy.scrollTo("result", anchor: .top)
                 }
             }
-            .padding()
-            .frame(maxWidth: 860, alignment: .leading)
-            .frame(maxWidth: .infinity)
         }
         .navigationTitle(spec.name)
         #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
+        #endif
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    model.toggleFavorite(spec.id)
+                    TKHaptic.tap()
+                } label: {
+                    Image(systemName: model.isFavorite(spec.id) ? "star.fill" : "star")
+                        .foregroundStyle(model.isFavorite(spec.id) ? TKTheme.accentInk : TKTheme.mutedForeground)
+                }
+                .accessibilityLabel(model.isFavorite(spec.id) ? "Remove from favorites" : "Add to favorites")
+                .accessibilityIdentifier("tool.favorite")
+            }
+            #if os(iOS)
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
                 Button("Done") { editingInput = false }
             }
+            #endif
         }
-        #endif
+        .safeAreaInset(edge: .bottom) { actionBar }
         .onAppear {
-            if optionValues.isEmpty {
-                optionValues = spec.optionBag().values
-            }
+            if optionValues.isEmpty { optionValues = defaultOptionValues }
         }
-        .onDisappear { invalidateResult() }
-        .fileImporter(isPresented: $importing, allowedContentTypes: allowedTypes, allowsMultipleSelection: spec.input == .files || spec.input == .folder) { result in
+        .onDisappear {
+            runTask?.cancel()
+            cancellation?.cancel()
+        }
+        .fileImporter(
+            isPresented: $importing,
+            allowedContentTypes: allowedTypes,
+            allowsMultipleSelection: spec.input == .files || spec.input == .folder
+        ) { result in
             handleImport(result)
         }
-        .fileExporter(isPresented: $exporting, document: exportDocument, contentType: exportType, defaultFilename: exportName) { result in
-            if case .failure(let e) = result, !isCancellation(e) {
-                errorText = e.localizedDescription
+        .fileExporter(
+            isPresented: $exporting,
+            document: exportDocument,
+            contentType: exportType,
+            defaultFilename: exportName
+        ) { result in
+            if case .failure(let error) = result, !isCancellation(error) {
+                errorText = error.localizedDescription
+            }
+        }
+        .sheet(item: $captureKind) { kind in
+            CaptureSheet(
+                kind: kind,
+                onComplete: { applyCapture($0) },
+                onClose: { captureKind = nil }
+            )
+        }
+        .onChange(of: captureKind) { value in
+            if value == nil, pendingAutoRun {
+                pendingAutoRun = false
+                run()
             }
         }
     }
 
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(spec.description).font(.subheadline).foregroundStyle(.secondary)
-            HStack(spacing: 8) {
-                Label("Runs on this device", systemImage: "lock.shield")
-                    .font(.caption).foregroundStyle(.secondary)
-                Spacer()
-                Button(model.isFavorite(spec.id) ? "Favorited" : "Favorite") {
-                    model.toggleFavorite(spec.id)
+    // MARK: Header
+
+    private var header: some View {
+        HStack(alignment: .top, spacing: 12) {
+            ToolIconView(slug: spec.id, category: spec.category, size: 56)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(spec.description)
+                    .font(.subheadline)
+                    .foregroundStyle(TKTheme.mutedForeground)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) {
+                    LocalBadge()
+                    Text(model.categoryLabel(spec.category))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(TKCategory.style(spec.category).accent)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 5)
+                        .background(TKCategory.style(spec.category).tint)
+                        .clipShape(Capsule())
                 }
-                .accessibilityIdentifier("tool.favorite")
             }
-            if !EngineRegistry.isSupported(slug: spec.id) {
-                Label("Native engine pending. This tool is listed so its status stays honest.", systemImage: "wrench")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
+            Spacer(minLength: 0)
         }
     }
+
+    private func unsupportedCard(_ reason: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "wrench.and.screwdriver.fill")
+                .foregroundStyle(TKTheme.warning)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Not available in this build")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(TKTheme.warningInk)
+                Text(reason)
+                    .font(.caption)
+                    .foregroundStyle(TKTheme.foreground)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .background(TKTheme.warningSoft)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityIdentifier("tool.unsupported")
+    }
+
+    // MARK: Input
 
     @ViewBuilder
-    private var inputSection: some View {
-        Text("Input").font(.headline)
-        switch spec.input {
-        case .text:
-            TextEditor(text: inputBinding)
-                .font(.system(.body, design: .monospaced))
-                .autocorrectionDisabled()
-                .focused($editingInput)
-                .accessibilityLabel("Input text")
-                .accessibilityIdentifier("inputText")
-                .frame(minHeight: 120)
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(.secondary.opacity(0.4)))
-            HStack {
-                Button("Open Text File…") { importing = true }.disabled(busy)
-                Spacer()
-                Text("\(input.utf8.count) bytes").font(.caption).foregroundStyle(.secondary)
+    private var inputCard: some View {
+        SectionCard(title: "Input") {
+            switch spec.input {
+            case .text:
+                textInput
+            case .file, .files:
+                fileInput
+            case .folder:
+                folderInput
+            case .camera:
+                cameraInput
+            case .microphone:
+                microphoneInput
+            case .screen:
+                screenInput
+            case .none:
+                Label("No input needed. Run the tool to produce a result.", systemImage: "sparkles")
+                    .font(.subheadline)
+                    .foregroundStyle(TKTheme.mutedForeground)
             }
-        case .file, .files:
-            VStack(alignment: .leading, spacing: 8) {
-                ForEach(Array(importedFiles.enumerated()), id: \.offset) { idx, f in
-                    HStack {
-                        Image(systemName: "doc").foregroundStyle(.secondary)
-                        Text(f.name).lineLimit(1)
-                        Spacer()
-                        Text(byteText(f.data.count)).font(.caption).foregroundStyle(.secondary)
-                        Button("Remove") { removeFile(at: idx) }
+        }
+    }
+
+    private var textInput: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack(alignment: .topLeading) {
+                TextEditor(text: inputBinding)
+                    .font(.system(.body, design: .monospaced))
+                    .autocorrectionDisabled()
+                    .focused($editingInput)
+                    .scrollContentBackground(.hidden)
+                    .padding(8)
+                    .frame(minHeight: 140)
+                    .background(TKTheme.muted)
+                    .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous)
+                            .stroke(TKTheme.fieldLine.opacity(0.55), lineWidth: 0.75)
+                    )
+                    .accessibilityLabel("Input text")
+                    .accessibilityIdentifier("inputText")
+                if input.isEmpty {
+                    Text(spec.hint ?? "Type or paste your text")
+                        .font(.system(.body, design: .monospaced))
+                        .foregroundStyle(TKTheme.mutedForeground.opacity(0.7))
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 16)
+                        .allowsHitTesting(false)
+                }
+            }
+
+            HStack(spacing: 10) {
+                Text("\(input.count) characters · \(TKFormat.bytes(input.utf8.count))")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(TKTheme.mutedForeground)
+                Spacer()
+                Button {
+                    importing = true
+                } label: {
+                    Label("Open Text File", systemImage: "doc.text")
+                        .font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.borderless)
+                .disabled(busy)
+            }
+        }
+    }
+
+    private var fileInput: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            importedFileList
+            HStack(spacing: 10) {
+                Button {
+                    importing = true
+                } label: {
+                    Label(spec.input == .files ? "Add Files" : "Choose File", systemImage: "plus")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                .accessibilityIdentifier("input.file")
+
+                if spec.id == "qr-scanner" {
+                    Button {
+                        captureKind = .qr
+                    } label: {
+                        Label("Scan with Camera", systemImage: "qrcode.viewfinder")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 10)
+                            .background(TKTheme.secondary)
+                            .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(busy)
+                }
+                Spacer(minLength: 0)
+            }
+            if importedFiles.isEmpty {
+                Text(emptyFileHint)
+                    .font(.caption)
+                    .foregroundStyle(TKTheme.mutedForeground)
+            }
+        }
+    }
+
+    private var folderInput: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if !importedFiles.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(importedFiles.prefix(12), id: \.name) { file in
+                        HStack(spacing: 8) {
+                            Image(systemName: TKFileGlyph.symbol(for: file.name))
+                                .foregroundStyle(TKTheme.accentInk)
+                                .frame(width: 20)
+                            Text(file.name)
+                                .font(.subheadline)
+                                .lineLimit(1)
+                            Spacer(minLength: 4)
+                            Text(TKFormat.bytes(file.data.count))
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(TKTheme.mutedForeground)
+                        }
+                    }
+                    if importedFiles.count > 12 {
+                        Text("and \(importedFiles.count - 12) more")
+                            .font(.caption)
+                            .foregroundStyle(TKTheme.mutedForeground)
                     }
                 }
-                Button(spec.input == .files ? "Add Files…" : "Choose File…") { importing = true }
-                    .disabled(busy)
-                    .accessibilityIdentifier("input.file")
-                if importedFiles.isEmpty {
-                    Text("No file selected. Files stay on this device.").font(.subheadline).foregroundStyle(.secondary)
-                }
             }
-        case .folder:
-            VStack(alignment: .leading, spacing: 8) {
-                ForEach(importedFiles.prefix(20), id: \.name) { f in
-                    Label(f.name, systemImage: "doc").font(.subheadline).lineLimit(1)
+            HStack(spacing: 10) {
+                Button {
+                    importing = true
+                } label: {
+                    Label("Choose Folder", systemImage: "folder")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
                 }
-                if importedFiles.count > 20 {
-                    Text("…and \(importedFiles.count - 20) more").font(.caption).foregroundStyle(.secondary)
-                }
-                Button("Choose Folder…") { importing = true }.disabled(busy)
-                if importedFiles.isEmpty {
-                    Text("No folder selected. Scanning happens only in the folder you pick.").font(.subheadline).foregroundStyle(.secondary)
-                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                Spacer(minLength: 0)
             }
-        case .camera:
-            Label("Camera opens on tap in the capture surface. Permission is asked only when you start.", systemImage: "camera")
-                .font(.subheadline).foregroundStyle(.secondary)
-            Button("Choose Photo File…") { importing = true }.disabled(busy)
-        case .microphone:
-            Label("Microphone recording starts only on tap. Denied permission shows how to allow it.", systemImage: "mic")
-                .font(.subheadline).foregroundStyle(.secondary)
-            Button("Choose Audio File…") { importing = true }.disabled(busy)
-        case .screen:
-            Label("Screen recording shows a visible stop control. This app records its own screen only.", systemImage: "record.circle")
-                .font(.subheadline).foregroundStyle(.secondary)
-            Button("Choose Video File…") { importing = true }.disabled(busy)
-        case .none:
-            Text("No input needed. Run the tool to produce a result.").font(.subheadline).foregroundStyle(.secondary)
+            Text(importedFiles.isEmpty ? "Scanning happens only in the folder you pick, up to 1,000 files or 1 GB." : "\(importedFiles.count) files ready")
+                .font(.caption)
+                .foregroundStyle(TKTheme.mutedForeground)
         }
     }
 
-    @State private var importedFiles: [NamedBytes] = []
+    private var cameraInput: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            importedFileList
+            HStack(spacing: 10) {
+                Button {
+                    captureKind = cameraKind
+                } label: {
+                    Label(cameraKind == .video ? "Record Video" : "Take Photo", systemImage: cameraKind == .video ? "video.fill" : "camera.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+
+                Button {
+                    importing = true
+                } label: {
+                    Label("Choose File", systemImage: "doc")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                Spacer(minLength: 0)
+            }
+            Text(importedFiles.isEmpty ? "The camera opens only when you tap. Permission is asked at that moment." : "Captured. Run the tool to process it.")
+                .font(.caption)
+                .foregroundStyle(TKTheme.mutedForeground)
+        }
+    }
+
+    private var microphoneInput: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            importedFileList
+            HStack(spacing: 10) {
+                Button {
+                    captureKind = .voice
+                } label: {
+                    Label("Record Voice Memo", systemImage: "mic.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+
+                Button {
+                    importing = true
+                } label: {
+                    Label("Choose Audio File", systemImage: "waveform")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                Spacer(minLength: 0)
+            }
+            Text(importedFiles.isEmpty ? "Recording starts only when you tap. Denied permission shows how to allow it." : "Recording ready. Run the tool to process it.")
+                .font(.caption)
+                .foregroundStyle(TKTheme.mutedForeground)
+        }
+    }
+
+    private var screenInput: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            importedFileList
+            HStack(spacing: 10) {
+                Button {
+                    captureKind = .screen
+                } label: {
+                    Label("Record Screen", systemImage: "record.circle")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+
+                Button {
+                    importing = true
+                } label: {
+                    Label("Choose Video File", systemImage: "film")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                Spacer(minLength: 0)
+            }
+            Text(importedFiles.isEmpty ? "Recording stops when you leave ToolKit. Only this app's screen is captured." : "Recording ready. Run the tool to process it.")
+                .font(.caption)
+                .foregroundStyle(TKTheme.mutedForeground)
+        }
+    }
 
     @ViewBuilder
-    private var optionsSection: some View {
-        let opts = spec.options ?? []
-        if !opts.isEmpty {
-            Text("Options").font(.headline)
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(opts) { opt in
-                    if isShown(opt) {
-                        OptionField(opt: opt, value: binding(for: opt.key)) { v in
-                            optionValues[opt.key] = v
+    private var importedFileList: some View {
+        if !importedFiles.isEmpty {
+            VStack(spacing: 8) {
+                ForEach(Array(importedFiles.enumerated()), id: \.offset) { index, file in
+                    HStack(spacing: 10) {
+                        if let image = TKPlatformImage(data: file.data),
+                           ["png", "jpg", "jpeg", "webp", "heic", "gif"].contains((file.name as NSString).pathExtension.lowercased()) {
+                            Image(tkImage: image)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 38, height: 38)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        } else {
+                            Image(systemName: TKFileGlyph.symbol(for: file.name))
+                                .font(.body)
+                                .foregroundStyle(TKTheme.accentInk)
+                                .frame(width: 38, height: 38)
+                                .background(TKTheme.secondary)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        }
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(file.name)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(TKTheme.foreground)
+                                .lineLimit(1)
+                            Text(TKFormat.bytes(file.data.count))
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(TKTheme.mutedForeground)
+                        }
+                        Spacer(minLength: 4)
+                        Button {
+                            removeFile(at: index)
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(TKTheme.mutedForeground)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(busy)
+                        .accessibilityLabel("Remove \(file.name)")
+                    }
+                }
+            }
+        }
+    }
+
+    private var emptyFileHint: String {
+        switch spec.input {
+        case .files: return "Add one or more files. They stay on this device."
+        case .camera: return "No capture yet. Take a photo or choose a file."
+        case .microphone: return "No recording yet. Record a memo or choose an audio file."
+        case .screen: return "No recording yet. Record the screen or choose a video file."
+        default: return "No file selected. Files stay on this device."
+        }
+    }
+
+    private var cameraKind: CaptureKind {
+        if spec.preview == .video || spec.exports.contains("mp4") || spec.exports.contains("mov") || spec.exports.contains("webm") {
+            return .video
+        }
+        return .photo
+    }
+
+    // MARK: Options
+
+    @ViewBuilder
+    private var optionsCard: some View {
+        let visible = (spec.options ?? []).filter(isShown)
+        if !visible.isEmpty || spec.id == "video-converter" {
+            SectionCard(title: "Options") {
+                VStack(alignment: .leading, spacing: 14) {
+                    if spec.id == "video-converter" {
+                        videoFormatPicker
+                    }
+                    ForEach(visible) { opt in
+                        OptionField(opt: opt, values: $optionValues, unavailableValues: unavailableChoices(for: opt)) {
                             invalidateResult()
                         }
                     }
-                }
-            }
-        }
-    }
-
-    private func isShown(_ opt: OptionSpec) -> Bool {
-        guard let sw = opt.showWhen else { return true }
-        let current = optionValues[sw.key]?.stringValue ?? ""
-        return current == sw.equals.stringValue
-    }
-
-    private func binding(for key: String) -> OptionValue? {
-        optionValues[key]
-    }
-
-    private var actionBar: some View {
-        HStack(spacing: 12) {
-            Button("Run", action: run)
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.return, modifiers: .command)
-                .disabled(busy)
-                .accessibilityIdentifier("runTool")
-            if busy {
-                Button("Cancel") { cancelRun() }
-                ProgressView(value: progress)
-            }
-            Button("Reset") { resetAll() }.disabled(busy)
-        }
-    }
-
-    @ViewBuilder
-    private func statusSection() -> some View {
-        if let errorText {
-            Label(errorText, systemImage: "exclamationmark.circle")
-                .foregroundStyle(.primary)
-                .accessibilityIdentifier("tool.error")
-        }
-        if busy {
-            Text("Working on this device…").font(.subheadline).foregroundStyle(.secondary)
-        }
-    }
-
-    @ViewBuilder
-    private func resultSection(_ out: ToolOutput) -> some View {
-        Text("Result").font(.headline)
-        previewView(out)
-        if !out.metadata.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(Array(out.metadata.keys.sorted().prefix(8)), id: \.self) { k in
-                    HStack(alignment: .top) {
-                        Text(k).font(.caption).foregroundStyle(.secondary)
-                        Spacer()
-                        Text(metadataText(out.metadata[k])).font(.caption.monospaced()).multilineTextAlignment(.trailing)
+                    if spec.id == "image-optimizer" || spec.id == "batch-images" {
+                        Text("WebP encoding is not available on this device, so PNG is selected.")
+                            .font(.caption)
+                            .foregroundStyle(TKTheme.mutedForeground)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
-            .accessibilityIdentifier("tool.metadata")
         }
-        if let notice = out.notice {
-            Text(notice).font(.subheadline).foregroundStyle(.secondary)
-        }
-        ViewThatFits(in: .horizontal) {
-            HStack { resultActions(out) }
-            VStack(alignment: .leading) { resultActions(out) }
-        }
-        if copied { Label("Copied", systemImage: "checkmark") }
     }
 
-    @ViewBuilder
-    private func previewView(_ out: ToolOutput) -> some View {
-        switch spec.preview {
-        case .image:
-            if let data = out.preview?.data ?? out.files.first?.data {
-                PlatformImageView(data: data)
-                    .accessibilityIdentifier("preview.image")
-            } else {
-                Text("Result image is in the output file.").foregroundStyle(.secondary)
+    private var videoFormatPicker: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Output format")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(TKTheme.foreground)
+            Picker(
+                "Output format",
+                selection: Binding(
+                    get: { optionValues["format"]?.stringValue ?? "mp4" },
+                    set: {
+                        optionValues["format"] = .string($0)
+                        invalidateResult()
+                    }
+                )
+            ) {
+                Text("MP4").tag("mp4")
+                Text("MOV").tag("mov")
             }
-        case .pdf:
-            if let data = out.preview?.data ?? out.files.first?.data, let doc = PDFDocument(data: data) {
-                PDFPreviewView(data: data)
-                    .frame(minHeight: 320)
-                    .accessibilityIdentifier("preview.pdf")
-                Text("\(doc.pageCount) pages").font(.caption).foregroundStyle(.secondary)
-            } else {
-                Text(out.text ?? "PDF result is in the output file.").foregroundStyle(.secondary)
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .tint(TKTheme.accentInk)
+            Text("WebM is not available on this device. MP4 plays everywhere.")
+                .font(.caption)
+                .foregroundStyle(TKTheme.mutedForeground)
+        }
+    }
+
+    private func unavailableChoices(for opt: OptionSpec) -> Set<String> {
+        guard opt.options?.contains(where: { $0.value == "webp" }) == true else { return [] }
+        return ["webp"]
+    }
+
+    private var defaultOptionValues: [String: OptionValue] {
+        var values = spec.optionBag().values
+        if spec.id == "image-optimizer" || spec.id == "batch-images",
+           values["format"]?.stringValue?.lowercased() == "webp" {
+            values["format"] = .string("png")
+        }
+        if spec.id == "video-converter", values["format"] == nil {
+            values["format"] = .string("mp4")
+        }
+        return values
+    }
+
+    private func isShown(_ opt: OptionSpec) -> Bool {
+        guard let condition = opt.showWhen else { return true }
+        let current = optionValues[condition.key]?.stringValue
+            ?? (spec.options ?? []).first { $0.key == condition.key }?.default?.stringValue
+            ?? ""
+        return current == condition.equals.stringValue
+    }
+
+    // MARK: Result
+
+    private func resultCard(_ out: ToolOutput) -> some View {
+        SectionCard(title: "Result") {
+            VStack(alignment: .leading, spacing: 14) {
+                ResultPreview(spec: spec, output: out)
+
+                if let notice = out.notice {
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "info.circle")
+                            .foregroundStyle(TKTheme.accentInk)
+                        Text(notice)
+                            .font(.caption)
+                            .foregroundStyle(TKTheme.mutedForeground)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
+                if !out.files.isEmpty {
+                    VStack(spacing: 8) {
+                        ForEach(Array(out.files.enumerated()), id: \.offset) { index, file in
+                            ResultFileRow(
+                                file: file,
+                                url: shareURLs.indices.contains(index) ? shareURLs[index] : nil,
+                                onSave: {
+                                    saveTarget = .file(index)
+                                    exporting = true
+                                }
+                            )
+                        }
+                    }
+                }
+
+                if !out.metadata.isEmpty {
+                    metadataView(out)
+                }
+
+                actions(out)
             }
-        case .audio:
-            Label(out.files.first?.name ?? "Audio result ready to save or share.", systemImage: "waveform")
-                .accessibilityIdentifier("preview.audio")
-        case .video:
-            Label(out.files.first?.name ?? "Video result ready to save or share.", systemImage: "film")
-                .accessibilityIdentifier("preview.video")
-        case .none:
-            Label("Complete. Use Copy, Share, or Save.", systemImage: "checkmark.circle")
-                .accessibilityIdentifier("preview.none")
-        default:
-            let bodyText = out.text ?? out.preview?.text ?? out.preview?.html ?? ""
-            if bodyText.isEmpty, !out.files.isEmpty {
-                Text("Output file ready: \(out.files.map(\.name).joined(separator: ", "))")
-                    .foregroundStyle(.secondary)
-            } else {
-                Text(verbatim: bodyText.isEmpty ? "(Empty result)" : bodyText)
-                    .font(.system(.body, design: .monospaced))
-                    .textSelection(.enabled)
-                    .accessibilityIdentifier(spec.preview == .table ? "preview.table" : (spec.preview == .diff ? "preview.diff" : "toolResult"))
-                if spec.preview == .html {
-                    Text("Preview shows text only. Styles and scripts are not applied.").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func metadataView(_ out: ToolOutput) -> some View {
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(Array(out.metadata.keys.sorted().prefix(14)), id: \.self) { key in
+                    HStack(alignment: .top, spacing: 12) {
+                        Text(key)
+                            .font(.caption)
+                            .foregroundStyle(TKTheme.mutedForeground)
+                        Spacer(minLength: 8)
+                        Text(metadataText(out.metadata[key]))
+                            .font(.system(.caption, design: .monospaced))
+                            .foregroundStyle(TKTheme.foreground)
+                            .multilineTextAlignment(.trailing)
+                    }
                 }
             }
+            .padding(.top, 8)
+            .accessibilityIdentifier("tool.metadata")
+        } label: {
+            Text("Details")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(TKTheme.foreground)
+        }
+        .tint(TKTheme.mutedForeground)
+    }
+
+    private func actions(_ out: ToolOutput) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                if let text = out.text, !text.isEmpty {
+                    Button {
+                        copyText(text)
+                    } label: {
+                        Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(TKTheme.secondary)
+                            .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("tool.copy")
+                }
+
+                if !shareURLs.isEmpty {
+                    ShareLink(items: shareURLs) {
+                        Label(shareURLs.count > 1 ? "Share All" : "Share", systemImage: "square.and.arrow.up")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(TKTheme.secondary)
+                            .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                if out.text != nil || !out.files.isEmpty {
+                    Button {
+                        saveTarget = out.files.isEmpty ? .text : .file(0)
+                        exporting = true
+                    } label: {
+                        Label("Save", systemImage: "arrow.down.circle")
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(TKTheme.secondary)
+                            .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+                Spacer(minLength: 0)
+            }
+            if copied {
+                Label("Copied to the clipboard", systemImage: "checkmark.circle.fill")
+                    .font(.caption)
+                    .foregroundStyle(TKTheme.success)
+                    .transition(.opacity)
+            }
         }
     }
 
-    @ViewBuilder
-    private func resultActions(_ out: ToolOutput) -> some View {
-        if let t = out.text, !t.isEmpty {
-            Button("Copy") { copyText(t) }
-        }
-        if let shareURL {
-            ShareLink(item: shareURL) { Text("Share") }
-        }
-        if out.text != nil || !out.files.isEmpty {
-            Button("Save…") { exporting = true }
+    private func metadataText(_ value: MetadataValue?) -> String {
+        switch value {
+        case .string(let text): return text
+        case .number(let number):
+            return number.truncatingRemainder(dividingBy: 1) == 0 ? String(Int64(number)) : String(number)
+        case .bool(let flag): return flag ? "true" : "false"
+        case nil: return ""
         }
     }
 
-    // MARK: - Export helpers
+    // MARK: Sticky action bar
 
-    private var exportDocument: BytesDocument {
-        if let f = output?.files.first {
-            return BytesDocument(data: f.data)
+    private var actionBar: some View {
+        VStack(spacing: 10) {
+            if busy {
+                ProgressStrip(value: progress, label: progressLabel)
+            }
+            HStack(spacing: 10) {
+                if busy {
+                    Button {
+                        cancelRun()
+                    } label: {
+                        Label("Cancel", systemImage: "xmark")
+                            .font(.headline)
+                            .foregroundStyle(TKTheme.foreground)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(TKTheme.secondary)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("cancelTool")
+                } else {
+                    TKPrimaryButton("Run", systemImage: "play.fill", action: run)
+                        .disabled(unsupportedReason != nil)
+                        .accessibilityIdentifier("runTool")
+                }
+
+                Button {
+                    reset()
+                } label: {
+                    Image(systemName: "arrow.counterclockwise")
+                        .font(.headline)
+                        .foregroundStyle(TKTheme.foreground)
+                        .frame(width: 50, height: 50)
+                        .background(TKTheme.secondary)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                .accessibilityLabel("Reset input and options")
+                .accessibilityIdentifier("resetTool")
+            }
         }
-        return BytesDocument(data: Data((output?.text ?? "").utf8))
-    }
-
-    private var exportType: UTType {
-        if let name = output?.files.first?.name, let t = UTType(filenameExtension: (name as NSString).pathExtension) {
-            return t
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .background(.bar)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(TKTheme.border)
+                .frame(height: 0.5)
         }
-        if let first = spec.exports.first, let t = UTType(filenameExtension: first) { return t }
-        return .plainText
     }
 
-    private var exportName: String {
-        output?.files.first?.name ?? "\(spec.id)-result.txt"
-    }
+    // MARK: Actions
 
-    // MARK: - Actions
+    private func applyCapture(_ result: CaptureResult) {
+        if !result.files.isEmpty { importedFiles = result.files }
+        if let text = result.text, !text.isEmpty { input = text }
+        invalidateResult()
+        pendingAutoRun = true
+    }
 
     private func invalidateResult() {
         output = nil
         errorText = nil
         copied = false
-        shareURL = nil
         progress = 0
+        progressLabel = nil
+        shareURLs = []
     }
 
-    private func resetAll() {
+    private func reset() {
         input = ""
         importedFiles = []
-        optionValues = spec.optionBag().values
+        optionValues = defaultOptionValues
         invalidateResult()
+        TKHaptic.tap()
     }
 
     private func cancelRun() {
+        cancellation?.cancel()
         runTask?.cancel()
+        runTask = nil
+        cancellation = nil
         busy = false
+        progress = 0
+        progressLabel = nil
         errorText = "Cancelled."
     }
 
     private func run() {
+        guard !busy, unsupportedReason == nil else { return }
         editingInput = false
+
         if spec.input == .text, input.utf8.count > 10 * 1024 * 1024 {
             errorText = "Choose text no larger than 10 MiB."
             return
         }
+
         errorText = nil
         output = nil
         copied = false
+        shareURLs = []
         busy = true
         progress = 0
+        progressLabel = nil
+
         let specCopy = spec
-        let textCopy = spec.input == .text ? input : (input.isEmpty ? nil : input)
+        let textCopy: String? = spec.input == .text ? input : (input.isEmpty ? nil : input)
         let filesCopy = importedFiles
-        let opts = OptionBag(values: optionValues)
-        let sink = CallbackProgressSink { frac, _ in
-            Task { @MainActor in progress = frac }
+        let valuesCopy = optionValues
+        let flag = CancellationFlag()
+        cancellation = flag
+
+        let sink = CallbackProgressSink(isCancelled: { flag.isCancelled }) { fraction, label in
+            Task { @MainActor in
+                progress = fraction
+                progressLabel = label
+            }
         }
-        runTask = Task {
+
+        runTask = Task { @MainActor in
             do {
-                let out = try await Task.detached(priority: .userInitiated) {
-                    try await EngineRegistry.run(spec: specCopy, text: textCopy, files: filesCopy, userValues: opts.values, progress: sink)
+                let result = try await Task.detached(priority: .userInitiated) {
+                    try await EngineRegistry.run(
+                        spec: specCopy,
+                        text: textCopy,
+                        files: filesCopy,
+                        userValues: valuesCopy,
+                        progress: sink
+                    )
                 }.value
-                guard !Task.isCancelled else { return }
+                guard !flag.isCancelled else { return }
                 busy = false
-                output = out
-                prepareShare(out)
-                model.recordRecent(spec.id)
-            } catch let e as EngineError {
-                guard !Task.isCancelled else { return }
+                output = result
+                prepareShare(result)
+                model.recordRecent(specCopy.id)
+                TKHaptic.success()
+            } catch let engineError as EngineError {
+                guard !flag.isCancelled, engineError != .cancelled else { return }
                 busy = false
-                errorText = e.errorDescription ?? "The tool could not finish."
+                errorText = engineError.errorDescription ?? "The tool could not finish."
+                TKHaptic.error()
             } catch {
-                guard !Task.isCancelled else { return }
+                guard !flag.isCancelled else { return }
                 busy = false
                 errorText = error.localizedDescription
+                TKHaptic.error()
             }
+            cancellation = nil
+            runTask = nil
         }
     }
 
     private func prepareShare(_ out: ToolOutput) {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ToolKitShare", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        if let f = out.files.first {
-            let url = dir.appendingPathComponent(f.name)
-            try? f.data.write(to: url)
-            shareURL = url
-        } else if let t = out.text {
-            let url = dir.appendingPathComponent("\(spec.id)-result.txt")
-            try? Data(t.utf8).write(to: url)
-            shareURL = url
+        var urls: [URL] = []
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ToolKitShare/\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+
+        if !out.files.isEmpty {
+            for file in out.files {
+                let url = directory.appendingPathComponent(file.name)
+                if (try? file.data.write(to: url)) != nil {
+                    urls.append(url)
+                }
+            }
+        } else if let text = out.text, !text.isEmpty {
+            let url = directory.appendingPathComponent("\(spec.id)-result.txt")
+            if (try? Data(text.utf8).write(to: url)) != nil {
+                urls.append(url)
+            }
+        }
+        shareURLs = urls
+    }
+
+    private func copyText(_ text: String) {
+        if TKClipboard.copy(text) {
+            withAnimation(.easeOut(duration: 0.15)) { copied = true }
+            Task {
+                try? await Task.sleep(nanoseconds: 1_600_000_000)
+                withAnimation(.easeOut(duration: 0.2)) { copied = false }
+            }
         }
     }
 
-    private func copyText(_ t: String) {
-        #if os(macOS)
-        let board = NSPasteboard.general
-        board.clearContents()
-        copied = board.setString(t, forType: .string)
-        #else
-        UIPasteboard.general.string = t
-        copied = true
-        #endif
-    }
-
-    private func removeFile(at idx: Int) {
-        guard importedFiles.indices.contains(idx) else { return }
-        importedFiles.remove(at: idx)
+    private func removeFile(at index: Int) {
+        guard importedFiles.indices.contains(index) else { return }
+        importedFiles.remove(at: index)
         invalidateResult()
     }
+
+    // MARK: Import
 
     private var allowedTypes: [UTType] {
         if spec.input == .folder { return [.folder] }
         var types: [UTType] = []
-        for a in spec.accepts ?? [] {
-            switch a {
+        for value in spec.accepts ?? [] {
+            switch value {
             case "image/*": types.append(.image)
             case "application/pdf": types.append(.pdf)
             case "audio/*": types.append(.audio)
             case "video/*": types.append(.movie)
             case "*/*": types.append(.data)
             default:
-                if let t = UTType(filenameExtension: a.trimmingCharacters(in: CharacterSet(charactersIn: "."))) {
-                    types.append(t)
+                if let type = UTType(filenameExtension: value.trimmingCharacters(in: CharacterSet(charactersIn: "."))) {
+                    types.append(type)
                 }
             }
         }
@@ -433,40 +955,51 @@ struct ToolScreen: View {
 
     private func handleImport(_ result: Result<[URL], Error>) {
         switch result {
-        case .failure(let e):
-            if !isCancellation(e) { errorText = e.localizedDescription }
+        case .failure(let error):
+            if !isCancellation(error) { errorText = error.localizedDescription }
         case .success(let urls):
-            if urls.isEmpty { return }
+            guard !urls.isEmpty else { return }
             let isFolder = spec.input == .folder
             Task {
                 let bytes = await Task.detached(priority: .userInitiated) { () -> [NamedBytes] in
-                    var out: [NamedBytes] = []
+                    var collected: [NamedBytes] = []
+                    var total = 0
+                    let limit = 1024 * 1024 * 1024
+                    let perFile = 500 * 1024 * 1024
+
                     if isFolder {
                         for base in urls {
                             let granted = base.startAccessingSecurityScopedResource()
                             defer { if granted { base.stopAccessingSecurityScopedResource() } }
-                            if let en = FileManager.default.enumerator(at: base, includingPropertiesForKeys: [.isRegularFileKey]) {
-                                for case let u as URL in en {
-                                    guard out.count < 1000 else { break }
-                                    guard (try? u.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
-                                    if let d = try? Data(contentsOf: u), d.count <= 250 * 1024 * 1024 {
-                                        out.append(NamedBytes(name: u.lastPathComponent, data: d))
-                                    }
-                                }
+                            guard let enumerator = FileManager.default.enumerator(
+                                at: base,
+                                includingPropertiesForKeys: [.isRegularFileKey]
+                            ) else { continue }
+                            for case let fileURL as URL in enumerator {
+                                guard collected.count < 1000, total < limit else { break }
+                                guard (try? fileURL.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
+                                guard let data = try? Data(contentsOf: fileURL), data.count <= perFile else { continue }
+                                total += data.count
+                                collected.append(NamedBytes(name: fileURL.lastPathComponent, data: data))
                             }
                         }
                     } else {
-                        for u in urls {
-                            let granted = u.startAccessingSecurityScopedResource()
-                            defer { if granted { u.stopAccessingSecurityScopedResource() } }
-                            if let d = try? Data(contentsOf: u) {
-                                out.append(NamedBytes(name: u.lastPathComponent, data: d, typeIdentifier: (try? u.resourceValues(forKeys: [.contentTypeKey]))?.contentType?.identifier))
-                            }
+                        for url in urls {
+                            let granted = url.startAccessingSecurityScopedResource()
+                            defer { if granted { url.stopAccessingSecurityScopedResource() } }
+                            guard let data = try? Data(contentsOf: url), data.count <= perFile else { continue }
+                            let type = (try? url.resourceValues(forKeys: [.contentTypeKey]))?.contentType?.identifier
+                            collected.append(NamedBytes(name: url.lastPathComponent, data: data, typeIdentifier: type))
                         }
                     }
-                    return out
+                    return collected
                 }.value
-                if spec.input == .folder || spec.input == .files {
+
+                if bytes.isEmpty {
+                    errorText = "That file could not be read. Files over 500 MB are not imported."
+                    return
+                }
+                if isFolder || spec.input == .files {
                     importedFiles.append(contentsOf: bytes)
                 } else {
                     importedFiles = Array(bytes.prefix(1))
@@ -477,183 +1010,118 @@ struct ToolScreen: View {
     }
 
     private func isCancellation(_ error: Error) -> Bool {
-        let e = error as NSError
-        return e.domain == NSCocoaErrorDomain && e.code == NSUserCancelledError
+        let nsError = error as NSError
+        return nsError.domain == NSCocoaErrorDomain && nsError.code == NSUserCancelledError
     }
 
-    private func byteText(_ n: Int) -> String {
-        ByteCountFormatter.string(fromByteCount: Int64(n), countStyle: .file)
-    }
+    // MARK: Export
 
-    private func metadataText(_ v: MetadataValue?) -> String {
-        switch v {
-        case .string(let s): return s
-        case .number(let d): return d.truncatingRemainder(dividingBy: 1) == 0 ? String(Int64(d)) : String(d)
-        case .bool(let b): return b ? "true" : "false"
-        case nil: return ""
+    private var exportDocument: BytesDocument {
+        switch saveTarget {
+        case .file(let index):
+            if let files = output?.files, files.indices.contains(index) {
+                return BytesDocument(data: files[index].data)
+            }
+            return BytesDocument(data: Data())
+        case .text:
+            return BytesDocument(data: Data((output?.text ?? "").utf8))
         }
+    }
+
+    private var exportType: UTType {
+        if case .file(let index) = saveTarget,
+           let files = output?.files,
+           files.indices.contains(index) {
+            let name = files[index].name
+            if let type = UTType(filenameExtension: (name as NSString).pathExtension) { return type }
+        }
+        if let first = spec.exports.first, let type = UTType(filenameExtension: first) { return type }
+        return .plainText
+    }
+
+    private var exportName: String {
+        if case .file(let index) = saveTarget,
+           let files = output?.files,
+           files.indices.contains(index) {
+            return files[index].name
+        }
+        return "\(spec.id)-result.txt"
     }
 }
 
-private struct OptionField: View {
-    let opt: OptionSpec
-    let value: OptionValue?
-    let onChange: (OptionValue) -> Void
-    @State private var text: String = ""
-    @State private var flag: Bool = false
-    @State private var number: Double = 0
-    @State private var chosen: String = ""
+// MARK: - Result file row
+
+struct ResultFileRow: View {
+    let file: NamedBytes
+    let url: URL?
+    let onSave: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(opt.label).font(.subheadline)
-            field
-                .accessibilityIdentifier("option." + opt.key)
-                .accessibilityLabel(opt.label)
-            if let help = opt.help, !help.isEmpty {
-                Text(help).font(.caption).foregroundStyle(.secondary)
+        HStack(spacing: 10) {
+            Image(systemName: TKFileGlyph.symbol(for: file.name))
+                .font(.body)
+                .foregroundStyle(TKTheme.accentInk)
+                .frame(width: 36, height: 36)
+                .background(TKTheme.secondary)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(file.name)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(TKTheme.foreground)
+                    .lineLimit(1)
+                Text(TKFormat.bytes(file.data.count))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(TKTheme.mutedForeground)
             }
-        }
-        .onAppear { seed() }
-    }
 
-    private func seed() {
-        text = value?.stringValue ?? opt.placeholder ?? ""
-        flag = value?.boolValue ?? false
-        number = value?.doubleValue ?? opt.min ?? 0
-        chosen = value?.stringValue ?? opt.default?.stringValue ?? ""
-    }
+            Spacer(minLength: 4)
 
-    @ViewBuilder
-    private var field: some View {
-        switch opt.type {
-        case "boolean":
-            Toggle(opt.label, isOn: Binding(get: { flag }, set: { flag = $0; onChange(.bool($0)) }))
-        case "select":
-            let choices = opt.options ?? []
-            if choices.count <= 5 {
-                Picker(opt.label, selection: Binding(get: { chosen }, set: { chosen = $0; onChange(.string($0)) })) {
-                    ForEach(choices, id: \.value) { c in Text(c.label).tag(c.value) }
+            if let url {
+                ShareLink(item: url) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(TKTheme.accentInk)
+                        .frame(width: 32, height: 32)
+                        .background(TKTheme.secondary)
+                        .clipShape(Circle())
                 }
-                .pickerStyle(.segmented)
-            } else {
-                Picker(opt.label, selection: Binding(get: { chosen }, set: { chosen = $0; onChange(.string($0)) })) {
-                    ForEach(choices, id: \.value) { c in Text(c.label).tag(c.value) }
-                }
-                .pickerStyle(.menu)
+                .buttonStyle(.plain)
+                .accessibilityLabel("Share \(file.name)")
             }
-        case "range":
-            HStack {
-                Slider(value: Binding(get: { number }, set: { number = $0; onChange(.number($0)) }), in: (opt.min ?? 0)...(opt.max ?? 100))
-                TextField(opt.label, value: Binding(get: { number }, set: { number = $0; onChange(.number($0)) }), format: .number)
-                    .frame(width: 80).autocorrectionDisabled()
+
+            Button(action: onSave) {
+                Image(systemName: "arrow.down.circle")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(TKTheme.accentInk)
+                    .frame(width: 32, height: 32)
+                    .background(TKTheme.secondary)
+                    .clipShape(Circle())
             }
-        case "number":
-            TextField(opt.placeholder ?? opt.label, value: Binding(get: { number }, set: { number = $0; onChange(.number($0)) }), format: .number)
-                .autocorrectionDisabled()
-                #if os(iOS)
-                .keyboardType(.decimalPad)
-                #endif
-        case "color":
-            HStack {
-                ColorPicker(opt.label, selection: Binding(get: { Color(hex: text) ?? .primary }, set: { text = $0.hexString; onChange(.string($0.hexString)) }), supportsOpacity: false)
-                TextField("#000000", text: Binding(get: { text }, set: { text = $0; onChange(.string($0)) }))
-                    .autocorrectionDisabled()
-            }
-            .labelsHidden()
-        case "password":
-            SecureField(opt.placeholder ?? opt.label, text: Binding(get: { text }, set: { text = $0; onChange(.string($0)) }))
-                .autocorrectionDisabled()
-        case "textarea":
-            TextEditor(text: Binding(get: { text }, set: { text = $0; onChange(.string($0)) }))
-                .frame(minHeight: 72)
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(.secondary.opacity(0.4)))
-        default:
-            TextField(opt.placeholder ?? opt.label, text: Binding(get: { text }, set: { text = $0; onChange(.string($0)) }))
-                .autocorrectionDisabled()
+            .buttonStyle(.plain)
+            .accessibilityLabel("Save \(file.name)")
         }
+        .padding(8)
+        .background(TKTheme.secondary.opacity(0.55))
+        .clipShape(RoundedRectangle(cornerRadius: TKRadius.control, style: .continuous))
     }
 }
 
-extension Color {
-    init?(hex: String) {
-        var h = hex.trimmingCharacters(in: .whitespaces)
-        if h.hasPrefix("#") { h.removeFirst() }
-        guard h.count == 6, let v = UInt32(h, radix: 16) else { return nil }
-        self.init(red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255, blue: Double(v & 0xFF) / 255)
-    }
-    var hexString: String {
-        #if os(macOS)
-        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return "#000000" }
-        let r = Int(round(c.redComponent * 255)), g = Int(round(c.greenComponent * 255)), b = Int(round(c.blueComponent * 255))
-        return String(format: "#%02X%02X%02X", r, g, b)
-        #else
-        let ui = UIColor(self)
-        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-        ui.getRed(&r, green: &g, blue: &b, alpha: &a)
-        return String(format: "#%02X%02X%02X", Int(round(r * 255)), Int(round(g * 255)), Int(round(b * 255)))
-        #endif
-    }
-}
+// MARK: - Export document
 
-#if os(macOS)
-import AppKit
-private struct PlatformImageView: View {
-    let data: Data
-    var body: some View {
-        if let img = NSImage(data: data) {
-            Image(nsImage: img).resizable().scaledToFit().frame(maxHeight: 360)
-        } else {
-            Text("Image result is in the output file.").foregroundStyle(.secondary)
-        }
-    }
-}
-#else
-private struct PlatformImageView: View {
-    let data: Data
-    var body: some View {
-        if let img = UIImage(data: data) {
-            Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 360)
-        } else {
-            Text("Image result is in the output file.").foregroundStyle(.secondary)
-        }
-    }
-}
-#endif
+struct BytesDocument: FileDocument {
+    static var readableContentTypes: [UTType] { [.data] }
 
-#if canImport(PDFKit)
-#if os(macOS)
-private struct PDFPreviewView: NSViewRepresentable {
     let data: Data
-    func makeNSView(context: Context) -> PDFView {
-        let v = PDFView()
-        v.document = PDFDocument(data: data)
-        v.autoScales = true
-        return v
-    }
-    func updateNSView(_ nsView: PDFView, context: Context) {}
-}
-#else
-private struct PDFPreviewView: UIViewRepresentable {
-    let data: Data
-    func makeUIView(context: Context) -> PDFView {
-        let v = PDFView()
-        v.document = PDFDocument(data: data)
-        v.autoScales = true
-        return v
-    }
-    func updateUIView(_ uiView: PDFView, context: Context) {}
-}
-#endif
-#endif
 
-private struct BytesDocument: FileDocument {
-    static let readableContentTypes: [UTType] = [.data]
-    let data: Data
-    init(data: Data) { self.data = data }
+    init(data: Data) {
+        self.data = data
+    }
+
     init(configuration: ReadConfiguration) throws {
         data = configuration.file.regularFileContents ?? Data()
     }
+
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
         FileWrapper(regularFileWithContents: data)
     }

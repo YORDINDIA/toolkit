@@ -177,12 +177,11 @@ final class GraphicsCoreTests: XCTestCase {
         } catch let e as EngineError {
             guard case .unsupported = e else { XCTFail("expected unsupported, got \(e)"); return }
         }
-        // gif encode via convert also unsupported(codec)
+        // GIF encode via ImageIO is supported; the bytes must be real GIF.
         do {
-            _ = try await run("image-convert", files: [pngFile(solid(8, 8, 0, 0, 255))], options: ["format": .string("gif")])
-            XCTFail("image-convert gif should throw")
-        } catch let e as EngineError {
-            guard case .unsupported = e else { XCTFail("expected unsupported, got \(e)"); return }
+            let out = try await run("image-convert", files: [pngFile(solid(8, 8, 0, 0, 255))], options: ["format": .string("gif")])
+            let data = try XCTUnwrap(out.files.first?.data)
+            XCTAssertEqual([UInt8](data.prefix(4)), [0x47, 0x49, 0x46, 0x38], "expected GIF89a magic bytes")
         }
     }
 

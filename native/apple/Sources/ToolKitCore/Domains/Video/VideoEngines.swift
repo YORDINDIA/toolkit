@@ -610,9 +610,10 @@ struct VideoRunner {
     // MARK: Converter
 
     func converter() async throws -> ToolOutput {
-        // Resolve the target first: the web default (WebM) is unsupported
-        // natively before any file work starts.
-        let format = try VideoFormatSelection.select(slug: slug, options: options, defaultIsWebM: true)
+        // The web default is WebM. Native exports MP4, so an unset target
+        // falls back to MP4 with a notice instead of failing the whole tool.
+        let explicitFormat = options.present("format") || options.present("mimeType")
+        let format = try VideoFormatSelection.select(slug: slug, options: options, defaultIsWebM: false)
         let workspace = try VideoWorkspace(slug: slug)
         defer { workspace.cleanup() }
         let file = try workspace.firstFile(input)
@@ -627,6 +628,7 @@ struct VideoRunner {
             source: source, workspace: workspace, inputURL: inputURL, fileBase: "converted",
             request: request,
             extraMetadata: ["requestedFormat": .string(format.container)],
-            textLines: [("Requested format", format.container)])
+            textLines: [("Requested format", format.container)],
+            notice: explicitFormat ? nil : "WebM is not available on this device. The video was exported as MP4.")
     }
 }

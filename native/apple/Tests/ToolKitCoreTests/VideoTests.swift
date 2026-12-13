@@ -19,7 +19,7 @@ final class VideoTests: XCTestCase {
 
     // MARK: Fixture: 1 s, 160×120, 15-frame MP4 written with AVAssetWriter.
 
-    private func makeFixtureData() throws -> Data {
+    private func makeFixtureData(transform: CGAffineTransform = .identity) throws -> Data {
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("toolkit-video-fixture-\(UUID().uuidString).mp4")
         defer { try? FileManager.default.removeItem(at: url) }
@@ -31,6 +31,7 @@ final class VideoTests: XCTestCase {
             AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 500_000],
         ]
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
+        input.transform = transform
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
             (kCVPixelBufferPixelFormatTypeKey as String): kCVPixelFormatType_32BGRA,
             (kCVPixelBufferWidthKey as String): 160,
@@ -81,6 +82,12 @@ final class VideoTests: XCTestCase {
 
     private func fixtureFile() throws -> NamedBytes {
         NamedBytes(name: "clip.mp4", data: try makeFixtureData(), typeIdentifier: "video/mp4")
+    }
+
+    private func portraitFixtureFile() throws -> NamedBytes {
+        NamedBytes(name: "portrait.mp4",
+                   data: try makeFixtureData(transform: CGAffineTransform(rotationAngle: .pi / 2)),
+                   typeIdentifier: "video/mp4")
     }
 
     private func mediaInfo(_ data: Data) async throws -> (duration: Double, width: Int, height: Int, audioTracks: Int) {
@@ -284,16 +291,19 @@ final class VideoTests: XCTestCase {
         try await assertEdit("video-converter", ["format": .string("mp4")], width: 160, height: 120)
     }
 
-    func testConverterWebMIsUnsupportedCodec() async throws {
+    func testConverterDefaultFallsBackToMP4() async throws {
         let file = try fixtureFile()
-        do {
-            _ = try await run("video-converter", ToolInput(slug: "video-converter", files: [file]))
-            XCTFail("expected unsupported")
-        } catch let e as EngineError {
-            XCTAssertEqual(e.code, "unsupported")
-            XCTAssertTrue(e.errorDescription?.contains("WebM") == true, e.errorDescription ?? "")
-            XCTAssertTrue(e.errorDescription?.contains("codec") == true, e.errorDescription ?? "")
-        }
+        let out = try await run("video-converter", ToolInput(slug: "video-converter", files: [file]))
+        let data = try XCTUnwrap(out.files.first?.data)
+        XCTAssertTrue(out.files.first?.name.hasSuffix(".mp4") == true, out.files.first?.name ?? "")
+        XCTAssertTrue((out.notice ?? "").contains("WebM"), out.notice ?? "")
+        let info = try await mediaInfo(data)
+        XCTAssertEqual(info.width, 160)
+        XCTAssertEqual(info.height, 120)
+    }
+
+    func testConverterExplicitWebMIsUnsupportedCodec() async throws {
+        let file = try fixtureFile()
         do {
             _ = try await run("video-converter", ToolInput(
                 slug: "video-converter", files: [file], options: bag(["format": .string("webm")])))
@@ -301,6 +311,17 @@ final class VideoTests: XCTestCase {
         } catch let e as EngineError {
             XCTAssertEqual(e.code, "unsupported")
         }
+    }
+
+    func testPortraitSourceKeepsOrientation() async throws {
+        let file = try portraitFixtureFile()
+        let out = try await run("video-trim", ToolInput(
+            slug: "video-trim", files: [file],
+            options: bag(["start": .number(0), "end": .number(0.5)])))
+        let data = try XCTUnwrap(out.files.first?.data)
+        let info = try await mediaInfo(data)
+        XCTAssertEqual(info.width, 120, "portrait source width")
+        XCTAssertEqual(info.height, 160, "portrait source height")
     }
 
     // MARK: Invalid input
