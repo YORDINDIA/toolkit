@@ -14,6 +14,8 @@ public enum EngineRegistry {
             DataPackage.engines(),
             DeveloperCodePackage.engines(),
             GraphicsEffectsPackage.engines(),
+            PdfPagesPackage.engines(),
+            RuntimeHttpPackage.engines(),
         ]
     }
 

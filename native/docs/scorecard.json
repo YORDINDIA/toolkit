@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 246,
-  "unsupported": 0,
-  "untested": 300
+  "verified": 289,
+  "unsupported": 1,
+  "untested": 256
  },
  "rows": [
   {
@@ -189,8 +189,10 @@
    "slug": "axios-generator",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "background-generator",
@@ -357,8 +359,10 @@
    "slug": "browser-info",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "browser-mockup",
@@ -674,8 +678,10 @@
    "slug": "css-playground",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-shadow",
@@ -832,15 +838,19 @@
    "slug": "curl-converter",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "curl-generator",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "cursive-text-generator",
@@ -1141,8 +1151,10 @@
    "slug": "fetch-generator",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "file-compare",
@@ -1471,8 +1483,10 @@
    "slug": "html-playground",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "html-to-markdown",
@@ -1492,8 +1506,10 @@
    "slug": "http-client",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "http-headers-reference",
@@ -1513,8 +1529,10 @@
    "slug": "httpie-generator",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "hue-shift",
@@ -1814,8 +1832,10 @@
    "slug": "javascript-playground",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "jpg-to-png",
@@ -2024,8 +2044,10 @@
    "slug": "keyboard-tester",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "laptop-mockup",
@@ -2435,8 +2457,10 @@
    "slug": "pdf-add-date",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-annotate",
@@ -2456,15 +2480,19 @@
    "slug": "pdf-bates",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-booklet",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-change-password",
@@ -2491,36 +2519,46 @@
    "slug": "pdf-compress",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-crop",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-delete-blank",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-delete-pages",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-duplicate",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-editor",
@@ -2533,22 +2571,28 @@
    "slug": "pdf-extract",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-extract-odd-even",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-flatten",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-fonts",
@@ -2561,15 +2605,19 @@
    "slug": "pdf-header-footer",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-images",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-inspector",
@@ -2582,36 +2630,46 @@
    "slug": "pdf-interleave",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-margins",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-merge",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-n-up",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-organizer",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-page-counter",
@@ -2631,15 +2689,19 @@
    "slug": "pdf-page-numbers",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-presentation",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-protect",
@@ -2666,15 +2728,19 @@
    "slug": "pdf-reorder",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-resize",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-restrict",
@@ -2687,22 +2753,28 @@
    "slug": "pdf-reverse",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-rotate",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-screenshot",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-sign",
@@ -2722,8 +2794,10 @@
    "slug": "pdf-split",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-structure",
@@ -2743,29 +2817,37 @@
    "slug": "pdf-to-html",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-to-images",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-to-jpg",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-to-png",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-to-text",
@@ -2778,7 +2860,8 @@
    "slug": "pdf-to-webp",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
+   "status": "unsupported",
+   "reason": "codec: WebP encoding unavailable in native ImageIO (native/docs/probes.md); engine throws unsupported with PNG/JPEG guidance",
    "evidence": []
   },
   {
@@ -2806,8 +2889,10 @@
    "slug": "pdf-watermark",
    "package": "pdf-pages",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pdf-word-counter",
@@ -3986,8 +4071,10 @@
    "slug": "user-agent",
    "package": "runtime-http",
    "wave": 3,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"
+   ]
   },
   {
    "slug": "utm-builder",

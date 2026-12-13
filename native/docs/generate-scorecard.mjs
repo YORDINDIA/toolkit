@@ -26,12 +26,16 @@ const PACKAGE_EVIDENCE = {
   data: ["swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"],
   "developer-code": ["swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"],
   "graphics-effects": ["swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"],
+  "pdf-pages": ["swift test PdfPagesTests 40/40 incl factory 32-slug key-set (lead isolated rerun)"],
+  "runtime-http": ["swift test RuntimeHttpTests 27/27 incl factory 12-slug key-set + stub-transport http-client (lead isolated rerun)"],
 };
 // Packages whose entire slug set is verified by a factory key-set test.
-const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code", "graphics-effects"]);
+const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code", "graphics-effects", "pdf-pages", "runtime-http"]);
 // slug -> reason code for honest unsupported routes. Keep empty unless a
 // package gate proves a route cannot run natively.
-const UNSUPPORTED = new Map();
+const UNSUPPORTED = new Map([
+  ["pdf-to-webp", "codec: WebP encoding unavailable in native ImageIO (native/docs/probes.md); engine throws unsupported with PNG/JPEG guidance"],
+]);
 
 const rows = [];
 for (const [pkg, info] of Object.entries(wp.packages)) {
