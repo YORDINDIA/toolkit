@@ -143,7 +143,6 @@ struct PlaygroundEngine: ToolEngine {
         var metadata: [String: MetadataValue] = [
             "language": .string(language),
             "mode": .string(mode),
-            "safariHandoff": .string("Save the source as a file and open it in Safari to preview it. ToolKit does not run it."),
         ]
         let markup = rhSopt(input, "markup")
         if !markup.isEmpty { metadata["markup"] = .string(markup) }

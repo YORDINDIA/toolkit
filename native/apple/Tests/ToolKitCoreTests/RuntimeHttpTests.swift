@@ -243,8 +243,7 @@ final class RuntimeHttpTests: XCTestCase {
         XCTAssertEqual(out.text, html)
         XCTAssertTrue(out.notice?.contains("No in-app execution") ?? false)
         XCTAssertEqual(out.metadata["language"], .string("html"))
-        guard case .string(let handoff) = out.metadata["safariHandoff"] else { XCTFail("safariHandoff"); return }
-        XCTAssertTrue(handoff.contains("Safari"))
+        XCTAssertNil(out.metadata["safariHandoff"], "the app does not hand source to Safari")
         XCTAssertNil(out.preview?.html)
     }
 
