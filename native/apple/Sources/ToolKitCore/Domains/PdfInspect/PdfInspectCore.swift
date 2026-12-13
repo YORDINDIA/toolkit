@@ -155,7 +155,12 @@ enum PdfInspectDraw {
         guard c != nil else { throw EngineError.ioFailure(message: "The PDF could not be written.") }
         for i in 0..<pageCount {
             let size = pageSize(i)
-            let info = [kCGPDFContextMediaBox as String: NSValue(rect: CGRect(origin: .zero, size: size))] as CFDictionary
+            #if os(macOS)
+            let mediaBox = NSValue(rect: CGRect(origin: .zero, size: size))
+            #else
+            let mediaBox = NSValue(cgRect: CGRect(origin: .zero, size: size))
+            #endif
+            let info = [kCGPDFContextMediaBox as String: mediaBox] as CFDictionary
             c!.beginPDFPage(info)
             draw(c!, i)
             c!.endPDFPage()

@@ -50,3 +50,37 @@ symbols in the iOS SDK headers. Decision: verify `UIImage` SVG handling in the
 iOS simulator (graphics-core worker). If absent, `svg-to-png` uses the custom
 subset renderer or returns `unsupported(codec)`; sanitize/optimize/inspect
 tools operate on XML text and do not need rasterization.
+
+## GIF encode (resolved during integration)
+
+Animated GIF encode works. The destination type is `com.compuserve.gif`
+(`UTType.gif.identifier`), not `public.gif`. Add
+`kCGImagePropertyGIFDelayTime` per frame and `kCGImagePropertyGIFLoopCount`
+at the top level. Probe: 2 frames finalize, header `GIF87a`,
+`CGImageSourceGetCount == 2`. `video-to-gif` and `gif-maker-media` use this.
+Graphics-core workers found the nil-destination failure with the wrong UTI;
+their gif/webp presets return typed `unsupported(codec)` and can be upgraded.
+
+## WebP decode
+
+ImageIO decodes WebP (`org.webmproject.webp`) on the macOS host (verified with
+a PIL lossless fixture in GraphicsCoreTests). WebP encode remains unavailable:
+the type is absent from `CGImageDestinationCopyTypeIdentifiers()`. iOS
+simulator verification of WebP decode and AVIF encode is still pending.
+
+## NSValue CGRect label differs by platform
+
+`NSValue(rect:)` compiles on macOS only. iOS requires `NSValue(cgRect:)`.
+Use `#if os(macOS)` branches where a `kCGPDFContextMediaBox` value is built
+(see PdfInspectCore.buildPdf).
+
+## Integration gate result (2026-12-13)
+
+All 17 packages merged behind `EngineRegistry`. macOS SPM suite: 402 tests,
+0 failures. iOS simulator build: succeeded (`CODE_SIGNING_ALLOWED=NO`).
+iOS UI test `ToolFlowTests.testLaunchAndEncode`: passed. macOS app target
+build: succeeded. Scorecard: 542 verified, 4 unsupported, 0 untested
+(`check-scorecard --release` passes). No `WKWebView`/`JavaScriptCore`
+reference exists under `native/apple/Sources` or `native/apple/App`.
+Signed archive still blocked: no App ID, App Store profile, or App Store
+Connect record for `com.yord.toolkit.native.ios` exists yet.
