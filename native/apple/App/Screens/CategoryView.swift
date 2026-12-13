@@ -80,6 +80,7 @@ struct CategoryView: View {
                     Text(meta?.label ?? categoryId.capitalized)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(TKTheme.foreground)
+                        .accessibilityIdentifier("category.title")
                     Spacer()
                     Text("\(tools.count)")
                         .font(.subheadline.monospacedDigit())

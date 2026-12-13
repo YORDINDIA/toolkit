@@ -56,21 +56,26 @@ final class DesignFlowTests: XCTestCase {
         if favorite.label.contains("Add") {
             favorite.tap()
         }
+        XCTAssertFalse(favorite.label.contains("Add"), "Favourite control must flip after tapping")
 
+        #if os(iOS)
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Saved"].tap()
 
         let savedLink = app.descendants(matching: .any)["open-base64"].firstMatch
         XCTAssertTrue(savedLink.waitForExistence(timeout: 5))
+        #endif
     }
 
     func testHomeCategoryOpens() {
         let app = launch()
         let tile = app.descendants(matching: .any)["category-images"].firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 10))
+        XCTAssertTrue(tile.waitForExistence(timeout: 10), "No category tile. Tree:\n\(app.debugDescription)")
         tile.tap()
 
-        XCTAssertTrue(app.navigationBars["Images"].waitForExistence(timeout: 5))
+        let title = app.staticTexts["category.title"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 5), "No category title. Tree:\n\(app.debugDescription)")
+        XCTAssertEqual(title.label, "Images")
     }
 
     func testCancelStopsWork() throws {
