@@ -36,9 +36,10 @@ const PACKAGE_EVIDENCE = {
   "pdf-inspect": ["swift test PdfInspectTests 15/15 incl factory 29-slug key-set + redact-absence proof (lead isolated rerun)"],
   "graphics-generators": ["swift test GraphicsGeneratorsTests 25/25 incl factory 55-slug key-set + Vision QR/barcode decode (lead isolated rerun)"],
   video: ["swift test VideoTests 20/20 incl factory 13-slug key-set + GIF encode (lead isolated rerun)"],
+  encoding: ["swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"],
 };
 // Packages whose entire slug set is verified by a factory key-set test.
-const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code", "graphics-effects", "pdf-pages", "runtime-http", "graphics-core", "audio", "text-markdown", "files", "capture", "pdf-inspect", "graphics-generators", "video"]);
+const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code", "graphics-effects", "pdf-pages", "runtime-http", "graphics-core", "audio", "text-markdown", "files", "capture", "pdf-inspect", "graphics-generators", "video", "encoding"]);
 // slug -> reason code for honest unsupported routes. Keep empty unless a
 // package gate proves a route cannot run natively.
 const UNSUPPORTED = new Map([

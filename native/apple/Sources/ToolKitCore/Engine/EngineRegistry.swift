@@ -8,6 +8,7 @@ public enum EngineRegistry {
     private static func packageFactories() -> [[String: any ToolEngine]] {
         [
             LegacyPackage.engines(),
+            EncodingPackage.engines(),
             BusinessSocialPackage.engines(),
             UtilitiesPackage.engines(),
             PrivacyPackage.engines(),

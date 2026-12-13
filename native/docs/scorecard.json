@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 517,
+  "verified": 542,
   "unsupported": 4,
-  "untested": 25
+  "untested": 0
  },
  "rows": [
   {
@@ -74,15 +74,19 @@
    "slug": "ascii-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ascii-table",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "aspect-ratio",
@@ -250,8 +254,10 @@
    "slug": "base32-encoder",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "base64",
@@ -259,8 +265,7 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
    ]
   },
   {
@@ -269,8 +274,7 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
    ]
   },
   {
@@ -349,8 +353,10 @@
    "slug": "binary-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "binaural-beats",
@@ -545,8 +551,10 @@
    "slug": "code-point-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "code-to-image",
@@ -1578,15 +1586,19 @@
    "slug": "hex-decoder",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "hex-encoder",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "hex-viewer",
@@ -1601,8 +1613,10 @@
    "slug": "html-decode",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "html-entities",
@@ -1610,8 +1624,7 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
    ]
   },
   {
@@ -1672,15 +1685,19 @@
    "slug": "http-headers-reference",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "http-status",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "httpie-generator",
@@ -2477,8 +2494,10 @@
    "slug": "mime-lookup",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mock-csv",
@@ -2520,8 +2539,10 @@
    "slug": "morse-code",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mortgage-calculator",
@@ -2599,8 +2620,10 @@
    "slug": "number-base-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "number-to-words",
@@ -2615,8 +2638,10 @@
    "slug": "octal-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "og-image-maker",
@@ -3421,15 +3446,19 @@
    "slug": "query-string-builder",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "query-string-parser",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "quote-generator",
@@ -3732,8 +3761,10 @@
    "slug": "rot13",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "rounded-corners",
@@ -4296,8 +4327,10 @@
    "slug": "timestamp-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "timezone-converter",
@@ -4375,15 +4408,19 @@
    "slug": "unicode-converter",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "unicode-inspector",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "unit-converter",
@@ -4407,8 +4444,10 @@
    "slug": "unix-timestamp",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "upc-barcode",
@@ -4441,8 +4480,10 @@
    "slug": "url-cleaner",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "url-decoder",
@@ -4450,8 +4491,7 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
    ]
   },
   {
@@ -4460,16 +4500,17 @@
    "wave": 1,
    "status": "verified",
    "evidence": [
-    "swift test: CatalogTests/LocalToolTests",
-    "xcodebuild UITests ToolFlowTests (base64)"
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
    ]
   },
   {
    "slug": "url-parser",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "user-agent",
@@ -4484,15 +4525,19 @@
    "slug": "utm-builder",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "utm-cleaner",
    "package": "encoding",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test EncodingTests 8/8 incl factory 30-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "uuid-generator",
