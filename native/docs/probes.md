@@ -148,3 +148,13 @@ app-store-connect` fails with `Cloud signing permission error` and
 
 `CODE_SIGN_IDENTITY: ""` was removed from `project.yml` so archives can be
 signed. Simulator builds still succeed without signing flags.
+
+## macOS UI tests in CI (2026-12-13)
+
+`xcodebuild test -scheme ToolKit-macOS` cannot drive the macOS app on the
+`macos-26` runner. The app launches, but the accessibility tree contains only
+the menu bar and reports `Application ... Disabled`; `app.activate()` and a
+window assertion do not change that. The same build shows a 900x552 window in
+a local GUI session. The iOS scheme has full UI coverage in CI, so the native
+workflow builds the macOS scheme and runs its UI tests only on a Mac with a
+GUI session.

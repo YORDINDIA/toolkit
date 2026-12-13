@@ -65,12 +65,13 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$PLATFORM" == macOS ]]; then
-            destination="platform=macOS"
-          else
-            simulator="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime, devices in sorted(data.items(),reverse=True) if ".iOS-" in runtime for device in devices if device["name"].startswith("iPhone")))')"
-            destination="platform=iOS Simulator,id=$simulator"
+            # The macOS app never gets a window from the XCUITest host on this
+            # runner image, so UI automation runs on a Mac with a GUI session.
+            xcodebuild build -scheme "ToolKit-macOS" -destination "platform=macOS" CODE_SIGNING_ALLOWED=NO
+            exit 0
           fi
-          xcodebuild test -scheme "ToolKit-$PLATFORM" -destination "$destination" \
+          simulator="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime, devices in sorted(data.items(),reverse=True) if ".iOS-" in runtime for device in devices if device["name"].startswith("iPhone")))')"
+          xcodebuild test -scheme "ToolKit-iOS" -destination "platform=iOS Simulator,id=$simulator" \
             -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
             -resultBundlePath "$RUNNER_TEMP/toolkit-$PLATFORM.xcresult"
           mkdir -p "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots"
@@ -79,6 +80,7 @@ jobs:
             --output-path "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots"
           find "$RUNNER_TEMP/toolkit-$PLATFORM-screenshots" -name '*.png' -print | grep .
       - name: Upload native Apple screenshots
+        if: matrix.platform == 'iOS'
         uses: actions/upload-artifact@v4
         with:
           name: toolkit-${{ matrix.platform }}-screenshots
