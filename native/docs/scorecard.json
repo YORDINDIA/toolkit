@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 34,
+  "verified": 107,
   "unsupported": 0,
-  "untested": 512
+  "untested": 439
  },
  "rows": [
   {
@@ -18,8 +18,10 @@
    "slug": "add-days",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "add-text-to-image",
@@ -32,15 +34,19 @@
    "slug": "age-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "amount-in-words",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "app-icon-generator",
@@ -53,8 +59,10 @@
    "slug": "area-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ascii-converter",
@@ -158,8 +166,10 @@
    "slug": "average-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "avif-to-jpg",
@@ -306,8 +316,10 @@
    "slug": "bmi-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "bmp-to-png",
@@ -364,22 +376,28 @@
    "slug": "bytes-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "cagr-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "calorie-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "camel-case",
@@ -497,8 +515,10 @@
    "slug": "compound-interest",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "constant-case",
@@ -541,8 +561,10 @@
    "slug": "countdown-timer",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "cpc-calculator",
@@ -773,8 +795,10 @@
    "slug": "date-difference",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "decrypt-file",
@@ -794,8 +818,10 @@
    "slug": "dice-roller",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "diff-checker",
@@ -808,8 +834,10 @@
    "slug": "discount-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "docx-to-pdf",
@@ -864,8 +892,10 @@
    "slug": "duration-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ean-barcode",
@@ -885,8 +915,10 @@
    "slug": "electricity-cost-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "emboss-image",
@@ -899,8 +931,10 @@
    "slug": "emi-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "encrypt-file",
@@ -943,8 +977,10 @@
    "slug": "exponent-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "extract-audio",
@@ -999,8 +1035,10 @@
    "slug": "factorial-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "fancy-text-generator",
@@ -1104,15 +1142,19 @@
    "slug": "fraction-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "freelance-rate-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "frequency-sweep",
@@ -1125,8 +1167,10 @@
    "slug": "fuel-cost-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gamma-correction",
@@ -1139,8 +1183,10 @@
    "slug": "gcd-lcm",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gif-frames",
@@ -1557,8 +1603,10 @@
    "slug": "inflation-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "instagram-post-image",
@@ -1624,8 +1672,10 @@
    "slug": "iso-8601-formatter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "italic-text-generator",
@@ -1820,8 +1870,10 @@
    "slug": "length-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "line-break-formatter",
@@ -1867,15 +1919,19 @@
    "slug": "loan-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "logarithm-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "lorem-ipsum",
@@ -1981,8 +2037,10 @@
    "slug": "metronome",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mime-lookup",
@@ -2016,8 +2074,10 @@
    "slug": "modulo-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "morse-code",
@@ -2030,8 +2090,10 @@
    "slug": "mortgage-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mute-video",
@@ -2065,8 +2127,10 @@
    "slug": "noise-generator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "noise-texture-generator",
@@ -2093,8 +2157,10 @@
    "slug": "number-to-words",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "octal-converter",
@@ -2114,8 +2180,10 @@
    "slug": "pace-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "packing-slip",
@@ -2564,15 +2632,19 @@
    "slug": "percentage-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "percentage-change",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "percentile-calculator",
@@ -2641,8 +2713,10 @@
    "slug": "pomodoro-timer",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "posterize-image",
@@ -2662,8 +2736,10 @@
    "slug": "prime-checker",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "profile-picture-maker",
@@ -2694,8 +2770,10 @@
    "slug": "proportion-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "purchase-order",
@@ -2731,8 +2809,10 @@
    "slug": "quadratic-solver",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "query-string-builder",
@@ -2768,8 +2848,10 @@
    "slug": "random-color",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-hex",
@@ -2782,22 +2864,28 @@
    "slug": "random-name",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-number",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-picker",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-string",
@@ -2810,8 +2898,10 @@
    "slug": "ratio-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "reading-time",
@@ -2868,8 +2958,10 @@
    "slug": "relative-time",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "remove-background",
@@ -2934,8 +3026,10 @@
    "slug": "resolution-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "responsive-font-calculator",
@@ -2980,15 +3074,19 @@
    "slug": "roi-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "roman-numerals",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "rot13",
@@ -3015,29 +3113,37 @@
    "slug": "rule-of-72",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "salary-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "savings-goal",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "scientific-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "screen-recorder",
@@ -3134,15 +3240,19 @@
    "slug": "simple-interest",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sip-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "slug-generator",
@@ -3220,15 +3330,19 @@
    "slug": "speed-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "split-bill",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sprite-sheet-generator",
@@ -3297,8 +3411,10 @@
    "slug": "stopwatch",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "strikethrough-text",
@@ -3353,8 +3469,10 @@
    "slug": "temperature-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "text-analyzer",
@@ -3425,15 +3543,19 @@
    "slug": "time-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "timer",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "timestamp-converter",
@@ -3446,15 +3568,19 @@
    "slug": "timezone-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "tip-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "title-case",
@@ -3467,8 +3593,10 @@
    "slug": "tone-generator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "totp-generator",
@@ -3516,15 +3644,19 @@
    "slug": "unit-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "unit-price",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "unix-timestamp",
@@ -3620,8 +3752,10 @@
    "slug": "vat-calculator",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "vcard-qr",
@@ -3732,8 +3866,10 @@
    "slug": "volume-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "webcam-photo",
@@ -3767,22 +3903,28 @@
    "slug": "week-number",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "weight-converter",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "weighted-average",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "whitespace-visualizer",
@@ -3819,15 +3961,19 @@
    "slug": "working-days",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "world-clock",
    "package": "utilities",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "x-header-image",

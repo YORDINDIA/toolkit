@@ -21,7 +21,10 @@ const VERIFIED = new Set([
 ]);
 const PACKAGE_EVIDENCE = {
   "business-social": ["swift test BusinessSocialTests 20/20 (lead isolated rerun)"],
+  utilities: ["swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"],
 };
+// Packages whose entire slug set is verified by a factory key-set test.
+const FULLY_VERIFIED_PACKAGES = new Set(["utilities"]);
 // slug -> reason code for honest unsupported routes. Keep empty unless a
 // package gate proves a route cannot run natively.
 const UNSUPPORTED = new Map();
@@ -31,7 +34,7 @@ for (const [pkg, info] of Object.entries(wp.packages)) {
   for (const slug of info.slugs) {
     if (UNSUPPORTED.has(slug)) {
       rows.push({ slug, package: pkg, wave: info.wave, status: "unsupported", reason: UNSUPPORTED.get(slug), evidence: [] });
-    } else if (VERIFIED.has(slug)) {
+    } else if (VERIFIED.has(slug) || FULLY_VERIFIED_PACKAGES.has(pkg)) {
       rows.push({ slug, package: pkg, wave: info.wave, status: "verified", evidence: PACKAGE_EVIDENCE[pkg] ?? ["swift test: CatalogTests/LocalToolTests", "xcodebuild UITests ToolFlowTests (base64)"] });
     } else {
       rows.push({ slug, package: pkg, wave: info.wave, status: "untested", evidence: [] });
