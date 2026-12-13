@@ -4,6 +4,9 @@ final class ToolFlowTests: XCTestCase {
     func testSearchRunAndResult() throws {
         let app = XCUIApplication()
         app.launch()
+        #if os(macOS)
+        app.activate()
+        #endif
 
         let search = app.textFields["toolSearch"].firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 10), "No toolSearch field. Tree:\n\(app.debugDescription)")

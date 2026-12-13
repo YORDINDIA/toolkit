@@ -4,6 +4,12 @@ final class DesignFlowTests: XCTestCase {
     private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launch()
+        #if os(macOS)
+        // A background app reports only its menu bar to the accessibility tree,
+        // so bring it forward before looking for window content.
+        app.activate()
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 10), "No window. Tree:\n\(app.debugDescription)")
+        #endif
         return app
     }
 
