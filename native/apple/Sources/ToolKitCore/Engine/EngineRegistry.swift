@@ -13,6 +13,7 @@ public enum EngineRegistry {
             PrivacyPackage.engines(),
             DataPackage.engines(),
             DeveloperCodePackage.engines(),
+            GraphicsEffectsPackage.engines(),
         ]
     }
 

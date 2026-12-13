@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 222,
+  "verified": 246,
   "unsupported": 0,
-  "untested": 324
+  "untested": 300
  },
  "rows": [
   {
@@ -309,8 +309,10 @@
    "slug": "blur-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "bmi-calculator",
@@ -511,8 +513,10 @@
    "slug": "colorize-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "commission-calculator",
@@ -931,8 +935,10 @@
    "slug": "duotone-generator",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "duplicate-files",
@@ -968,8 +974,10 @@
    "slug": "edge-detection",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "electricity-cost-calculator",
@@ -984,8 +992,10 @@
    "slug": "emboss-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "emi-calculator",
@@ -1175,8 +1185,10 @@
    "slug": "film-grain",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "find-replace",
@@ -1244,8 +1256,10 @@
    "slug": "gamma-correction",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gcd-lcm",
@@ -1347,8 +1361,10 @@
    "slug": "grayscale-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "green-screen-remover",
@@ -1370,8 +1386,10 @@
    "slug": "halftone-generator",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "hash-generator",
@@ -1502,8 +1520,10 @@
    "slug": "hue-shift",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-border",
@@ -1516,8 +1536,10 @@
    "slug": "image-color-blindness",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-combine",
@@ -1565,15 +1587,19 @@
    "slug": "image-effects",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-filters",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-flip",
@@ -1607,15 +1633,19 @@
    "slug": "image-pixelate",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-redact",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "image-resize",
@@ -1714,8 +1744,10 @@
    "slug": "invert-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "invoice-generator",
@@ -2829,8 +2861,10 @@
    "slug": "photo-to-sketch",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pin-generator",
@@ -2845,8 +2879,10 @@
    "slug": "pixel-art-maker",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "placeholder-image",
@@ -2882,8 +2918,10 @@
    "slug": "posterize-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pptx-to-pdf",
@@ -3400,15 +3438,19 @@
    "slug": "sepia-filter",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sharpen-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "shuffle-lines",
@@ -3501,8 +3543,10 @@
    "slug": "solarize-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sort-lines",
@@ -3744,8 +3788,10 @@
    "slug": "threshold-image",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "time-calculator",
@@ -4072,8 +4118,10 @@
    "slug": "vignette-effect",
    "package": "graphics-effects",
    "wave": 2,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test GraphicsEffectsTests 41/41 incl factory 24-slug key-set (lead isolated rerun)"
+   ]
   },
   {
    "slug": "voice-recorder",
