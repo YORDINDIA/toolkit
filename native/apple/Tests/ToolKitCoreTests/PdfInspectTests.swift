@@ -277,6 +277,18 @@ final class PdfInspectTests: XCTestCase {
         XCTAssertTrue(viewer.files.allSatisfy { $0.data.count > 0 && $0.name.hasSuffix(".png") })
     }
 
+    func testStudioOrganizerCropUnsupported() async throws {
+        let pdf = try makeTextPDF(pages: ["Crop me"])
+        do {
+            _ = try await runEngine("pdf-studio",
+                                    options: ["mode": .string("organizer"), "op": .string("crop")],
+                                    files: [pdfFile("doc.pdf", pdf)])
+            XCTFail("expected unsupported error")
+        } catch let e as EngineError {
+            XCTAssertEqual(e.code, "unsupported")
+        }
+    }
+
     // MARK: security
 
     func testProtectRoundTripAndPermissions() async throws {

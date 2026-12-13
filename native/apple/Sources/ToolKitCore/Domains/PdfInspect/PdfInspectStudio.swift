@@ -491,7 +491,9 @@ enum PdfInspectStudio {
                     np.rotation = ((np.rotation + angle) % 360 + 360) % 360
                 }
             }
-        default: // reorder
+        case "crop":
+            throw EngineError.unsupported(slug: slug, reason: "The organizer crop operation is not implemented in the native app.")
+        case "reorder":
             let order = input.options.string("order").isEmpty
                 ? PdfInspectSupport.parsePageList(pagesRaw, total: doc.pageCount)
                 : PdfInspectSupport.parsePageList(input.options.string("order"), total: doc.pageCount)
@@ -501,6 +503,8 @@ enum PdfInspectStudio {
             if out.pageCount == 0 {
                 for i in 0..<doc.pageCount { if let p = doc.page(at: i) { out.insert(p, at: out.pageCount) } }
             }
+        default:
+            throw EngineError.invalidInput(slug: slug, message: "Unknown organizer operation: \(op)")
         }
         let data = try PdfInspectSupport.write(slug, out)
         return PdfInspectSupport.pdfOutput(slug: slug, name: PdfInspectSupport.safeName(file.name, "organized"), data: data,

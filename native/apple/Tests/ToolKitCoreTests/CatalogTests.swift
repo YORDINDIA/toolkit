@@ -22,6 +22,9 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(decoded.text, "ToolKit")
         let counted = try await EngineRegistry.run(spec: spec("word-counter"), text: "one two two")
         XCTAssertEqual(counted.text, "Words: 3\nUnique words: 2")
+        // Every catalog slug has exactly one registered engine.
+        let catalogIDs = Set(catalog.tools.map(\.id))
+        XCTAssertEqual(Set(EngineRegistry.enginesBySlug.keys), catalogIDs)
         // Implemented slug with missing required file must throw a typed
         // error, never empty success (photo-editor: malformed, not unsupported).
         do {
