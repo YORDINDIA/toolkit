@@ -75,22 +75,25 @@ enum PdfInspectZip {
         return nil
     }
 
+    /// Largest XML part this reader inflates. A ZIP header can claim 4 GB.
+    static let maxInflatedEntry = 64 * 1024 * 1024
+
     static func inflate(_ payload: [UInt8], expected: Int) -> Data? {
-        guard expected >= 0 else { return nil }
-        var dst = [UInt8](repeating: 0, count: max(0, expected))
-        var scratch = [UInt8](repeating: 0, count: 131072)
-        let produced: Int = dst.withUnsafeMutableBufferPointer { dp in
-            payload.withUnsafeBufferPointer { sp in
-                scratch.withUnsafeMutableBufferPointer { sc in
-                    compression_decode_buffer(dp.baseAddress!, dp.count, sp.baseAddress!, sp.count, sc.baseAddress, COMPRESSION_ZLIB)
+        guard expected > 0, expected <= maxInflatedEntry, !payload.isEmpty else { return nil }
+        var dst = [UInt8](repeating: 0, count: expected)
+        // The scratch buffer must be the size the framework reports. A fixed
+        // 128 KiB buffer is smaller than the 131,216 bytes zlib needs.
+        var scratch = [UInt8](repeating: 0, count: compression_decode_scratch_buffer_size(COMPRESSION_ZLIB))
+        let produced = dst.withUnsafeMutableBufferPointer { out -> Int in
+            payload.withUnsafeBufferPointer { input -> Int in
+                guard let outBase = out.baseAddress, let inputBase = input.baseAddress else { return 0 }
+                return scratch.withUnsafeMutableBufferPointer { scratchBuffer in
+                    compression_decode_buffer(outBase, out.count, inputBase, input.count, scratchBuffer.baseAddress, COMPRESSION_ZLIB)
                 }
             }
         }
-        guard produced >= 0 else { return nil }
-        if produced != expected {
-            // Accept only an exact-size result; partial output would corrupt XML silently.
-            return nil
-        }
+        // Accept only an exact-size result; partial output would corrupt XML silently.
+        guard produced == expected else { return nil }
         return Data(dst)
     }
 

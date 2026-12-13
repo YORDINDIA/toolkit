@@ -72,7 +72,7 @@ final class PdfInspectTests: XCTestCase {
             var payload = [UInt8](e.data)
             if deflate {
                 var dst = [UInt8](repeating: 0, count: e.data.count + 1024)
-                var scratch = [UInt8](repeating: 0, count: 131072)
+                var scratch = [UInt8](repeating: 0, count: compression_encode_scratch_buffer_size(COMPRESSION_ZLIB))
                 let src = payload
                 let n = dst.withUnsafeMutableBufferPointer { dp in src.withUnsafeBufferPointer { sp in scratch.withUnsafeMutableBufferPointer { sc in
                     compression_encode_buffer(dp.baseAddress!, dp.count, sp.baseAddress!, sp.count, sc.baseAddress, COMPRESSION_ZLIB)
@@ -418,6 +418,24 @@ final class PdfInspectTests: XCTestCase {
         let (htmlDoc, _) = try outPDF(html)
         let h = textOf(htmlDoc)
         XCTAssertTrue(h.contains("Page Title") && h.contains("Paragraph body words") && h.contains("listed item"), h)
+    }
+
+    func testRealRawDeflateDocxConverts() async throws {
+        // Python zipfile with ZIP_DEFLATED: raw deflate (RFC 1951), no zlib header.
+        // Word writes the same framing, so this guards real-world DOCX input.
+        let b64 = "UEsDBBQAAAAIAKhNjV2mdky8XAAAAH4AAAARAAAAd29yZC9kb2N1bWVudC54bWyzsa/IzVEoSy0qzszPs1Uy1DNQsrezKbdKyU8u"
+            + "zU3NK1EASucVW5XbKpUW5VlVKIHkkvJTKkF0AYgoAhEldkGpiTkK4flFKQogWRt9kBiILAKTBWASok8fYbgdAFBLAQIUAxQAAAAI"
+            + "AKhNjV2mdky8XAAAAH4AAAARAAAAAAAAAAAAAACAAQAAAAB3b3JkL2RvY3VtZW50LnhtbFBLBQYAAAAAAQABAD8AAACLAAAAAAA="
+        let data = try XCTUnwrap(Data(base64Encoded: b64))
+        let out = try await runEngine("docx-to-pdf", files: [NamedBytes(name: "report.docx", data: data)])
+        let (doc, _) = try outPDF(out)
+        XCTAssertTrue(textOf(doc).contains("Real Word body"), textOf(doc))
+    }
+
+    func testInflateRejectsImpossibleSizes() {
+        XCTAssertNil(PdfInspectZip.inflate([1, 2, 3], expected: 0))
+        XCTAssertNil(PdfInspectZip.inflate([1, 2, 3], expected: PdfInspectZip.maxInflatedEntry + 1))
+        XCTAssertNil(PdfInspectZip.inflate([], expected: 10))
     }
 
     func testDocxAndPptxToPdfStoreAndDeflate() async throws {
