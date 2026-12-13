@@ -1,0 +1,3860 @@
+{
+ "schema": 1,
+ "total": 546,
+ "counts": {
+  "verified": 9,
+  "unsupported": 0,
+  "untested": 537
+ },
+ "rows": [
+  {
+   "slug": "add-caption",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "add-days",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "add-text-to-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "age-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "amount-in-words",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "app-icon-generator",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "area-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ascii-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ascii-table",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "aspect-ratio",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-converter",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-fade",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-inspector",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-joiner",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-pitch",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-spectrogram",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-speed",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-tempo",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-trimmer",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-volume",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "audio-waveform",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "average-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "avif-to-jpg",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "avif-to-png",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "axios-generator",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "background-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "barcode-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "base32-encoder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "base64",
+   "package": "encoding",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "base64-decode",
+   "package": "encoding",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "batch-compress",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "batch-convert",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "batch-crop",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "batch-images",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "batch-rename",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "batch-resize",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "batch-rotate",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "bill-generator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "binary-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "binaural-beats",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "blur-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "bmi-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "bmp-to-png",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "bold-text-generator",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "border-radius",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "break-even-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "browser-info",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "browser-mockup",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "bubble-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "bytes-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "cagr-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "calorie-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "camel-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "caption-formatter",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "case-converter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "character-counter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "chmod-calculator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "cidr-splitter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "circle-crop",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "clamp-generator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "code-point-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "code-to-image",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "color-blindness-simulator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "color-extractor",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "color-tools",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "colorize-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "commission-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "compound-interest",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "constant-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "contact-sheet",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "contrast-checker",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "conventional-commit",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "conversion-rate",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "countdown-timer",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "cpc-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "cpm-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "credit-note",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "cron-helper",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-blob-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-button-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-formatter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-minifier",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-noise-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-pattern-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-playground",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "css-shadow",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-analyzer",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-chart",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-cleaner",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-delimiter-converter",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-duplicates",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-formatter",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-merge-columns",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-missing",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-sort-filter",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-split-column",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-studio",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-to-json",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-to-sql",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-to-tsv",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "csv-validator",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ctr-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "curl-converter",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "curl-generator",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "cursive-text-generator",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "date-difference",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "decrypt-file",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "decrypt-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "dice-roller",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "diff-checker",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "discount-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "docx-to-pdf",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "dot-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "dpi-calculator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "dtmf-generator",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "duotone-generator",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "duplicate-files",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "duplicate-word-finder",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "duration-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ean-barcode",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "edge-detection",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "electricity-cost-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "emboss-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "emi-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "encrypt-file",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "encrypt-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "exif-remover",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "exif-viewer",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "expense-report",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "exponent-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-audio",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-emails",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-hashtags",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-mentions",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-numbers",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-phone-numbers",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "extract-urls",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "factorial-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "fancy-text-generator",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "fancy-to-plain-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "favicon-generator",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "fetch-generator",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "file-compare",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "file-hash",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "file-inspector",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "file-size-analyzer",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "file-type-detector",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "film-grain",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "find-replace",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "folder-inspector",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "font-inspector",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "font-pairing",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "fraction-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "freelance-rate-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "frequency-sweep",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "fuel-cost-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gamma-correction",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gcd-lcm",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gif-frames",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gif-maker",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gif-maker-media",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gif-to-png",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "git-branch-name",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "git-commands",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "github-url-parser",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gitignore-generator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "glassmorphism-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "golden-ratio",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "gradient-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "grayscale-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "green-screen-remover",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "grid-calculator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "halftone-generator",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "hash-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "hashtag-formatter",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "hex-decoder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "hex-encoder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "hex-viewer",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "html-decode",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "html-entities",
+   "package": "encoding",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "html-formatter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "html-minifier",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "html-playground",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "html-to-markdown",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "html-to-pdf",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "http-client",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "http-headers-reference",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "http-status",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "httpie-generator",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "hue-shift",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-border",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-color-blindness",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-combine",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-compare",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-compress",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-convert",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-crop",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-dimensions",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-effects",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-filters",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-flip",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-metadata",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-optimizer",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-palette",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-pixelate",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-redact",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-resize",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-rotate",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-split",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-to-ascii",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-to-base64",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-to-ico",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-transform",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-viewer",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "image-watermark",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "images-to-pdf",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "inflation-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "instagram-post-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "instagram-story-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "invert-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "invoice-generator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "invoice-hours",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ip-converter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ip-range-to-cidr",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ipv6-calculator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "iso-8601-formatter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "italic-text-generator",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "javascript-playground",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "jpg-to-png",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "jpg-to-webp",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-diff",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-escape",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-flatten",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-formatter",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-minifier",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-path",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-schema",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-sort-keys",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-studio",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-to-csv",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-to-sql",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-to-typescript",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-unescape",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-unflatten",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-validator",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "json-viewer",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "jwt-decoder",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "jwt-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "jwt-inspect",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "kebab-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "key-pair-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "keyboard-tester",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "laptop-mockup",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "length-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "line-break-formatter",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "line-counter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "line-numbers",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "linkedin-banner-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "linkedin-post-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "loan-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "logarithm-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "lorem-ipsum",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "lowercase",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "macos-window-frame",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-diff",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-editor",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-formatter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-link-extractor",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-preview",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-to-html",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-to-pdf",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markdown-toc",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "markup-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "meme-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mesh-gradient-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "metronome",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mime-lookup",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mock-csv",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mock-data-generator",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mock-json",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "modulo-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "morse-code",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mortgage-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "mute-video",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "nanoid-generator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "neo-brutalism-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "neumorphism-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "noise-generator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "noise-texture-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "normalize-audio",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "number-base-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "number-to-words",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "octal-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "og-image-maker",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pace-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "packing-slip",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "palette-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "paragraph-counter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pascal-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "passphrase-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "password-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "path-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pattern-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-add-date",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-annotate",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-attachments",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-bates",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-booklet",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-change-password",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-color-space",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-compare",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-compress",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-crop",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-delete-blank",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-delete-pages",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-duplicate",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-editor",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-extract",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-extract-odd-even",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-flatten",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-fonts",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-header-footer",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-images",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-inspector",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-interleave",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-margins",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-merge",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-n-up",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-organizer",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-page-counter",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-page-dimensions",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-page-numbers",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-presentation",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-protect",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-redact",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-remove-metadata",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-reorder",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-resize",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-restrict",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-reverse",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-rotate",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-screenshot",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-sign",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-size-analyzer",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-split",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-structure",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-studio",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-to-html",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-to-images",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-to-jpg",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-to-png",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-to-text",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-to-webp",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-unlock",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-version",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-viewer",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-watermark",
+   "package": "pdf-pages",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pdf-word-counter",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "percentage-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "percentage-change",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "percentile-calculator",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "phone-mockup",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "photo-editor",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "photo-to-sketch",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pin-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pixel-art-maker",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "placeholder-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "png-to-jpg",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "png-to-webp",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pomodoro-timer",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "posterize-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "pptx-to-pdf",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "prime-checker",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "profile-picture-maker",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "profit-margin",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "proforma-invoice",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "proportion-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "purchase-order",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "px-to-rem",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "qr-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "qr-scanner",
+   "package": "capture",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "quadratic-solver",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "query-string-builder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "query-string-parser",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "quote-generator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-base64",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-color",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-hex",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-name",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-number",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-picker",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "random-string",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ratio-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "reading-time",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "receipt-generator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "regex-escape",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "regex-library",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "regex-match-extractor",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "regex-splitter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "regex-tester",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "relative-time",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "remove-background",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "remove-duplicate-lines",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "remove-empty-lines",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "remove-extra-spaces",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "remove-metadata",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "remove-silence",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "remove-white-background",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "repeated-phrase-finder",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "resolution-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "responsive-font-calculator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "revenue-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "reverse-audio",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "reverse-lines",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "roas-calculator",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "roi-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "roman-numerals",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "rot13",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "rounded-corners",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "rsa-key-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "rule-of-72",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "salary-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "savings-goal",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "scientific-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "screen-recorder",
+   "package": "capture",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "screenshot-stitch-horizontal",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "screenshot-stitch-vertical",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "screenshot-studio",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "secret-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "semver-calculator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "semver-parser",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sentence-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sentence-counter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sepia-filter",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sharpen-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "shuffle-lines",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "signature-extractor",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "simple-interest",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sip-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "slug-generator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "small-caps-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "smart-quotes",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "snake-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "social-character-counter",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "social-image-maker",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "social-image-resizer",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "solarize-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sort-lines",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "spacing-calculator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "speed-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "split-bill",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sprite-sheet-generator",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sql-formatter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sql-in-clause",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sql-insert-generator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "sql-minifier",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "ssh-key-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "standard-deviation",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "statistics-calculator",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "stereo-to-mono",
+   "package": "audio",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "stopwatch",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "strikethrough-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "strip-html-tags",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "subnet-calculator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "svg-inspector",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "svg-optimizer",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "svg-to-png",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "svg-tools",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "temperature-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-analyzer",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-cleaner",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-diff",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-favicon",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-redactor",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-shadow-generator",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "text-to-pdf",
+   "package": "pdf-inspect",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "thread-splitter",
+   "package": "business-social",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "threshold-image",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "time-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "timer",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "timestamp-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "timezone-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "tip-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "title-case",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "tone-generator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "totp-generator",
+   "package": "privacy",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "trim-whitespace",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "tsv-to-csv",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "type-scale",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "unicode-converter",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "unicode-inspector",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "unit-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "unit-price",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "unix-timestamp",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "upc-barcode",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "uppercase",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "upside-down-text",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "url-cleaner",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "url-decoder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "url-encoder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "url-parser",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "user-agent",
+   "package": "runtime-http",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "utm-builder",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "utm-cleaner",
+   "package": "encoding",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "uuid-generator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "vat-calculator",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "vcard-qr",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-compress",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-converter",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-crop",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-frames",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-inspector",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-resize",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-rotate",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-speed",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-thumbnails",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-to-gif",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "video-trim",
+   "package": "video",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "viewport-calculator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "vignette-effect",
+   "package": "graphics-effects",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "voice-recorder",
+   "package": "capture",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "volume-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "webcam-photo",
+   "package": "capture",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "webcam-recorder",
+   "package": "capture",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "webp-to-jpg",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "webp-to-png",
+   "package": "graphics-core",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "week-number",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "weight-converter",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "weighted-average",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "whitespace-visualizer",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "wifi-qr",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "windows-window-frame",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "word-counter",
+   "package": "text-markdown",
+   "wave": 1,
+   "status": "verified",
+   "evidence": [
+    "swift test: CatalogTests/LocalToolTests",
+    "xcodebuild UITests ToolFlowTests (base64)"
+   ]
+  },
+  {
+   "slug": "working-days",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "world-clock",
+   "package": "utilities",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "x-header-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "x-post-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "xml-formatter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "xml-validator",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "yaml-formatter",
+   "package": "developer-code",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "yaml-json",
+   "package": "data",
+   "wave": 1,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "youtube-banner-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "youtube-thumbnail-image",
+   "package": "graphics-generators",
+   "wave": 2,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "zip-browser",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "zip-create",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  },
+  {
+   "slug": "zip-tool",
+   "package": "files",
+   "wave": 3,
+   "status": "untested",
+   "evidence": []
+  }
+ ]
+}

@@ -7,6 +7,7 @@ on:
       - ".github/workflows/native-verify.yml"
       - "src/core/**"
       - "scripts/validate-catalog.mjs"
+      - "scripts/generate-native-catalog.mjs"
   push:
     branches: [main]
     paths:
@@ -14,6 +15,7 @@ on:
       - ".github/workflows/native-verify.yml"
       - "src/core/**"
       - "scripts/validate-catalog.mjs"
+      - "scripts/generate-native-catalog.mjs"
 
 permissions:
   contents: read
@@ -34,6 +36,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node native/docs/catalog.mjs && node native/docs/check-vectors.mjs
+      - run: node scripts/generate-native-catalog.mjs --check && node native/docs/generate-work-packages.mjs --check && node native/docs/check-scorecard.mjs
 
   apple:
     runs-on: macos-26
@@ -47,6 +50,12 @@ jobs:
         working-directory: native/apple
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && node scripts/generate-native-catalog.mjs --check && node native/docs/generate-work-packages.mjs --check
+        working-directory: .
       - run: swift test
       - run: brew install xcodegen
       - run: xcodegen generate
