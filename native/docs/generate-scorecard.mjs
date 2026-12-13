@@ -11,7 +11,17 @@ const wp = JSON.parse(await readFile(path.join(dir, "work-packages.json"), "utf8
 const VERIFIED = new Set([
   "base64", "base64-decode", "url-encoder", "url-decoder", "html-entities",
   "word-counter", "character-counter", "line-counter", "remove-empty-lines",
+  // business-social (25): BusinessSocialTests green in isolation, lead-verified.
+  "bill-generator", "break-even-calculator", "caption-formatter", "commission-calculator",
+  "conversion-rate", "cpc-calculator", "cpm-calculator", "credit-note", "ctr-calculator",
+  "expense-report", "hashtag-formatter", "invoice-generator", "invoice-hours",
+  "line-break-formatter", "markup-calculator", "packing-slip", "profit-margin",
+  "proforma-invoice", "purchase-order", "quote-generator", "receipt-generator",
+  "revenue-calculator", "roas-calculator", "social-character-counter", "thread-splitter",
 ]);
+const PACKAGE_EVIDENCE = {
+  "business-social": ["swift test BusinessSocialTests 20/20 (lead isolated rerun)"],
+};
 // slug -> reason code for honest unsupported routes. Keep empty unless a
 // package gate proves a route cannot run natively.
 const UNSUPPORTED = new Map();
@@ -22,7 +32,7 @@ for (const [pkg, info] of Object.entries(wp.packages)) {
     if (UNSUPPORTED.has(slug)) {
       rows.push({ slug, package: pkg, wave: info.wave, status: "unsupported", reason: UNSUPPORTED.get(slug), evidence: [] });
     } else if (VERIFIED.has(slug)) {
-      rows.push({ slug, package: pkg, wave: info.wave, status: "verified", evidence: ["swift test: CatalogTests/LocalToolTests", "xcodebuild UITests ToolFlowTests (base64)"] });
+      rows.push({ slug, package: pkg, wave: info.wave, status: "verified", evidence: PACKAGE_EVIDENCE[pkg] ?? ["swift test: CatalogTests/LocalToolTests", "xcodebuild UITests ToolFlowTests (base64)"] });
     } else {
       rows.push({ slug, package: pkg, wave: info.wave, status: "untested", evidence: [] });
     }

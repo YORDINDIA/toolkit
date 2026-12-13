@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 9,
+  "verified": 34,
   "unsupported": 0,
-  "untested": 537
+  "untested": 512
  },
  "rows": [
   {
@@ -276,8 +276,10 @@
    "slug": "bill-generator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "binary-converter",
@@ -332,8 +334,10 @@
    "slug": "break-even-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "browser-info",
@@ -388,8 +392,10 @@
    "slug": "caption-formatter",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "case-converter",
@@ -482,8 +488,10 @@
    "slug": "commission-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "compound-interest",
@@ -524,8 +532,10 @@
    "slug": "conversion-rate",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "countdown-timer",
@@ -538,22 +548,28 @@
    "slug": "cpc-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "cpm-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "credit-note",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "cron-helper",
@@ -727,8 +743,10 @@
    "slug": "ctr-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "curl-converter",
@@ -916,8 +934,10 @@
    "slug": "expense-report",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "exponent-calculator",
@@ -1238,8 +1258,10 @@
    "slug": "hashtag-formatter",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "hex-decoder",
@@ -1563,15 +1585,19 @@
    "slug": "invoice-generator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "invoice-hours",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ip-converter",
@@ -1801,8 +1827,10 @@
    "slug": "line-break-formatter",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "line-counter",
@@ -1930,8 +1958,10 @@
    "slug": "markup-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "meme-generator",
@@ -2091,8 +2121,10 @@
    "slug": "packing-slip",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "palette-generator",
@@ -2644,15 +2676,19 @@
    "slug": "profit-margin",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "proforma-invoice",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "proportion-calculator",
@@ -2665,8 +2701,10 @@
    "slug": "purchase-order",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "px-to-rem",
@@ -2714,8 +2752,10 @@
    "slug": "quote-generator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-base64",
@@ -2784,8 +2824,10 @@
    "slug": "receipt-generator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "regex-escape",
@@ -2906,8 +2948,10 @@
    "slug": "revenue-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "reverse-audio",
@@ -2927,8 +2971,10 @@
    "slug": "roas-calculator",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "roi-calculator",
@@ -3130,8 +3176,10 @@
    "slug": "social-character-counter",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "social-image-maker",
@@ -3361,8 +3409,10 @@
    "slug": "thread-splitter",
    "package": "business-social",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test BusinessSocialTests 20/20 (lead isolated rerun)"
+   ]
   },
   {
    "slug": "threshold-image",
