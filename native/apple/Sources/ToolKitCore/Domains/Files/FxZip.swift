@@ -68,6 +68,7 @@ enum FxZip {
 
     static func inflate(_ data: Data, expectedSize: Int) -> Data? {
         if expectedSize == 0 { return Data() }
+        if data.isEmpty { return nil }
         let scratchSize = compression_decode_scratch_buffer_size(COMPRESSION_ZLIB)
         var scratch = [UInt8](repeating: 0, count: scratchSize)
         var dst = [UInt8](repeating: 0, count: expectedSize)

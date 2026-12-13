@@ -9,11 +9,11 @@ final class DesignFlowTests: XCTestCase {
 
     private func openTool(_ slug: String, query: String, in app: XCUIApplication) {
         let search = app.textFields["toolSearch"].firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertTrue(search.waitForExistence(timeout: 10), "No toolSearch field. Tree:\n\(app.debugDescription)")
         search.tap()
         search.typeText(query)
         let link = app.descendants(matching: .any)["open-" + slug].firstMatch
-        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        XCTAssertTrue(link.waitForExistence(timeout: 5), "No open-\(slug) link. Tree:\n\(app.debugDescription)")
         link.tap()
     }
 

@@ -6,7 +6,7 @@ final class ToolFlowTests: XCTestCase {
         app.launch()
 
         let search = app.textFields["toolSearch"].firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertTrue(search.waitForExistence(timeout: 10), "No toolSearch field. Tree:\n\(app.debugDescription)")
         search.tap()
         search.typeText("base64")
 
