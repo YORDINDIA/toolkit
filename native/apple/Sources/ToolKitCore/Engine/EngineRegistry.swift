@@ -1,0 +1,49 @@
+import Foundation
+
+/// Slug-keyed engine dispatch. Shared web implementations may be split
+/// across packages by slug, so factories register per-slug engines.
+/// Lead-owned file: workers add a factory `engines()` function in their
+/// package file and the lead merges it here after review.
+public enum EngineRegistry {
+    private static func packageFactories() -> [[String: any ToolEngine]] {
+        [
+            LegacyPackage.engines(),
+        ]
+    }
+
+    public static let enginesBySlug: [String: any ToolEngine] = {
+        var merged: [String: any ToolEngine] = [:]
+        for factory in packageFactories() {
+            for (slug, engine) in factory {
+                merged[slug] = engine
+            }
+        }
+        return merged
+    }()
+
+    public static func engine(for slug: String) -> any ToolEngine {
+        enginesBySlug[slug] ?? UnsupportedEngine(slug: slug)
+    }
+
+    public static func isSupported(slug: String) -> Bool {
+        enginesBySlug[slug] != nil
+    }
+
+    public static func run(
+        spec: ToolSpec,
+        text: String? = nil,
+        files: [NamedBytes] = [],
+        userValues: [String: OptionValue] = [:],
+        locale: String = "en",
+        progress: ProgressSink = NullProgressSink()
+    ) async throws -> ToolOutput {
+        let input = ToolInput(
+            slug: spec.id,
+            text: text,
+            files: files,
+            options: spec.optionBag(userValues: userValues),
+            locale: locale
+        )
+        return try await engine(for: spec.id).run(input, progress: progress)
+    }
+}
