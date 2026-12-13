@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 107,
+  "verified": 165,
   "unsupported": 0,
-  "untested": 439
+  "untested": 381
  },
  "rows": [
   {
@@ -660,106 +660,136 @@
    "slug": "csv-analyzer",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-chart",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-cleaner",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-delimiter-converter",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-duplicates",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-formatter",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-merge-columns",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-missing",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-sort-filter",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-split-column",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-studio",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-to-json",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-to-sql",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-to-tsv",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "csv-validator",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ctr-calculator",
@@ -804,8 +834,10 @@
    "slug": "decrypt-file",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "decrypt-text",
@@ -940,8 +972,10 @@
    "slug": "encrypt-file",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "encrypt-text",
@@ -954,15 +988,19 @@
    "slug": "exif-remover",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "exif-viewer",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "expense-report",
@@ -1079,8 +1117,10 @@
    "slug": "file-hash",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "file-inspector",
@@ -1297,8 +1337,10 @@
    "slug": "hash-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "hashtag-formatter",
@@ -1709,134 +1751,172 @@
    "slug": "json-diff",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-escape",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-flatten",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-formatter",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-minifier",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-path",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-schema",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-sort-keys",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-studio",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-to-csv",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-to-sql",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-to-typescript",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-unescape",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-unflatten",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-validator",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "json-viewer",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "jwt-decoder",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "jwt-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "jwt-inspect",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "kebab-case",
@@ -1849,8 +1929,10 @@
    "slug": "key-pair-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "keyboard-tester",
@@ -2053,15 +2135,19 @@
    "slug": "mock-csv",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mock-data-generator",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "mock-json",
@@ -2219,15 +2305,19 @@
    "slug": "passphrase-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "password-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "path-case",
@@ -2650,8 +2740,10 @@
    "slug": "percentile-calculator",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "phone-mockup",
@@ -2678,8 +2770,10 @@
    "slug": "pin-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pixel-art-maker",
@@ -2841,8 +2935,10 @@
    "slug": "random-base64",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-color",
@@ -2857,8 +2953,10 @@
    "slug": "random-hex",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "random-name",
@@ -2891,8 +2989,10 @@
    "slug": "random-string",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ratio-calculator",
@@ -3106,8 +3206,10 @@
    "slug": "rsa-key-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "rule-of-72",
@@ -3177,8 +3279,10 @@
    "slug": "secret-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "semver-calculator",
@@ -3383,22 +3487,28 @@
    "slug": "ssh-key-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "standard-deviation",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "statistics-calculator",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "stereo-to-mono",
@@ -3602,8 +3712,10 @@
    "slug": "totp-generator",
    "package": "privacy",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"
+   ]
   },
   {
    "slug": "trim-whitespace",
@@ -3616,8 +3728,10 @@
    "slug": "tsv-to-csv",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "type-scale",
@@ -4014,8 +4128,10 @@
    "slug": "yaml-json",
    "package": "data",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"
+   ]
   },
   {
    "slug": "youtube-banner-image",

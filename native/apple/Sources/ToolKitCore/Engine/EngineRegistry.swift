@@ -10,6 +10,8 @@ public enum EngineRegistry {
             LegacyPackage.engines(),
             BusinessSocialPackage.engines(),
             UtilitiesPackage.engines(),
+            PrivacyPackage.engines(),
+            DataPackage.engines(),
         ]
     }
 
