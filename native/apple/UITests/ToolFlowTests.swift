@@ -1,35 +1,39 @@
 import XCTest
 
 final class ToolFlowTests: XCTestCase {
-    func testLaunchAndEncode() throws {
+    func testSearchRunAndResult() throws {
         let app = XCUIApplication()
         app.launch()
-        let link = app.descendants(matching: .any)["open-base64"].firstMatch
-        XCTAssertTrue(link.waitForExistence(timeout: 10))
-        capture("01-catalog", in: app)
         #if os(macOS)
-        link.click()
-        #else
-        link.tap()
+        app.activate()
         #endif
+
+        let search = app.textFields["toolSearch"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10), "No toolSearch field. Tree:\n\(app.debugDescription)")
+        search.tap()
+        search.typeText("base64")
+
+        let link = app.descendants(matching: .any)["open-base64"].firstMatch
+        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        capture("01-search", in: app)
+
+        link.tap()
+
         let input = app.textViews["inputText"]
         XCTAssertTrue(input.waitForExistence(timeout: 5))
-        capture("02-editor", in: app)
-        #if os(macOS)
-        input.click()
-        #else
         input.tap()
-        #endif
         input.typeText("ToolKit")
-        #if os(macOS)
-        app.buttons["runTool"].click()
-        #else
-        if app.keyboards.firstMatch.exists && app.buttons["Done"].exists { app.buttons["Done"].tap() }
+        if app.keyboards.firstMatch.exists && app.buttons["Done"].exists {
+            app.buttons["Done"].tap()
+        }
+        capture("02-workspace", in: app)
+
         app.buttons["runTool"].tap()
-        #endif
-        let output = app.staticTexts["toolResult"]
+
+        let output = app.descendants(matching: .any)["toolResult"].firstMatch
+        XCTAssertTrue(output.waitForExistence(timeout: 8))
         let matches = NSPredicate(format: "exists == true AND (label == %@ OR value == %@)", "VG9vbEtpdA==", "VG9vbEtpdA==")
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: matches, object: output)], timeout: 5), .completed)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: matches, object: output)], timeout: 8), .completed)
         capture("03-result", in: app)
     }
 
