@@ -2,9 +2,9 @@
  "schema": 1,
  "total": 546,
  "counts": {
-  "verified": 165,
+  "verified": 222,
   "unsupported": 0,
-  "untested": 381
+  "untested": 324
  },
  "rows": [
   {
@@ -403,8 +403,10 @@
    "slug": "camel-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "caption-formatter",
@@ -436,15 +438,19 @@
    "slug": "chmod-calculator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "cidr-splitter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "circle-crop",
@@ -457,8 +463,10 @@
    "slug": "clamp-generator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "code-point-converter",
@@ -471,8 +479,10 @@
    "slug": "code-to-image",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "color-blindness-simulator",
@@ -492,8 +502,10 @@
    "slug": "color-tools",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "colorize-image",
@@ -524,8 +536,10 @@
    "slug": "constant-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "contact-sheet",
@@ -538,15 +552,19 @@
    "slug": "contrast-checker",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "conventional-commit",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "conversion-rate",
@@ -597,8 +615,10 @@
    "slug": "cron-helper",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-blob-generator",
@@ -618,15 +638,19 @@
    "slug": "css-formatter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-minifier",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "css-noise-generator",
@@ -859,8 +883,10 @@
    "slug": "diff-checker",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "discount-calculator",
@@ -882,8 +908,10 @@
    "slug": "dot-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "dpi-calculator",
@@ -1260,29 +1288,37 @@
    "slug": "git-branch-name",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "git-commands",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "github-url-parser",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gitignore-generator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "glassmorphism-generator",
@@ -1295,8 +1331,10 @@
    "slug": "golden-ratio",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "gradient-generator",
@@ -1323,8 +1361,10 @@
    "slug": "grid-calculator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "halftone-generator",
@@ -1369,8 +1409,10 @@
    "slug": "hex-viewer",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "html-decode",
@@ -1393,15 +1435,19 @@
    "slug": "html-formatter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "html-minifier",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "html-playground",
@@ -1693,22 +1739,28 @@
    "slug": "ip-converter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ip-range-to-cidr",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ipv6-calculator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "iso-8601-formatter",
@@ -1922,8 +1974,10 @@
    "slug": "kebab-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "key-pair-generator",
@@ -2026,8 +2080,10 @@
    "slug": "lowercase",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "macos-window-frame",
@@ -2153,8 +2209,10 @@
    "slug": "mock-json",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "modulo-calculator",
@@ -2192,8 +2250,10 @@
    "slug": "nanoid-generator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "neo-brutalism-generator",
@@ -2259,8 +2319,10 @@
    "slug": "og-image-maker",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pace-calculator",
@@ -2298,8 +2360,10 @@
    "slug": "pascal-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "passphrase-generator",
@@ -2323,8 +2387,10 @@
    "slug": "path-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "pattern-generator",
@@ -2882,8 +2948,10 @@
    "slug": "px-to-rem",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "qr-generator",
@@ -3023,36 +3091,46 @@
    "slug": "regex-escape",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "regex-library",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "regex-match-extractor",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "regex-splitter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "regex-tester",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "relative-time",
@@ -3288,22 +3366,28 @@
    "slug": "semver-calculator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "semver-parser",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sentence-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sentence-counter",
@@ -3362,8 +3446,10 @@
    "slug": "slug-generator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "small-caps-text",
@@ -3383,8 +3469,10 @@
    "slug": "snake-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "social-character-counter",
@@ -3459,29 +3547,37 @@
    "slug": "sql-formatter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sql-in-clause",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sql-insert-generator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "sql-minifier",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "ssh-key-generator",
@@ -3544,8 +3640,10 @@
    "slug": "subnet-calculator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "svg-inspector",
@@ -3696,8 +3794,10 @@
    "slug": "title-case",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "tone-generator",
@@ -3790,8 +3890,10 @@
    "slug": "uppercase",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "upside-down-text",
@@ -3859,8 +3961,10 @@
    "slug": "uuid-generator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "vat-calculator",
@@ -3959,8 +4063,10 @@
    "slug": "viewport-calculator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "vignette-effect",
@@ -4044,8 +4150,10 @@
    "slug": "whitespace-visualizer",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "wifi-qr",
@@ -4107,22 +4215,28 @@
    "slug": "xml-formatter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "xml-validator",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "yaml-formatter",
    "package": "developer-code",
    "wave": 1,
-   "status": "untested",
-   "evidence": []
+   "status": "verified",
+   "evidence": [
+    "swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"
+   ]
   },
   {
    "slug": "yaml-json",

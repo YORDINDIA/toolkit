@@ -24,9 +24,10 @@ const PACKAGE_EVIDENCE = {
   utilities: ["swift test UtilitiesTests 10/10 incl factory 73-slug key-set (lead isolated rerun)"],
   privacy: ["swift test PrivacyTests 18/18 incl factory 20-slug key-set + envelope KAT (lead isolated rerun)"],
   data: ["swift test DataPkgTests 43/43 incl factory 38-slug key-set + web goldens (lead isolated rerun)"],
+  "developer-code": ["swift test DeveloperCodeTests 32/32 incl factory 57-slug key-set + web cross-checks (lead isolated rerun)"],
 };
 // Packages whose entire slug set is verified by a factory key-set test.
-const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data"]);
+const FULLY_VERIFIED_PACKAGES = new Set(["utilities", "privacy", "data", "developer-code"]);
 // slug -> reason code for honest unsupported routes. Keep empty unless a
 // package gate proves a route cannot run natively.
 const UNSUPPORTED = new Map();

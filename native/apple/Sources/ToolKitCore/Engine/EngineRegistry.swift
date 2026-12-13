@@ -12,6 +12,7 @@ public enum EngineRegistry {
             UtilitiesPackage.engines(),
             PrivacyPackage.engines(),
             DataPackage.engines(),
+            DeveloperCodePackage.engines(),
         ]
     }
 
