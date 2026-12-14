@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyhole, Search as SearchIcon, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Coffee, Heart, Image as ImageIcon, LockKeyhole, Search as SearchIcon, ShieldCheck, Star } from "lucide-react";
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { registry } from "../lib/bridge";
 import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
@@ -228,6 +228,9 @@ export function Home() {
           <button className="link" onClick={() => navigate("/settings")}>{t("nav.settings")}</button>
           <button className="link" onClick={() => navigate("/contact")}>{t("nav.contact")}</button>
           <button className="link" onClick={() => navigate("/shortcuts")}>{t("nav.shortcuts")}</button>
+          <a className="link inline-flex items-center gap-1.5" href="https://buymeacoffee.com/sakshammittal" target="_blank" rel="noreferrer" aria-label="Buy me a coffee (opens in a new tab)">
+            <Coffee size={15} aria-hidden="true" /> Buy me a coffee
+          </a>
         </nav>
       </footer>
     </>
