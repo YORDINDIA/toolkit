@@ -15,25 +15,6 @@ import { useApp } from "../lib/context";
 import { searchShortcut } from "../lib/platform";
 import { cn } from "../../lib/utils";
 
-/** macOS-style title bar that keeps the web build visually native on a Mac. The whole bar is decorative, so screen readers skip it. */
-export function MacTitlebar() {
-  const { t } = useApp();
-  return (
-    <div className="grid h-11 grid-cols-[1fr_auto_1fr] items-center border-b border-border bg-card/90 px-3.5 text-[13px] text-muted-foreground backdrop-blur max-[620.98px]:h-[38px]" aria-hidden="true">
-      <div className="flex items-center gap-2" aria-hidden="true">
-        <span className="size-3 rounded-full bg-[#ff5f57] shadow-[inset_0_0_0_1px_rgba(0,0,0,.14)] max-[620.98px]:size-2.5" />
-        <span className="size-3 rounded-full bg-[#febc2e] shadow-[inset_0_0_0_1px_rgba(0,0,0,.14)] max-[620.98px]:size-2.5" />
-        <span className="size-3 rounded-full bg-[#28c840] shadow-[inset_0_0_0_1px_rgba(0,0,0,.14)] max-[620.98px]:size-2.5" />
-      </div>
-      <div className="flex items-center gap-[7px] text-[13px] tracking-[-0.01em] text-foreground">
-        <span className="grid size-5 place-items-center rounded-md bg-foreground font-semibold text-background">T</span>
-        <strong>ToolKit</strong>
-      </div>
-      <span className="inline-flex items-center justify-self-end gap-[7px] text-[11px] max-[620.98px]:hidden"><span className="pulse-dot" /> {t("status.local")}</span>
-    </div>
-  );
-}
-
 function usePopover() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -43,7 +24,11 @@ function usePopover() {
       if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.stopPropagation(); setOpen(false); }
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setOpen(false);
+        ref.current?.querySelector("button")?.focus();
+      }
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey, true);
@@ -59,7 +44,7 @@ const iconBtnClass =
   "inline-grid size-10 shrink-0 place-items-center rounded-md border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-secondary hover:text-foreground";
 
 const popoverClass =
-  "absolute end-0 top-[calc(100%+10px)] z-[60] min-w-[220px] rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-md";
+  "absolute end-0 top-[calc(100%+10px)] z-[60] min-w-[220px] max-h-[calc(100dvh-160px)] overflow-y-auto max-[620.98px]:end-4 max-[620.98px]:top-full rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-md";
 
 const popoverItemClass = (active?: boolean) =>
   cn(
@@ -188,37 +173,35 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
   const lang = usePopover();
   const local = usePopover();
   const crumbs = breadcrumbs(location);
+  const shortcut = searchShortcut();
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur max-[720.98px]:gap-2">
-      <button className={cn(iconBtnClass, "menu-trigger hidden max-[720.98px]:inline-grid")} onClick={onOpenDrawer} aria-label={t("shell.openNav")}><Menu size={18} /></button>
-      <button className="inline-flex shrink-0 items-baseline gap-0.5 text-[19px] font-semibold tracking-tight min-[721px]:hidden" dir="ltr" onClick={() => navigate("/")} aria-label={t("shell.homeLabel")}>
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur max-[720.98px]:gap-2 max-[480.98px]:gap-1 max-[480.98px]:px-2">
+      <button className={cn(iconBtnClass, "menu-trigger hidden max-[900.98px]:inline-grid")} onClick={onOpenDrawer} aria-label={t("shell.openNav")}><Menu size={18} /></button>
+      <button className="inline-flex shrink-0 items-baseline text-[19px] font-semibold tracking-tight min-[721px]:hidden" dir="ltr" onClick={() => navigate("/")} aria-label={t("shell.homeLabel")}>
         Tool<em className="not-italic text-accent-ink">Kit</em>
       </button>
-      <nav className="breadcrumbs flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground max-[620.98px]:hidden" aria-label={t("shell.breadcrumb")}>
+      <nav className="breadcrumbs flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap text-sm text-muted-foreground max-[720.98px]:hidden" aria-label={t("shell.breadcrumb")}>
         {crumbs.map((crumb, index) => (
-          <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-2">
+          <span key={`${crumb.label}-${index}`} className="inline-flex min-w-0 items-center gap-2 first:shrink-0">
             {index > 0 && <span className="text-muted-foreground/60" aria-hidden="true">/</span>}
             {crumb.path && index < crumbs.length - 1
-              ? <button className="hover:text-foreground max-[720.98px]:hidden" onClick={() => navigate(crumb.path!)}>{crumb.label}</button>
+              ? <button className="truncate hover:text-foreground" onClick={() => navigate(crumb.path!)}>{crumb.label}</button>
               : <strong className="truncate font-semibold text-foreground">{crumb.label}</strong>}
           </span>
         ))}
       </nav>
       <span className="flex-1" />
       <button
-        className="search-pill flex h-9 w-[min(420px,40vw)] min-w-[180px] items-center gap-2 rounded-md border border-border bg-card px-3 text-start text-[13px] text-muted-foreground shadow-sm transition-colors hover:border-field-line hover:text-foreground max-[900.98px]:w-auto max-[900.98px]:min-w-0 max-[720.98px]:size-10 max-[720.98px]:justify-center max-[720.98px]:rounded-full max-[720.98px]:px-0"
+        className="search-pill flex h-9 w-[min(420px,40vw)] min-w-[180px] items-center gap-2 rounded-md border border-border bg-card px-3 text-start text-[13px] text-muted-foreground shadow-sm transition-colors hover:border-field-line hover:text-foreground max-[1100px]:size-10 max-[1100px]:min-w-10 max-[1100px]:justify-center max-[1100px]:px-0"
         onClick={() => setPaletteOpen(true)}
-        // Keep the accessible name aligned with the visible label. The
-        // keyboard hint is supplementary content and must not change the
-        // button name for label-content-name checks.
-        aria-label={t("palette.placeholder")}
+        aria-label={`${t("palette.placeholder")} ${shortcut}`}
       >
         <Search size={16} className="shrink-0" />
-        <span className="flex-1 truncate max-[900.98px]:hidden">{t("palette.placeholder")}</span>
-        <kbd className="max-[900.98px]:hidden">{searchShortcut()}</kbd>
+        <span className="flex-1 truncate max-[1100px]:hidden">{t("palette.placeholder")}</span>
+        <kbd className="max-[1100px]:hidden">{shortcut}</kbd>
       </button>
-      <div className="flex shrink-0 items-center gap-2 max-[720.98px]:gap-1.5">
-        <div className="lang-picker relative" ref={lang.ref}>
+      <div className="flex shrink-0 items-center gap-2 max-[720.98px]:gap-1">
+        <div className="lang-picker relative max-[620.98px]:static" ref={lang.ref}>
           <button className={iconBtnClass} onClick={() => lang.setOpen(!lang.open)} aria-label={t("shell.language")} aria-expanded={lang.open} aria-haspopup="menu">
             <Languages size={17} />
           </button>
@@ -242,15 +225,16 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
             </div>
           )}
         </div>
-        <div className="relative" ref={local.ref}>
+        <div className="relative max-[620.98px]:static max-[379.98px]:hidden" ref={local.ref}>
           <button
-            className="inline-flex h-10 items-center gap-[7px] rounded-md border border-border bg-card px-3 text-[13px] font-medium text-muted-foreground shadow-sm transition-colors hover:border-field-line hover:text-foreground max-[720.98px]:px-2.5"
+            className="inline-flex h-10 items-center gap-[7px] rounded-md border border-border bg-card px-3 text-[13px] font-medium text-muted-foreground shadow-sm transition-colors hover:border-field-line hover:text-foreground max-[720.98px]:px-2.5 max-[480.98px]:w-10 max-[480.98px]:justify-center"
             onClick={() => local.setOpen(!local.open)}
             aria-label={t("status.local")}
             aria-expanded={local.open}
             aria-haspopup="dialog"
           >
-            <span className="pulse-dot" aria-hidden="true" />
+            <ShieldCheck className="hidden max-[480.98px]:block" size={17} aria-hidden="true" />
+            <span className="pulse-dot max-[480.98px]:hidden" aria-hidden="true" />
             <span className="max-[480.98px]:hidden">{t("status.local")}</span>
           </button>
           {local.open && (
@@ -374,7 +358,7 @@ export function MobileBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
   ];
   return (
     <nav
-      className="bottom-tabs fixed inset-x-3 bottom-[calc(10px+env(safe-area-inset-bottom,0px))] z-40 grid h-[60px] grid-cols-5 min-[901px]:hidden gap-1 rounded-full border border-border bg-card/95 p-[5px] shadow-lg backdrop-blur"
+      className="bottom-tabs fixed inset-x-3 bottom-[calc(10px+env(safe-area-inset-bottom,0px))] z-40 grid h-[60px] grid-cols-5 min-[901px]:hidden gap-1 max-[360px]:inset-x-1 max-[360px]:gap-0 rounded-full border border-border bg-card/95 p-[5px] shadow-lg backdrop-blur"
       aria-label={t("shell.mobileNav")}
     >
       {items.map(({ path, label, icon: Icon, action }) => {
@@ -384,13 +368,13 @@ export function MobileBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
           <button
             key={path}
             className={cn(
-              "bottom-tabs__item flex flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-medium text-muted-foreground transition-colors [&_svg]:size-[18px]",
+              "bottom-tabs__item flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-medium text-muted-foreground transition-colors [&_svg]:size-[18px]",
               active && "bg-primary/15 font-semibold text-accent-ink",
             )}
             onClick={action ?? (() => navigate(path))}
             aria-current={active ? "page" : undefined}
           >
-            <Icon /><span>{label}</span>
+            <Icon /><span className="max-w-full text-balance leading-3">{label}</span>
           </button>
         );
       })}
@@ -401,12 +385,15 @@ export function MobileBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
 export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { location, favorites, recentTools, t, navigate } = useApp();
   const categories = registry().CATEGORY_META;
+  const drawer = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+    const opener = document.activeElement;
+    drawer.current?.querySelector("button")?.focus();
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, [open]);
   if (!open) return null;
   const go = (path: string) => { navigate(path); onClose(); };
   const itemClass = (active: boolean) =>
@@ -421,8 +408,28 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
   );
   return (
     <>
-      <button className="drawer-scrim fixed inset-0 z-[70] block bg-black/40" onClick={onClose} aria-label={t("shell.closeNav")} />
-      <aside className="drawer fixed bottom-0 start-0 top-0 z-[71] flex w-[min(300px,84vw)] flex-col border-e border-sidebar-border bg-sidebar p-4 shadow-lg" aria-label={t("shell.allNav")}>
+      <button tabIndex={-1} aria-hidden="true" className="drawer-scrim fixed inset-0 z-[70] block bg-black/40" onClick={onClose} aria-label={t("shell.closeNav")} />
+      <aside
+        ref={drawer}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("shell.allNav")}
+        className="drawer fixed bottom-0 start-0 top-0 z-[71] flex w-[min(300px,84vw)] flex-col border-e border-sidebar-border bg-sidebar p-4 shadow-lg"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            onClose();
+          }
+          if (event.key !== "Tab") return;
+          const buttons = event.currentTarget.querySelectorAll("button");
+          const first = buttons[0];
+          const last = buttons[buttons.length - 1];
+          if (event.target === (event.shiftKey ? first : last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          }
+        }}
+      >
         <div className="mb-3.5 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight" dir="ltr">
             <span className="grid size-7 place-items-center rounded-md bg-primary text-[13px] font-bold text-primary-foreground">T</span>
@@ -430,7 +437,7 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
           </span>
           <button className={iconBtnClass} onClick={onClose} aria-label={t("shell.closeNav")}><X size={17} /></button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="space-y-1">
             {item("/", t("nav.home"), Home)}
             {item("/favorites", t("nav.favorites"), Heart, favorites.length)}

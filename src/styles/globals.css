@@ -627,9 +627,7 @@ html[dir="rtl"] { --dir: -1; }
 @layer components {
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-  .native-window .mac-titlebar { display: none; }
   body { display: flow-root; }
-  .native-window .native-window-host { width: 100%; min-height: 100dvh; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
 
   .eyebrow { display: inline-flex; align-items: center; gap: 9px; }
   .graph-paper { background-color: var(--card); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 22px 22px; }
@@ -743,14 +741,13 @@ html[dir="rtl"] { --dir: -1; }
 
   .universal-drop { overflow: hidden; }
   .universal-drop__main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .8fr); }
-  .drop-target { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 248px; padding: 26px; border-inline-end: 1px solid var(--border); transition: background var(--t-fast) var(--ease); }
+  .drop-target { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: clamp(16px, 2vw, 24px); transition: background var(--t-fast) var(--ease); }
+  .universal-drop.is-empty { border: 1px dashed var(--field-line); }
   .drop-target.is-hot, .universal-drop.is-hot { background: var(--accent-soft); }
-  .drop-target__head { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 6px; }
-  .drop-target__icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius); color: var(--accent-ink); background: var(--accent-soft); }
-  .drop-target__spot { width: 88px; height: 64px; object-fit: contain; opacity: .92; }
-  .drop-target strong { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .drop-target strong { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
   .drop-target > span.muted { font-size: 13px; }
-  .drop-target__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+  .drop-target__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .drop-target__actions .btn { min-height: 40px; }
   .universal-drop__side { padding: 24px; background: var(--secondary); }
   .universal-drop__side .micro + .micro { display: block; margin-top: 18px; }
   .universal-drop__hint { margin: 8px 0 0; font-size: 13px; line-height: 1.55; }
@@ -770,13 +767,13 @@ html[dir="rtl"] { --dir: -1; }
     .settings-card:last-child { grid-column: auto; }
     .simple-hero { padding-top: 40px; }
     .universal-drop__main { grid-template-columns: 1fr; }
-    .drop-target { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+
   }
   @media (max-width: 620px) {
     .setting-row { flex-direction: column; align-items: flex-start; }
     .palette__footer { gap: 10px; font-size: 10px; }
     .shortcut-row { gap: 10px; font-size: 12px; }
-    .drop-target__spot { width: 64px; height: 48px; }
+    .drop-target__actions .btn { flex-grow: 1; min-height: 44px; padding-inline: 8px; }
     .your-tools--empty, .recent-files--empty { flex-wrap: wrap; }
   }
 }

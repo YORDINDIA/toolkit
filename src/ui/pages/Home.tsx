@@ -1,27 +1,24 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Coffee, Heart, Image as ImageIcon, LockKeyhole, Search as SearchIcon, ShieldCheck, Star } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, BookOpen, Coffee, Heart, Image as ImageIcon, LockKeyhole, ShieldCheck, Star } from "lucide-react";
 import type { CategoryId, ToolSpec } from "../../core/types";
 import { registry } from "../lib/bridge";
 import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
-import { categoryIcon, toolIcon } from "../lib/categoryMeta";
+import { toolIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
 import { bytes, fileExtension, timeAgo } from "../lib/format";
-import { searchShortcut } from "../lib/platform";
-import { AccentHeading, CategoryBadge, CoverArt, SectionHead, StatStrip, ToolRow } from "../components/Primitives";
+import { AccentHeading, CategoryBadge, CoverArt, SectionHead, ToolRow } from "../components/Primitives";
 import { UniversalDrop } from "../components/UniversalDrop";
 import { cn } from "../../lib/utils";
 import { asset } from "../../core/routes";
 
-const sectionClass = "mt-14 md:mt-20";
+const sectionClass = "mt-10 md:mt-12";
 
 export function Home() {
   const api = registry();
   // Categories with no tools (Career) are hidden until they have tools.
   const categories = visibleCategories(api.CATEGORY_META);
-  // The stat represents the complete catalog, including empty sponsor-only categories.
-  // Browse cards intentionally use visibleCategories and remain tool-focused.
-  const categoryCount = api.CATEGORY_META.length;
   const toolCount = publicToolCount(api.TOOLS);
-  const { t, navigate, favorites, recentFiles, locale, openTool, openCategory, setPaletteOpen, toggleFavorite } = useApp();
+  const { t, navigate, favorites, recentFiles, locale, openTool, toggleFavorite } = useApp();
   const resolve = (id: string) => api.findTool(id) ?? api.TOOLS.find((tool) => tool.id === id);
   const quick = (api.FEATURED_IDS.length ? api.FEATURED_IDS : ["image-compress", "json-studio", "regex-tester", "pdf-merge", "word-counter", "qr-generator", "color-tools", "unit-converter"])
     .map(resolve).filter(Boolean) as ToolSpec[];
@@ -31,87 +28,81 @@ export function Home() {
     "pdf-to-text", "image-to-pdf", "case-converter", "url-encoder",
   ]).map(resolve).filter(Boolean) as ToolSpec[];
   const favoriteTools = favorites.map(resolve).filter(Boolean) as ToolSpec[];
-  const launchCategories = ["media", "images", "pdf", "data", "developer", "files", "utilities"]
-    .map((id) => categories.find((category) => category.id === id))
-    .filter(Boolean);
+  // Keep the suggestion buttons in place while users save tools. On their
+  // next visit, show their saved list before the quick actions.
+  const [showSavedFirst] = useState(() => favoriteTools.length > 0);
+  const yourTools = (
+    <section className={sectionClass}>
+      <SectionHead
+        title={t("home.yourTools")}
+        detail={t("home.favoritesDetail")}
+        action={<button className="link" onClick={() => navigate("/favorites")}>{t("home.allFavorites")} <ArrowUpRight className="icon-flip" size={13} /></button>}
+      />
+      {showSavedFirst && favoriteTools.length ? (
+        <div className="your-tools card overflow-hidden">
+          {favoriteTools.slice(0, 5).map((tool) => <ToolRow key={tool.id} tool={tool} showCategory pinned />)}
+        </div>
+      ) : (
+        <div className="your-tools your-tools--empty card flex flex-col items-start gap-3 p-6">
+          <div className="grid size-11 place-items-center rounded-lg bg-primary/15 text-accent-ink [&_svg]:size-[22px]"><Heart size={22} /></div>
+          <div><strong className="tile-title">{t("home.starTitle")}</strong><p className="mt-1 text-sm text-muted-foreground">{t("home.starBody")}</p></div>
+          <div className="flex flex-wrap gap-2">
+            {quickTools.slice(0, 3).map((tool) => (
+              <button key={tool.id} className="chip" aria-pressed={favorites.includes(tool.id)} onClick={() => toggleFavorite(tool.id)}>
+                <Star size={13} fill={favorites.includes(tool.id) ? "currentColor" : "none"} /> {tool.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
 
   return (
     <>
-      <section className="hero pt-10 md:pt-16">
-        <div className="flex items-start justify-between gap-8">
+      <section className="hero pt-4 md:pt-7">
+        <div className="mb-5 flex items-center justify-between gap-6 md:mb-6">
           <div className="min-w-0 max-w-3xl">
-            <p className="micro flex items-center gap-2"><span className="pulse-dot" /> {t("home.eyebrow")} · {t("status.ready")}</p>
-            <AccentHeading as="h1" className="display-xl mt-4">{t("home.heroTitle")}</AccentHeading>
-            <p className="lede mt-4">{t("home.lede")}</p>
-            <div className="hero__actions mt-6 flex flex-wrap gap-3">
+            <AccentHeading as="h1" className="text-balance">{t("home.title")}</AccentHeading>
+            <p className="lede mt-3">{t("home.lede")}</p>
+            <div className="hero__actions mt-4 flex flex-wrap gap-2">
               <a className="btn btn--primary" href="#browse">
                 {t("home.browseTools", { count: toolCount })} <ArrowRight className="icon-flip" size={16} />
               </a>
-              <button className="btn btn--quiet" onClick={() => navigate("/favorites")}>
-                {t("home.yourTools")} <Star size={15} />
-              </button>
+              {favoriteTools.length > 0 && (
+                <button className="btn btn--quiet" onClick={() => navigate("/favorites")}>
+                  <Heart size={15} /> {t("nav.favorites")}
+                </button>
+              )}
             </div>
           </div>
-          <figure className="hidden w-[320px] shrink-0 lg:block xl:w-[360px]">
-            <img className="aspect-[3/2] w-full rounded-xl border border-border bg-card object-cover" src={asset("/art/home-hero.webp")} alt="" width={1200} height={800} loading="lazy" decoding="async" />
+          <figure className="hidden w-56 shrink-0 lg:block xl:w-72">
+            <img className="aspect-[3/2] w-full rounded-xl border border-border bg-card object-cover" src={asset("/art/home-hero.webp")} alt="" width={1200} height={800} decoding="async" />
           </figure>
         </div>
-        <div className="mt-8 max-w-3xl">
-          <UniversalDrop />
-          <p className="micro mt-3 flex items-center gap-2"><span className="pulse-dot" />{t("home.localByDesign")} · {t("home.noAccountNoUpload")}</p>
-        </div>
+        <UniversalDrop />
       </section>
 
-      <div className="mac-launcher mt-8 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-sm lg:flex-row lg:items-center">
-        <p className="micro shrink-0" dir="ltr">ToolKit</p>
-        <button className="mac-launcher__search flex h-10 min-w-0 flex-1 items-center gap-2.5 rounded-md border border-input bg-background px-3 text-start text-sm text-muted-foreground shadow-sm transition-colors hover:border-field-line hover:text-foreground" onClick={() => setPaletteOpen(true)}>
-          <span className="mac-launcher__search-icon shrink-0 [&_svg]:size-4"><SearchIcon /></span>
-          <span className="flex-1 truncate">{t("palette.placeholder")}</span>
-          <kbd>{searchShortcut()}</kbd>
-        </button>
-        <div className="mac-launcher__categories flex flex-wrap gap-1.5" role="group" aria-label={t("nav.categories")}>
-          {launchCategories.map((category) => {
-            if (!category) return null;
-            const Icon = categoryIcon(category.id);
-            return (
-              <button key={category.id} className="mac-launcher__category inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-[13px] font-medium transition-colors hover:bg-secondary" onClick={() => openCategory(category.id)}>
-                <Icon size={15} />
-                <span>{category.label}</span>
-                <small className="font-mono text-[11px] text-muted-foreground tnum">{folderToolCount(api.toolsForCategory, category.id)}</small>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {showSavedFirst && yourTools}
 
-      <section className={cn(sectionClass, "mt-10 md:mt-12")} aria-label={t("home.workspaceNumbers")}>
-        <StatStrip items={[
-          { value: String(toolCount), label: t("common.tools") },
-          { value: String(categoryCount), label: t("nav.categories") },
-          { value: "0", label: t("home.statUploads") },
-        ]} />
-      </section>
-
-      <section className={sectionClass}>
-        <SectionHead title={t("home.quick")} detail={t("home.quickActionsDetail")} />
-        <div className="quick-grid grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {quickTools.map((tool, index) => {
-            return (
-              <button
-                key={tool.id}
-                data-qa="card-lift" className={cn("quick-card card card--lift group flex flex-col items-start gap-2 p-5 text-start transition-shadow hover:shadow-md", tool.featured && "border-primary/40")}
-                onClick={() => openTool(tool.id)}
-              >
-                <span className="flex w-full items-center justify-between">
-                  <span className="micro">{String(index + 1).padStart(2, "0")}</span>
-                  <CoverArt category={tool.category} label={tool.name} toolId={tool.id} fallbackIcon={toolIcon(tool)} className="size-9 [&_svg]:size-[17px]" />
-                </span>
-                <strong className="tile-title">{tool.name}</strong>
-                <span className="line-clamp-2 text-sm text-muted-foreground">{tool.description}</span>
-                <span className="micro mt-auto inline-flex items-center gap-1 pt-2">{t("action.open")} <ArrowUpRight className="icon-flip" size={12} /></span>
-              </button>
-            );
-          })}
+      <section className="mt-7 md:mt-9">
+        <AccentHeading className="mb-4">{t("home.quick")}</AccentHeading>
+        <div className="quick-grid grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {quickTools.map((tool) => (
+            <button
+              key={tool.id}
+              data-qa="card-lift"
+              className="quick-card card card--lift group flex items-center gap-3 p-4 text-start transition-shadow hover:shadow-md"
+              onClick={() => openTool(tool.id)}
+            >
+              <CoverArt category={tool.category} label={tool.name} toolId={tool.id} fallbackIcon={toolIcon(tool)} className="size-11 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <strong className="block font-semibold tracking-tight">{tool.name}</strong>
+                <span className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{tool.description}</span>
+              </span>
+              <ArrowRight className="icon-flip shrink-0 text-muted-foreground group-hover:text-accent-ink" size={16} />
+            </button>
+          ))}
         </div>
       </section>
 
@@ -141,28 +132,7 @@ export function Home() {
         )}
       </section>
 
-      <section className={sectionClass}>
-        <SectionHead
-          title={t("home.yourTools")}
-          detail={t("home.favoritesDetail")}
-          action={<button className="link" onClick={() => navigate("/favorites")}>{t("home.allFavorites")} <ArrowUpRight className="icon-flip" size={13} /></button>}
-        />
-        {favoriteTools.length ? (
-          <div className="your-tools card overflow-hidden">
-            {favoriteTools.slice(0, 5).map((tool) => <ToolRow key={tool.id} tool={tool} showCategory pinned />)}
-          </div>
-        ) : (
-          <div className="your-tools your-tools--empty card flex flex-col items-start gap-3 p-6">
-            <div className="grid size-11 place-items-center rounded-lg bg-primary/15 text-accent-ink [&_svg]:size-[22px]"><Heart size={22} /></div>
-            <div><strong className="tile-title">{t("home.starTitle")}</strong><p className="mt-1 text-sm text-muted-foreground">{t("home.starBody")}</p></div>
-            <div className="flex flex-wrap gap-2">
-              {quickTools.slice(0, 3).map((tool) => (
-                <button key={tool.id} className="chip" onClick={() => toggleFavorite(tool.id)}><Star size={13} /> {tool.name}</button>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
+      {!showSavedFirst && yourTools}
 
       <section className={sectionClass}>
         <SectionHead
@@ -184,7 +154,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className={sectionClass} id="browse">
+      <section className={cn(sectionClass, "scroll-mt-20")} id="browse">
         <SectionHead
           title={t("home.browse")}
           detail={t("home.browseDetail", { count: categories.length })}

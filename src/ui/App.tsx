@@ -8,7 +8,7 @@ import { getRegisteredSurface, installShortcuts, isToolSurfaceReady, loadToolSur
 import { AppContext, type Handoff } from "./lib/context";
 import { collectDroppedFiles } from "./lib/recommend";
 import { pageTitle } from "./lib/pageTitle";
-import { MacTitlebar, Rail, TopBar, MobileBar, Drawer } from "./components/Shell";
+import { Rail, TopBar, MobileBar, Drawer } from "./components/Shell";
 import { CommandPalette } from "./components/CommandPalette";
 import { readClipboard } from "./components/UniversalDrop";
 import { Home } from "./pages/Home";
@@ -334,9 +334,7 @@ export default function App() {
   return (
     <AppContext.Provider value={context}>
       {prefsReady ? (
-      <div className="native-window-host mx-auto flex min-h-dvh w-full max-w-[1680px] flex-col border-border bg-background md:my-3 md:min-h-[calc(100dvh-24px)] md:overflow-clip md:rounded-2xl md:border md:shadow-xl">
-        <MacTitlebar />
-        <div className={`flex flex-1 items-start${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
+        <div className={`flex min-h-dvh w-full items-start${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
           <Rail />
           <main className="min-w-0 flex-1" id="main">
             <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
@@ -360,7 +358,6 @@ export default function App() {
             </div>
           )}
         </div>
-      </div>
       ) : (
         <div className="app-boot" role="status">
           <span className="pulse-dot" />
