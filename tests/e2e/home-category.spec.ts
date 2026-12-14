@@ -30,8 +30,9 @@ test.describe("home", () => {
         const bottom = drop.y + drop.height;
         test.info().annotations.push({ type: "drop-card-bottom", description: `${lang} ${viewport.width}x${viewport.height}: ${Math.round(bottom)}px` });
         expect(bottom, "drop card bottom").toBeLessThanOrEqual(viewport.height);
-        const hero = await boxOf(page, ".hero");
-        expect(hero.height, "hero height").toBeGreaterThanOrEqual(0.6 * viewport.height);
+        const tabs = await page.locator(".bottom-tabs").boundingBox();
+        const firstTool = await boxOf(page, ".quick-grid button");
+        expect(firstTool.y + firstTool.height, "first quick action fits above navigation").toBeLessThan(tabs?.y ?? viewport.height);
       });
     }
   }
@@ -50,6 +51,21 @@ test.describe("home", () => {
     }
   });
 
+  test("saving a first favorite keeps focus and promotes it on the next visit", async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await ready(page, "/");
+    const suggestion = page.locator(".your-tools .chip").first();
+    const name = (await suggestion.innerText()).trim();
+    await suggestion.focus();
+    await page.keyboard.press("Enter");
+    await expect(suggestion).toHaveAttribute("aria-pressed", "true");
+    await expect(suggestion).toBeFocused();
+    await page.reload();
+    await expect(page.locator(".your-tools")).toContainText(name);
+    const saved = await boxOf(page, ".your-tools");
+    expect(saved.y).toBeLessThan((await boxOf(page, ".quick-grid")).y);
+  });
+
   test("no Swipe copy in en", async ({ page }) => {
     await ready(page, "/");
     const text = await page.locator("body").innerText();
@@ -63,6 +79,11 @@ test.describe("home", () => {
     await expect(page.locator("#browse")).toBeAttached();
     await expect(browse).toContainText("546");
     await expect(page.locator("main")).toContainText("546");
+    await browse.click();
+    const toolbar = await boxOf(page, "main > header");
+    await expect.poll(async () => (await boxOf(page, "#browse")).y)
+      .toBeGreaterThanOrEqual(toolbar.y + toolbar.height);
+    await expect(page.locator("#browse h2")).toBeInViewport();
   });
 
   test("each category appears once inside main, and there is no chip row", async ({ page }) => {

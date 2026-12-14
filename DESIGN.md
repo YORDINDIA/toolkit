@@ -22,9 +22,9 @@ State colors:
 ## Composition
 
 - 260px sidebar on desktop, collapsible to a 64px icon rail. Bottom tab bar at 900px and below.
-- Breakpoints: 1180px (workspace stacks), 900px (sidebar hides, bottom tabs), 720px (compact top bar and drawer), 620px (one-column phone layout).
-- 56px top bar with breadcrumbs, search field, language picker, Local badge, theme toggle.
-- Home: hero, universal drop, quick search strip, stats, quick actions, recent files, your tools, most used, browse map, privacy band, footer.
+- Breakpoints: 1180px (workspace stacks), 900px (sidebar hides, bottom tabs), 720px (compact top bar), 620px (one-column phone layout).
+- The web page starts at the viewport edge with no simulated window frame. The 56px toolbar includes breadcrumbs, search field, language picker, Local badge, theme toggle.
+- Home: compact introduction, file drop with recommendations after input, saved tools when present, quick actions, recent files, most used, browse map, privacy band, footer. The first quick action is visible without scrolling on a first visit at 1440x900 and 390x844.
 - Category pages: tinted hero card, filterable directory with sort and input-kind chips, featured cards, popular links.
 - Tool pages: breadcrumb, options panel, live preview, output, copy/export, progress and cancel; below it honest how-to and FAQ copy.
 - Category cards use tinted icon tiles with lucide icons.
