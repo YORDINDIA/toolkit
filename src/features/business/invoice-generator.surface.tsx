@@ -89,6 +89,7 @@ function loadSavedDraft(specId: string): InvoiceDraft {
 function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput, run, download, t: translate }: FeatureSurfaceProps) {
   const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const docMeta = DOC_TITLES[spec.id] ?? DOC_TITLES["invoice-generator"];
+  const [saved, setSaved] = useState<{ id: string; draft: InvoiceDraft } | null>(null);
   const [draft, setDraft] = useState<InvoiceDraft>(() => loadSavedDraft(spec.id));
 
   useEffect(() => {
@@ -98,9 +99,10 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
   // Persist locally per tool id and keep ToolWorkspace options synchronized.
   useEffect(() => {
     try {
-      if (draftStorageAvailable()) localStorage.setItem(`toolkit:doc:${spec.id}`, JSON.stringify(draft));
+      localStorage.setItem(`toolkit:doc:${spec.id}`, JSON.stringify(draft));
+      setSaved({ id: spec.id, draft });
     } catch {
-      /* ignore quota errors */
+      setSaved(null);
     }
     const first = draft.items[0];
     setInput({
@@ -167,7 +169,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
       {/* Top Action Bar */}
       <div className="pane" style={{ minHeight: "auto", padding: "12px 16px" }}>
         <div className="pane__actions" style={{ marginTop: 0 }}>
-          <span className="micro">{t(docMeta.title)}{draftStorageAvailable() && <> · {t("tool.invoice.draftAutoSaved")}</>}</span>
+          <span className="micro">{t(docMeta.title)}{saved?.id === spec.id && saved.draft === draft && <> · {t("tool.invoice.draftAutoSaved")}</>}</span>
           <span style={{ marginLeft: "auto", display: "inline-flex", flexWrap: "wrap", gap: 8 }}>
             <button type="button" className="btn btn--quiet btn--sm" onClick={resetDraft}>
               <FilePlus2 size={14} /> {t("tool.invoice.new")}
