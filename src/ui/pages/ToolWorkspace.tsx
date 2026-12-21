@@ -48,7 +48,7 @@ function acceptValue(accepts: unknown): string | undefined {
   return list.join(",");
 }
 
-export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
+export function ToolWorkspace({ spec, recordFiles = true }: { spec: ToolSpec; recordFiles?: boolean }) {
   const { locale, effectiveTheme, favorites, toggleFavorite, navigate, openTool, handoff, setHandoff, t, prefs, setPrefs, refreshRecentFiles } = useApp();
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
@@ -289,8 +289,8 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   // the generic surface and custom surfaces without persisting file contents.
   const rememberFiles = useCallback((next: File[]) => {
     setFiles(next);
-    if (next.length) void storage.addRecentFile(next.slice(0, 12), spec.id).then(() => refreshRecentFiles());
-  }, [refreshRecentFiles, spec.id]);
+    if (recordFiles && next.length) void storage.addRecentFile(next.slice(0, 12), spec.id).then(() => refreshRecentFiles());
+  }, [recordFiles, refreshRecentFiles, spec.id]);
   const surface = getSurface(spec.impl);
   const managesOptions = surfaceManagesOptions(surface);
   const surfaceProps: FeatureSurfaceProps = { spec, input: { text: text || undefined, files: files.length ? files : undefined, options }, result, status, progress, error, setInput: (patch) => {

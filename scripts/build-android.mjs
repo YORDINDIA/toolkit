@@ -12,7 +12,7 @@ const runtime = resolve(output, "runtime");
 const entry = "native/android/runtime/index.html";
 await mkdir(output, { recursive: true });
 await build({
-  root, publicDir: false,
+  root, base: "/", publicDir: false,
   build: { outDir: runtime, emptyOutDir: true, target: "chrome107", reportCompressedSize: false,
     rollupOptions: { input: resolve(root, entry) } },
 });

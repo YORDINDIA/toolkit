@@ -53,7 +53,7 @@ async function open(id: string, editor: boolean) {
     await loadToolSurface(spec.impl);
     if (!getRegisteredSurface(spec.impl)) throw new Error("Could not start the editor. Update Android System WebView and try again.");
   }
-  render(custom || editor ? <ToolWorkspace key={id} spec={spec} /> : null);
+  render(custom || editor ? <ToolWorkspace recordFiles={false} key={id} spec={spec} /> : null);
   send("ready", { id, editor: custom || editor });
 }
 

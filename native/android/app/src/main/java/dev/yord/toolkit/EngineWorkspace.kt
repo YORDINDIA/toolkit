@@ -142,7 +142,7 @@ internal fun EngineWorkspace(tool: Entry, open: (String) -> Unit) {
             picker.files?.onReceiveValue(null)
             picker.request?.deny()
             engine.close()
-            writer.finish()
+            writer.dispose()
             view.destroy()
         }
     }
@@ -203,6 +203,10 @@ internal fun EngineWorkspace(tool: Entry, open: (String) -> Unit) {
                             }
                             payload.put(name, "#$color")
                         } else if (opt.getString("type") == "number") {
+                            if (v == "") {
+                                payload.put(name, "")
+                                continue
+                            }
                             val n = v.toString().toDoubleOrNull()
                             if (n == null || !n.isFinite() || n < opt.optDouble("min", -Double.MAX_VALUE) || n > opt.optDouble("max", Double.MAX_VALUE)) {
                                 error = "Check the value for " + opt.getString("label")

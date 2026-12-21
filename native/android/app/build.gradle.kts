@@ -41,6 +41,7 @@ val toolkitAssets = layout.buildDirectory.dir("generated/toolkit/assets")
 val bundleToolKit by tasks.registering(Exec::class) {
     workingDir(repository)
     inputs.files(fileTree(repository.resolve("src")), fileTree(repository.resolve("public")),
+        repository.resolve("tsconfig.app.json"), repository.resolve("package.json"),
         fileTree(rootDir.resolve("runtime")), repository.resolve("scripts/build-android.mjs"),
         repository.resolve("vite.config.ts"), repository.resolve("package-lock.json"))
     outputs.dir(toolkitAssets)

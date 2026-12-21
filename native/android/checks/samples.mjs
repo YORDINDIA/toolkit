@@ -32,7 +32,7 @@ const options = {
   "jwt-generator":{secret:"sample-only"},
   "find-replace":{search:"Hello",replace:"Hi"}, "iso-8601-formatter":{date:"2025-06-01"},
   "decrypt-text":{password:"example-only"}, "decrypt-file":{password:"example-only"},
-  "image-resize":{ width:64 }, "batch-resize":{ width:64 }, "pdf-delete-pages":{ mode:"ranges", ranges:"1" },
+  "image-resize":{ width:"", height:64 }, "batch-resize":{ width:64 }, "pdf-delete-pages":{ mode:"ranges", ranges:"1" },
   "image-watermark":{text:"Test"}, "add-text-to-image":{text:"Hello"}, "add-caption":{caption:"hello"},
   "meme-generator":{topText:"Hello"},"pdf-redact":{regions:[{page:1,x:15,y:15,width:90,height:40}]},
   "pdf-annotate":{text:"Note"},"pdf-sign":{name:"Sample"},"pdf-delete-blank":{mode:"ranges",ranges:"1"}, "encrypt-file":{ password:"example-only" }, "encrypt-text":{ password:"example-only" },
@@ -43,7 +43,7 @@ export function sample(t) {
   if (t.input === "text") input.text = overrides[t.id] ?? sampleText[key] ?? "Hello world\nOne two three\nHello world";
   if (["file","files","folder"].includes(t.input)) {
     const accept = (t.accepts ?? []).join(" ");
-    const ext = ({ "jpg-to-png":"jpg","jpg-to-webp":"jpg","webp-to-png":"webp","webp-to-jpg":"webp",
+    const ext = ({ "avif-to-jpg":"avif","avif-to-png":"avif","bmp-to-png":"bmp","gif-to-png":"gif","jpg-to-png":"jpg","jpg-to-webp":"jpg","webp-to-png":"webp","webp-to-jpg":"webp",
       "font-inspector":"woff2","zip-tool":"zip","zip-browser":"zip","encrypt-file":"txt","docx-to-pdf":"docx","pptx-to-pdf":"pptx" })[t.id]
       ?? (t.id.startsWith("svg-") ? "svg" : /pdf/.test(accept) ? "pdf" : /audio/.test(accept) ? "wav" : /video/.test(accept) ? "webm" : /gif/.test(accept) ? "gif" : "png");
     const name = t.id==="pdf-images" ? "pdf-two-images.pdf" : t.id==="signature-extractor" ? "signature-ink.png" : ["pptx","docx","avif"].includes(ext) ? "sample-input."+ext : ext === "woff2" ? "sample-font.woff2" : ext === "pdf" ? "template-three-page.pdf" : "sample." + ext;

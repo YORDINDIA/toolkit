@@ -9,7 +9,6 @@ import android.hardware.display.VirtualDisplay
 import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
-import android.net.Uri
 import android.os.*
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.*
@@ -27,7 +26,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 internal fun ScreenRecorder() {
     val context = LocalContext.current
-    var target by remember { mutableStateOf<Uri?>(null) }
+    var permission by remember { mutableStateOf<Intent?>(null) }
     val service = remember { Intent(context, CaptureService::class.java) }
     var timed by remember { mutableStateOf(false) }
     var seconds by remember { mutableFloatStateOf(15f) }
@@ -40,25 +39,29 @@ internal fun ScreenRecorder() {
     }
     var playback by remember { mutableStateOf(false) }
     var mic by remember { mutableStateOf(false) }
-    val consent = rememberLauncherForActivityResult(StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK && result.data != null && target != null) {
-            context.startForegroundService(Intent(context, CaptureService::class.java).setData(target)
-                .putExtra("playback", playback)
-                .putExtra("seconds", if (timed) seconds.toInt() else 0).putExtra("permission", result.data).putExtra("mic", mic))
-        }
-        target = null
-    }
     val save = rememberLauncherForActivityResult(CreateDocument("video/mp4")) { file ->
-        if (file != null) {
-            target = file
-            consent.launch(context.getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent())
+        val token = permission
+        permission = null
+        if (file != null && token != null) {
+            context.startForegroundService(Intent(context, CaptureService::class.java).setData(file)
+                .putExtra("playback", playback)
+                .putExtra("seconds", if (timed) seconds.toInt() else 0).putExtra("permission", token).putExtra("mic", mic))
         }
+    }
+    val consent = rememberLauncherForActivityResult(StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
+            permission = result.data
+            save.launch("Recording.mp4")
+        }
+    }
+    fun requestCapture() {
+        consent.launch(context.getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent())
     }
     val audio = rememberLauncherForActivityResult(RequestPermission()) {
-        if (it) save.launch("Recording.mp4") else { mic = false; playback = false }
+        if (it) requestCapture() else { mic = false; playback = false }
     }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Choose where to save an MP4, then select what to share in Android’s capture dialog. Protected content may appear black.")
+        Text("Select what to share, then choose where to save the MP4. Keep the device in its starting orientation. Protected content may appear black.")
         if (Build.VERSION.SDK_INT >= 29) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Record device audio", Modifier.weight(1f))
@@ -82,9 +85,9 @@ internal fun ScreenRecorder() {
         Button({
             if (CaptureService.recording) context.stopService(service)
             else if (mic || playback) audio.launch(Manifest.permission.RECORD_AUDIO)
-            else save.launch("Recording.mp4")
-        }, Modifier.fillMaxWidth()) {
-            Text(if (CaptureService.recording) "Stop and save" else "Choose destination")
+            else requestCapture()
+        }, Modifier.fillMaxWidth(), enabled = !CaptureService.finalizing) {
+            Text(if (CaptureService.recording) "Stop and save" else "Start capture")
         }
         Text(CaptureService.status)
     }
@@ -93,6 +96,8 @@ internal fun ScreenRecorder() {
 @Suppress("DEPRECATION")
 class CaptureService : Service() {
     companion object {
+        var finalizing by mutableStateOf(false)
+            private set
         var startedAt = 0L
             private set
         var recording by mutableStateOf(false)
@@ -177,16 +182,30 @@ class CaptureService : Service() {
 
     override fun onDestroy() {
         timer.removeCallbacksAndMessages(null)
-        val saved = runCatching {
-            if (Build.VERSION.SDK_INT >= 29 && playback != null) playback?.finish() == true
-            else { if (recording) recorder?.stop(); recording }
-        }.getOrDefault(false)
-        if (recording) status = if (saved) "Recording saved." else "Could not finalize the recording."
+        val wasRecording = recording
         recording = false
-        display?.release()
-        recorder?.release()
-        output?.close()
-        projection?.stop()
+        val stream = playback
+        if (Build.VERSION.SDK_INT >= 29 && stream != null) {
+            finalizing = true
+            if (wasRecording) status = "Saving recording…"
+            stream.stop()
+            display?.release()
+            projection?.stop()
+            kotlin.concurrent.thread(name = "Finish recording") {
+                val saved = runCatching { stream.finish() }.getOrDefault(false)
+                runCatching { output?.close() }
+                timer.post {
+                    finalizing = false
+                    if (wasRecording) status = if (saved) "Recording saved." else "Could not finalize the recording."
+                }
+            }
+        } else {
+            if (wasRecording) status = if (runCatching { recorder?.stop() }.isSuccess) "Recording saved." else "Could not finalize the recording."
+            display?.release()
+            recorder?.release()
+            runCatching { output?.close() }
+            projection?.stop()
+        }
         super.onDestroy()
     }
 }

@@ -82,6 +82,25 @@ try {
       assert.equal(ready.id, id);
       item.editor = ready.editor;
       if (ready.editor) await page.locator(".custom-surface").waitFor({ state: "visible", timeout: 4000 });
+      if (id === "photo-editor") {
+        await page.locator('input[type="file"]').first().setInputFiles(join(fixtures, "sample.png"), { timeout: 8000 });
+        await page.getByText("No photo loaded").waitFor({ state: "hidden", timeout: 8000 });
+        const count = await page.evaluate(async () => {
+          if (!(await indexedDB.databases()).some(db => db.name === "everything-local")) return 0;
+          return new Promise((resolve, reject) => {
+            const request = indexedDB.open("everything-local");
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+              const db = request.result;
+              const files = db.transaction("files").objectStore("files").count();
+              files.onsuccess = () => resolve(files.result);
+              files.onerror = () => reject(files.error);
+              db.close();
+            };
+          });
+        });
+        assert.equal(count, 0, "Android should not retain file history");
+      }
       if (id === "javascript-playground") {
         await page.getByRole("button", { name: "Sample", exact: true }).first().click({ timeout: 8000 });
         await page.getByRole("button", { name: "Run", exact: true }).first().click({ timeout: 8000 });

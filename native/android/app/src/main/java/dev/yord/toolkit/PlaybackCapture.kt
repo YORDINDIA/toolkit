@@ -89,8 +89,9 @@ internal class PlaybackCapture(private val failed: () -> Unit) {
                     val buffer = checkNotNull(audio.getInputBuffer(index))
                     buffer.clear()
                     audioEnd = stopping
-                    val count = if (audioEnd) 0 else source.read(buffer, minOf(4096, buffer.capacity()), AudioRecord.READ_BLOCKING)
+                    val count = if (audioEnd) 0 else source.read(buffer, minOf(4096, buffer.capacity()), AudioRecord.READ_NON_BLOCKING)
                     check(count >= 0)
+                    if (count == 0 && !audioEnd) Thread.sleep(5)
                     audio.queueInputBuffer(index, 0, count, samples * 1000000L / 48000,
                         if (audioEnd) MediaCodec.BUFFER_FLAG_END_OF_STREAM else 0)
                     samples += count / 4
@@ -126,9 +127,10 @@ internal class PlaybackCapture(private val failed: () -> Unit) {
         check(videoStart >= 0 && samples > 0)
     }
 
+    fun stop() { stopping = true }
+
     fun finish(): Boolean {
-        stopping = true
-        if (worker == null) release() else worker?.join(2500)
+        if (worker == null) release() else worker?.join()
         return saved
     }
 

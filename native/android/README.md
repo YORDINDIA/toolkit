@@ -52,4 +52,4 @@ The parent directory must contain `contracts/text-tools.v1.json` and `docs/commo
 - Copy, share, and save a short and long result as text. Verify output bytes, cancel without writing, and try an unwritable provider.
 - Exercise errors, retry, dark mode, large fonts and the on-screen keyboard on a small phone. These are device checks, not claims of manual verification.
 
-No media/PDF workflows, arbitrary binary file inputs, binary Base64 exports, share-in intents, a general web fallback, or device performance benchmark is claimed in this slice.
+The Kotlin shortcuts handle text. Media, PDF and binary file tools use the bundled runtime, except for native screen recording. Share-in intents are unsupported.

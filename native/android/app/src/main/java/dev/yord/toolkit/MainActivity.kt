@@ -42,6 +42,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            DisposableEffect(CaptureService.recording) {
+                val previous = requestedOrientation
+                if (CaptureService.recording) requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LOCKED
+                onDispose { requestedOrientation = previous }
+            }
             MaterialTheme(colorScheme = if (androidx.compose.foundation.isSystemInDarkTheme())
                 darkColorScheme(primary = Color(0xffb2e768), onPrimary = Color(0xff193300),
                     secondaryContainer = Color(0xff334923), onSecondaryContainer = Color(0xffd7f9b4),

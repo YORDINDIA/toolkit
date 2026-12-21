@@ -141,8 +141,9 @@ internal class DocumentWriter(private val engine: LocalEngine, private val scope
             offset += bytes.size
         }
     }
+    private var active: Job? = null
     private fun step(block: () -> Unit) {
-        scope.launch {
+        active = scope.launch {
             try {
                 withContext(Dispatchers.IO) { block() }
                 if (offset == size) {
@@ -155,7 +156,14 @@ internal class DocumentWriter(private val engine: LocalEngine, private val scope
             }
         }
     }
-    fun finish() {
+    fun dispose() {
+        val job = active
+        if (job == null) finish() else {
+            job.cancel()
+            job.invokeOnCompletion { runCatching { output?.close() } }
+        }
+    }
+    private fun finish() {
         runCatching { output?.close() }
         output = null
         saving = false
