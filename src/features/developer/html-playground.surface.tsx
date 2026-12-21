@@ -75,6 +75,10 @@ function downloadConsoleText(entries: ConsoleEntry[]): void {
 }
 
 function buildJsSandboxDoc(code: string, runId: number): string {
+  // Android supplies a per-page nonce for this sandboxed srcdoc, which
+  // inherits the stricter script policy of the enclosing local document.
+  const nonce = document.querySelector<HTMLMetaElement>('meta[name="toolkit-sandbox-nonce"]')?.content;
+  const attribute = nonce && /^[a-zA-Z0-9+-]+$/.test(nonce) ? ` nonce="${nonce}"` : "";
   const escaped = code.replace(/<\/script/gi, "<\\/script");
   return `<!doctype html>
 <html>
@@ -90,7 +94,7 @@ function buildJsSandboxDoc(code: string, runId: number): string {
 </head>
 <body>
 <div id="out"></div>
-<script>
+<script${attribute}>
 (function() {
   const runId = ${runId};
   const out = document.getElementById("out");

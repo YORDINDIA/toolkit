@@ -11,14 +11,12 @@ import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -32,7 +30,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.*
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -46,7 +43,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme(colorScheme = if (androidx.compose.foundation.isSystemInDarkTheme())
-                darkColorScheme(primary = Color(0xffa5df4b)) else lightColorScheme(primary = Color(0xff426900))) {
+                darkColorScheme(primary = Color(0xffb2e768), onPrimary = Color(0xff193300),
+                    secondaryContainer = Color(0xff334923), onSecondaryContainer = Color(0xffd7f9b4),
+                    surface = Color(0xff121510), surfaceContainer = Color(0xff20251e))
+                else lightColorScheme(primary = Color(0xff426900), onPrimary = Color.White,
+                    secondaryContainer = Color(0xffdcf5bc), onSecondaryContainer = Color(0xff203900),
+                    surface = Color(0xfffcfdf8), surfaceContainer = Color(0xffeff3e9))) {
                 Toolkit()
             }
         }
@@ -56,7 +58,6 @@ class MainActivity : ComponentActivity() {
 // ViewModel survives rotation without saving pasted material in Bundle or on disk.
 class Workspace : ViewModel() {
     var tool by mutableStateOf<Tool?>(null); private set
-    var query by mutableStateOf("")
     var input by mutableStateOf(""); private set
     var option by mutableStateOf(false); private set
     var output by mutableStateOf<String?>(null); private set
@@ -183,7 +184,7 @@ class Workspace : ViewModel() {
 }
 
 @Composable
-fun Toolkit(state: Workspace = viewModel()) {
+fun QuickTextTool(state: Workspace, selected: Tool, showOptions: () -> Unit) {
     val context = LocalContext.current
     val resolver = context.contentResolver
     val openText = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -192,58 +193,37 @@ fun Toolkit(state: Workspace = viewModel()) {
     val saveText = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) {
         state.finishExport(it, resolver)
     }
-    val selected = state.tool
-    BackHandler(enabled = selected != null) { state.open(null) }
-    Surface(modifier = Modifier.fillMaxSize()) {
-        if (selected == null) {
-            Column(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("ToolKit", style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
-                Text("Offline tools • All processing stays on this device")
-                OutlinedTextField(state.query, { state.query = it }, Modifier.fillMaxWidth().testTag("catalog-query"), singleLine = true, label = { Text("Search tools") })
-                val matches = Tool.entries.filter { it.title.contains(state.query.trim(), true) || it.slug.contains(state.query.trim(), true) || it.group.contains(state.query.trim(), true) }
-                if (matches.isEmpty()) Text("No matching tools. Try another name.")
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    items(matches, key = { it.slug }) { tool ->
-                        OutlinedButton(onClick = { state.open(tool) }, modifier = Modifier.fillMaxWidth()) {
-                            Column(modifier = Modifier.fillMaxWidth()) {
-                                Text(tool.title); Text(tool.group, style = MaterialTheme.typography.labelSmall)
-                            }
-                        }
-                    }
-                }
+    val focus = LocalFocusManager.current
+    Column(Modifier.imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        TextButton(onClick = showOptions) { Text("Open full editor") }
+        OutlinedTextField(state.input, state::edit, Modifier.fillMaxWidth().testTag("tool-source"), label = { Text("Input") }, minLines = 3, maxLines = 8)
+        OutlinedButton(enabled = !state.busy, onClick = {
+            openText.launch(arrayOf("text/*", "application/json", "application/xml", "application/javascript"))
+        }) { Text("Open text file") }
+        selected.option?.let { label ->
+            Row(Modifier.fillMaxWidth().toggleable(state.option, role = Role.Switch, onValueChange = state::changeOption).heightIn(min = 48.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Switch(state.option, onCheckedChange = null); Text(label)
             }
-        } else {
-            Column(Modifier.safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                TextButton(onClick = { state.open(null) }) { Text("Back to tools") }
-                Text(selected.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                OutlinedTextField(state.input, state::edit, Modifier.fillMaxWidth().testTag("tool-source"), label = { Text("Input") }, minLines = 3, maxLines = 8)
-                OutlinedButton(enabled = !state.busy, onClick = {
-                    openText.launch(arrayOf("text/*", "application/json", "application/xml", "application/javascript"))
-                }) { Text("Open text file") }
-                selected.option?.let { label ->
-                    Row(Modifier.fillMaxWidth().toggleable(state.option, role = Role.Switch, onValueChange = state::changeOption).heightIn(min = 48.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Switch(state.option, onCheckedChange = null); Text(label)
-                    }
-                }
-                Button(onClick = state::run, enabled = !state.busy) { Text(if (state.busy) "Running…" else "Run tool") }
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-                state.actionStatus?.let { status -> Text(status, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-                state.output?.let {
-                    Text("Result", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
-                    if (it.isEmpty()) Text("Empty result") else SelectionContainer { Text(it.take(8192)) }
-                    if (it.length > 8192) Text("Preview limited to 8,192 characters. Save the full result below.")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { state.copyOutput(context) }) { Text("Copy result") }
-                        OutlinedButton(onClick = { state.shareOutput(context) }) { Text("Share result") }
-                    }
-                    OutlinedButton(enabled = !state.exporting, onClick = {
-                        if (state.prepareExport()) saveText.launch(selected.slug + ".txt")
-                    }) { Text("Save text file") }
-                    state.exportStatus?.let { status -> Text(status, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-                }
+        }
+        Button(onClick = { focus.clearFocus(); state.run() }, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text(if (state.busy) "Running…" else "Run tool") }
+        state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        state.actionStatus?.let { status -> Text(status, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        state.output?.let {
+            Text("Result", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
+            if (it.isEmpty()) Text("Empty result") else SelectionContainer {
+                Text(it.take(8192), modifier = Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()))
             }
+            if (it.length > 8192) Text("Preview limited to 8,192 characters. Save the full result below.")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { state.copyOutput(context) }) { Text("Copy result") }
+                OutlinedButton(onClick = { state.shareOutput(context) }) { Text("Share result") }
+            }
+            OutlinedButton(enabled = !state.exporting, onClick = {
+                if (state.prepareExport()) saveText.launch(selected.slug + ".txt")
+            }) { Text("Save text file") }
+            state.exportStatus?.let { status -> Text(status, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         }
     }
 }

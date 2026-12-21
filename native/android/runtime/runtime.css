@@ -1,0 +1,10 @@
+body { margin: 0; background: var(--background); color: var(--foreground); }
+#root { max-width: 100%; padding: 8px 16px 24px; overflow-wrap: anywhere; }
+#root .tool-hero, #root > .section, #root .tool-status__spacer + .micro { display: none; }
+#root .workspace, #root .workspace__main { min-width: 0; margin: 0; }
+#root .workspace { display: flex; flex-direction: column; gap: 14px; }
+#root .workspace__main, #root .workspace__side { width: 100%; }
+#root .custom-surface { padding: 12px; border-radius: 20px; }
+#root :is(input:not([type=checkbox],[type=radio]),select,textarea) { font-size: 16px; max-width: 100%; }
+#root .btn { min-height: 46px; }
+#root > .preview { margin: 0; max-height: 290px; overflow: auto; }

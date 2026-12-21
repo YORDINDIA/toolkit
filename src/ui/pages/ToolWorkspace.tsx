@@ -24,7 +24,7 @@ import {
   type EncodeSupport, type ExportOption, type ExportSource,
 } from "../components/exportOptions";
 
-function defaults(spec: ToolSpec): Record<string, unknown> {
+export function defaults(spec: ToolSpec): Record<string, unknown> {
   return {
     ...Object.fromEntries((spec.options ?? []).map((option) => [
       option.key,
@@ -594,7 +594,7 @@ function GenericToolSurface(props: GenericProps) {
           {status === "running" ? (
             <button className="btn btn--quiet" onClick={cancel}><Square size={14} /> {t("action.cancel")}</button>
           ) : (
-            <button className="btn btn--primary" data-qa="tool-run" disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
+            <button className="btn btn--primary" data-qa="tool-run" disabled={!inputReady} aria-disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
           )}
           <span className="micro"><kbd>⌘</kbd><kbd>↵</kbd> {t("tool.runShortcut")}</span>
           {(status === "done" || files.length > 0 || text) && <button className="icon-btn" onClick={() => { setText(""); setFiles([]); }} aria-label={t("tool.resetInput")} title={t("tool.resetInput")}><RotateCcw size={15} /></button>}
@@ -809,7 +809,7 @@ function KeyValueField({ option, value, set, t }: { option: OptionSpec; value: u
 
 /* ------------------------------- preview ---------------------------------- */
 
-function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }) {
+export function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }) {
   const { t } = useApp();
   const kind: PreviewKind = result?.preview?.kind ?? spec.preview ?? "none";
   const urls = useMemo(() => (result?.files ?? []).filter((file) => /^(image|audio|video|application\/pdf)/.test(file.blob.type)).slice(0, 4)
