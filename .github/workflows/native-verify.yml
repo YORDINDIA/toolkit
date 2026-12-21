@@ -216,6 +216,19 @@ jobs:
               exit 1
             fi
           done
+      - name: Report device test failures
+        if: failure()
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for report in Path("app/build/outputs/androidTest-results").rglob("TEST-*.xml"):
+              for test in ET.parse(report).iter("testcase"):
+                  for failure in list(test):
+                      if failure.tag in ("failure", "error"):
+                          message = (failure.text or failure.get("message", ""))[:3500]
+                          print("::error::" + test.get("name", "") + " " + " ".join(message.split()).replace("%", "%25"))
+          PYTHON
       - name: Upload native Android screenshots
         uses: actions/upload-artifact@v4
         with:
