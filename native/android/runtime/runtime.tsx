@@ -135,6 +135,12 @@ async function run(text: string, sources: Source[], options: Record<string, unkn
       text: text || undefined, files: files.length ? files : undefined,
       options: { ...defaults(spec), ...options }, locale: "en",
     }, { signal, onProgress: value => { if (!signal.aborted) send("progress", { value: value <= 1 ? value : value / 100 }); } });
+    const url = result.preview?.data;
+    if (typeof url === "string" && url.startsWith("blob:")) {
+      const release = () => URL.revokeObjectURL(url);
+      if (signal.aborted) release();
+      else signal.addEventListener("abort", release, { once: true });
+    }
     const support = await codecs;
     if (signal.aborted) return;
     exportsList = buildExportOptions(spec, result, support);
