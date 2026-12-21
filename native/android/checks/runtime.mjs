@@ -23,6 +23,7 @@ const selected = new Set(process.argv.slice(2));
 const results = [];
 const errors = [];
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.addInitScript(() => Object.defineProperty(window, "localStorage", { value: null }));
 page.on("pageerror", err => { errors.push(err.message); console.error("page", err.message); });
 await page.route("**/*", route => {
   const url = new URL(route.request().url());
@@ -85,6 +86,8 @@ try {
       if (id === "photo-editor") {
         await page.locator('input[type="file"]').first().setInputFiles(join(fixtures, "sample.png"), { timeout: 8000 });
         await page.getByText("No photo loaded").waitFor({ state: "hidden", timeout: 8000 });
+        // Thumbnail generation and IndexedDB creation run after the UI update.
+        await page.waitForTimeout(1500);
         const count = await page.evaluate(async () => {
           if (!(await indexedDB.databases()).some(db => db.name === "everything-local")) return 0;
           return new Promise((resolve, reject) => {

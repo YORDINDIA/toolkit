@@ -30,7 +30,7 @@ internal class LocalEngine(val context: Context) : WebViewClient() {
             javaScriptEnabled = true
             allowFileAccess = false
             allowContentAccess = false
-            domStorageEnabled = true
+            domStorageEnabled = false
             blockNetworkLoads = true
         }
         webViewClient = this@LocalEngine
