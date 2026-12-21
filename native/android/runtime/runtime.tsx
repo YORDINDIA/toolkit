@@ -87,6 +87,31 @@ async function inputFile(source: Source, signal: AbortSignal) {
   if (source.relative) Object.defineProperty(file, "webkitRelativePath", { value: source.relative });
   return file;
 }
+// WebView file chooser parameters lose the webkitdirectory flag.
+let directoryInput: HTMLInputElement | undefined;
+document.addEventListener("click", event => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || input.type !== "file" || !input.hasAttribute("webkitdirectory")) return;
+  event.preventDefault();
+  if (!directoryInput) {
+    directoryInput = input;
+    send("directory");
+  }
+}, true);
+
+async function deliverDirectory(files: Source[]) {
+  const input = directoryInput;
+  try {
+    if (!input?.isConnected || !files.length) return;
+    const transfer = new DataTransfer();
+    const signal = new AbortController().signal;
+    for (const file of files) transfer.items.add(await inputFile(file, signal));
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  } finally {
+    directoryInput = undefined;
+  }
+}
 function reset() {
   active?.abort();
   active = undefined;
@@ -127,6 +152,7 @@ async function receive(msg: Command) {
       document.documentElement.classList.toggle("dark", dark);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
       return open(msg.id, !!msg.editor);
+    case "directory": return deliverDirectory(msg.files ?? []);
     case "run": return run(msg.text ?? "", msg.files ?? [], msg.options ?? {});
     case "reset": return reset();
     case "export": {

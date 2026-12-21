@@ -59,7 +59,7 @@ private fun types(values: List<String>) = values.filter { '/' in it && ',' !in i
     .ifEmpty { listOf("*/*") }.toTypedArray()
 
 @Composable
-internal fun EngineWorkspace(tool: Entry, open: (String) -> Unit) {
+internal fun EngineWorkspace(tool: Entry, initialText: String, open: (String) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
@@ -78,7 +78,7 @@ internal fun EngineWorkspace(tool: Entry, open: (String) -> Unit) {
     var progress by remember { mutableFloatStateOf(0f) }
     var error by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<JSONObject?>(null) }
-    var text by remember { mutableStateOf("") }
+    var text by remember { mutableStateOf(initialText) }
     var files by remember { mutableStateOf(JSONArray()) }
     val options = remember { mutableStateMapOf<String, Any>() }
     val scroll = rememberScrollState()
@@ -94,6 +94,19 @@ internal fun EngineWorkspace(tool: Entry, open: (String) -> Unit) {
         picker.files?.let {
             picker.files = null
             it.onReceiveValue(if (selected.isEmpty()) null else selected.toTypedArray())
+            return
+        }
+        if (editor && tree) {
+            scope.launch {
+                try {
+                    val items = withContext(Dispatchers.IO) { engine.files(selected, true) }
+                    if (selected.isNotEmpty() && items.length() == 0) error = "No files in this folder."
+                    engine.send("directory", JSONObject().put("files", items))
+                } catch (_: Exception) {
+                    engine.send("directory")
+                    error = "Unable to read this folder."
+                }
+            }
             return
         }
         if (selected.isEmpty()) return
@@ -125,6 +138,7 @@ internal fun EngineWorkspace(tool: Entry, open: (String) -> Unit) {
         when (msg.getString("type")) {
             "connected" -> engine.send("open", JSONObject().put("id", tool.id).put("dark", dark))
             "ready" -> { ready = true; editor = msg.getBoolean("editor"); error = null }
+            "directory" -> if (editor) folder.launch(null)
             "navigate" -> open(msg.getString("id"))
             "progress" -> progress = msg.optDouble("value", 0.0).toFloat().coerceIn(0f, 1f)
             "result" -> { result = msg; busy = false }

@@ -39,7 +39,7 @@ async function connect() {
   await page.evaluate(async () => {
     const { port1, port2 } = new MessageChannel();
     window.rpc = message => new Promise((resolve, reject) => {
-      if (message.type === "finish") { port1.postMessage(JSON.stringify(message)); resolve(); return; }
+      if (message.type === "directory" || message.type === "finish") { port1.postMessage(JSON.stringify(message)); resolve(); return; }
       const timer = setTimeout(() => reject(new Error("Timed out: " + message.type)), 45000);
       port1.onmessage = event => {
         const reply = JSON.parse(event.data);
@@ -48,7 +48,8 @@ async function connect() {
         if (reply.type === "error") reject(new Error(reply.message));
         else resolve(reply);
       };
-      if (message.type === "connect") window.postMessage("toolkit", location.origin, [port2]);
+      if (message.type === "chooseFolder") document.querySelector("input[webkitdirectory]").click();
+      else if (message.type === "connect") window.postMessage("toolkit", location.origin, [port2]);
       else port1.postMessage(JSON.stringify(message));
     });
     await window.rpc({ type: "connect" });
@@ -83,6 +84,12 @@ try {
       assert.equal(ready.id, id);
       item.editor = ready.editor;
       if (ready.editor) await page.locator(".custom-surface").waitFor({ state: "visible", timeout: 4000 });
+      if (id === "zip-create") {
+        assert.equal((await rpc({type:"chooseFolder"})).type, "directory");
+        request.files[0].relative = "nested/sample.png";
+        await rpc({type:"directory", files:request.files});
+        await page.getByText("nested/sample.png", {exact:true}).first().waitFor({timeout:8000});
+      }
       if (id === "photo-editor") {
         await page.locator('input[type="file"]').first().setInputFiles(join(fixtures, "sample.png"), { timeout: 8000 });
         await page.getByText("No photo loaded").waitFor({ state: "hidden", timeout: 8000 });
@@ -146,6 +153,7 @@ try {
           assert.equal(chunk.offset,offset);
           const bytes = Buffer.from(chunk.data,"base64");
           assert.equal(bytes.length,Math.min(info.size - offset,49152));
+          if (id === "zip-create" && offset === 0) assert.ok(bytes.includes("nested/sample.png"));
           if (offset === 0 && info.mime === "application/pdf") assert.equal(bytes.subarray(0,5).toString(),"%PDF-");
           if (offset === 0 && info.mime === "image/png") assert.equal(bytes.readUInt32BE(),0x89504e47);
         }

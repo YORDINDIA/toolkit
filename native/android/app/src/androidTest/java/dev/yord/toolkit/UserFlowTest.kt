@@ -51,6 +51,9 @@ class UserFlowTest {
         app.onNodeWithText("Copy result").assertExists()
         app.onNodeWithText("Share result").assertExists()
         app.onNodeWithText("Save text file").assertExists()
+        app.onNodeWithText("Open full editor").performScrollTo().performClick()
+        app.waitUntil(90000) { app.onAllNodesWithTag("engine-input").fetchSemanticsNodes().isNotEmpty() }
+        app.onNodeWithTag("engine-input").assertTextContains("a+b%20c")
         app.onNodeWithContentDescription("Back to tools").performClick()
         app.onNodeWithText("URL Decoder").assertExists()
         app.onNodeWithText("Character Counter").assertDoesNotExist()

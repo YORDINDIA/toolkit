@@ -132,7 +132,7 @@ fun Toolkit(state: Workspace = viewModel()) {
                     } else if (tool.id == "screen-recorder") {
                         ScreenRecorder()
                     } else {
-                        EngineWorkspace(tool, open = { if (it in index) open(it) })
+                        EngineWorkspace(tool, initialText = if (quick != null) state.input else "", open = { if (it in index) open(it) })
                     }
                 }
             }
