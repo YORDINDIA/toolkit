@@ -5,11 +5,11 @@ plugins {
 }
 android {
     namespace = "dev.yord.toolkit"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "dev.yord.toolkit"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -34,3 +34,29 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+
+// Vite bundles the same engine modules and specialist editors as the site.
+val repository = rootDir.resolve("../..")
+val toolkitAssets = layout.buildDirectory.dir("generated/toolkit/assets")
+val bundleToolKit by tasks.registering(Exec::class) {
+    workingDir(repository)
+    inputs.files(fileTree(repository.resolve("src")), fileTree(repository.resolve("public")),
+        repository.resolve("tsconfig.app.json"), repository.resolve("package.json"),
+        fileTree(rootDir.resolve("runtime")), repository.resolve("scripts/build-android.mjs"),
+        repository.resolve("vite.config.ts"), repository.resolve("package-lock.json"))
+    outputs.dir(toolkitAssets)
+    commandLine("node", "scripts/build-android.mjs")
+}
+android.sourceSets["main"].assets.srcDir(toolkitAssets)
+tasks.named("preBuild") { dependsOn(bundleToolKit) }
+
+val deviceFixtures = layout.buildDirectory.dir("generated/device-fixtures")
+val generateDeviceFixtures by tasks.registering(Exec::class) {
+    workingDir(repository)
+    inputs.files(fileTree(repository.resolve("src/core")), fileTree(repository.resolve("tests/e2e/fixtures")),
+        fileTree(rootDir.resolve("checks")))
+    outputs.dir(deviceFixtures)
+    commandLine("node", "native/android/checks/device-fixtures.mjs")
+}
+android.sourceSets["androidTest"].assets.srcDir(deviceFixtures)
+tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach { dependsOn(generateDeviceFixtures) }

@@ -109,6 +109,13 @@ export async function generateKeyPair(kind: KeyKind, bits = 2048): Promise<KeyPa
       pair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
     }
   } catch (err) {
+    if (kind === "ed25519" && (err as Error)?.name === "NotSupportedError") {
+      const { keygenAsync } = await import("@noble/ed25519");
+      const { secretKey, publicKey } = await keygenAsync();
+      const publicJwk = { kty: "OKP", crv: "Ed25519", ext: true, x: toBase64Url(publicKey) };
+      return formatPair(kind, { ...publicJwk, key_ops: ["verify"] },
+        { ...publicJwk, key_ops: ["sign"], d: toBase64Url(secretKey) }, bits);
+    }
     const message = (err as Error)?.message ?? "";
     throw new Error(kind === "ed25519"
       ? `Ed25519 is not available in this browser. ${message}`.trim()
@@ -116,6 +123,10 @@ export async function generateKeyPair(kind: KeyKind, bits = 2048): Promise<KeyPa
   }
   const publicJwk = await crypto.subtle.exportKey("jwk", pair.publicKey);
   const privateJwk = await crypto.subtle.exportKey("jwk", pair.privateKey);
+  return formatPair(kind, publicJwk, privateJwk, bits);
+}
+
+async function formatPair(kind: KeyKind, publicJwk: JsonWebKey, privateJwk: JsonWebKey, bits: number): Promise<KeyPairResult> {
   const publicPem = jwkToPem(publicJwk, false);
   const privatePem = jwkToPem(privateJwk, true);
   const sshPublic = toSshPublic(kind, publicJwk);
@@ -149,7 +160,7 @@ function derLength(n: number): Uint8Array {
 
 function der(tag: number, content: Uint8Array): Uint8Array {
   const len = derLength(content.length);
-  const out = new Uint8Array(2 + len.length + content.length);
+  const out = new Uint8Array(1 + len.length + content.length);
   out[0] = tag; out.set(len, 1); out.set(content, 1 + len.length);
   return out;
 }
@@ -165,7 +176,7 @@ function jwkToPem(jwk: JsonWebKey, privateKey: boolean): string {
     : jwk.kty === "OKP"
       ? fromHex("06032B6570")
       : fromHex("06092A864886F70D010101");
-  const algId = der(0x30, concat(oid, der(0x05, new Uint8Array(0))));
+  const algId = der(0x30, jwk.kty === "OKP" ? oid : concat(oid, der(0x05, new Uint8Array(0))));
   if (!privateKey) {
     const bitString = der(0x03, concat(new Uint8Array([0]), jwkToSpkiRaw(jwk)));
     return pem("PUBLIC KEY", der(0x30, concat(algId, bitString)));

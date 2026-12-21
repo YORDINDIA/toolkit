@@ -5,7 +5,14 @@ on:
     paths:
       - "native/**"
       - ".github/workflows/native-verify.yml"
-      - "src/core/**"
+      - "src/**"
+      - "public/**"
+      - "scripts/build-android.mjs"
+      - "package-lock.json"
+      - "package.json"
+      - "tsconfig.app.json"
+      - "tests/e2e/fixtures/**"
+      - "vite.config.ts"
       - "scripts/validate-catalog.mjs"
       - "scripts/generate-native-catalog.mjs"
   push:
@@ -13,7 +20,14 @@ on:
     paths:
       - "native/**"
       - ".github/workflows/native-verify.yml"
-      - "src/core/**"
+      - "src/**"
+      - "public/**"
+      - "scripts/build-android.mjs"
+      - "package-lock.json"
+      - "package.json"
+      - "tsconfig.app.json"
+      - "tests/e2e/fixtures/**"
+      - "vite.config.ts"
       - "scripts/validate-catalog.mjs"
       - "scripts/generate-native-catalog.mjs"
 
@@ -91,7 +105,7 @@ jobs:
     # This image includes the Android SDK and emulator support. ubuntu-latest
     # advanced to 26.04, where sdkmanager was not available on PATH.
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
     defaults:
@@ -99,6 +113,15 @@ jobs:
         working-directory: native/android
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install Android runtime dependencies
+        working-directory: .
+        run: |
+          npm ci
+          node_modules/.bin/tsc -p native/android/runtime
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -112,8 +135,14 @@ jobs:
           test -x "$tools/sdkmanager"
           test -x "$tools/avdmanager"
           printf '%s\n' "$tools" >> "$GITHUB_PATH"
-          "$tools/sdkmanager" "platforms;android-35"
-      - run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest
+          "$tools/sdkmanager" "platforms;android-36"
+      - run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease lintRelease
+
+      - name: Check every bundled tool
+        working-directory: .
+        run: |
+          npx playwright install --with-deps chromium
+          node native/android/checks/runtime.mjs
 
       - name: Install the emulator host runtime
         run: |
@@ -187,6 +216,19 @@ jobs:
               exit 1
             fi
           done
+      - name: Report device test failures
+        if: failure()
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for report in Path("app/build/outputs/androidTest-results").rglob("TEST-*.xml"):
+              for test in ET.parse(report).iter("testcase"):
+                  for failure in list(test):
+                      if failure.tag in ("failure", "error"):
+                          message = (failure.text or failure.get("message", ""))[:3500]
+                          print("::error::" + test.get("name", "") + " " + " ".join(message.split()).replace("%", "%25"))
+          PYTHON
       - name: Upload native Android screenshots
         uses: actions/upload-artifact@v4
         with:

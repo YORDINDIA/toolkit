@@ -36,6 +36,11 @@ async function execute(request: RunRequest): Promise<void> {
     }
     if (cancelled.has(id)) throw new Error("run cancelled");
 
+    // Structured cloning a File discards custom folder paths from Android.
+    request.input.files?.forEach((file, index) => {
+      const path = request.relativePaths?.[index];
+      if (path && !file.webkitRelativePath) Object.defineProperty(file, "webkitRelativePath", { value: path });
+    });
     const controller = new AbortController();
     controllers.set(id, controller);
     const result = await implementation(

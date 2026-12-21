@@ -24,7 +24,7 @@ import {
   type EncodeSupport, type ExportOption, type ExportSource,
 } from "../components/exportOptions";
 
-function defaults(spec: ToolSpec): Record<string, unknown> {
+export function defaults(spec: ToolSpec): Record<string, unknown> {
   return {
     ...Object.fromEntries((spec.options ?? []).map((option) => [
       option.key,
@@ -48,7 +48,7 @@ function acceptValue(accepts: unknown): string | undefined {
   return list.join(",");
 }
 
-export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
+export function ToolWorkspace({ spec, recordFiles = true }: { spec: ToolSpec; recordFiles?: boolean }) {
   const { locale, effectiveTheme, favorites, toggleFavorite, navigate, openTool, handoff, setHandoff, t, prefs, setPrefs, refreshRecentFiles } = useApp();
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
@@ -289,8 +289,8 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   // the generic surface and custom surfaces without persisting file contents.
   const rememberFiles = useCallback((next: File[]) => {
     setFiles(next);
-    if (next.length) void storage.addRecentFile(next.slice(0, 12), spec.id).then(() => refreshRecentFiles());
-  }, [refreshRecentFiles, spec.id]);
+    if (recordFiles && next.length) void storage.addRecentFile(next.slice(0, 12), spec.id).then(() => refreshRecentFiles());
+  }, [recordFiles, refreshRecentFiles, spec.id]);
   const surface = getSurface(spec.impl);
   const managesOptions = surfaceManagesOptions(surface);
   const surfaceProps: FeatureSurfaceProps = { spec, input: { text: text || undefined, files: files.length ? files : undefined, options }, result, status, progress, error, setInput: (patch) => {
@@ -594,7 +594,7 @@ function GenericToolSurface(props: GenericProps) {
           {status === "running" ? (
             <button className="btn btn--quiet" onClick={cancel}><Square size={14} /> {t("action.cancel")}</button>
           ) : (
-            <button className="btn btn--primary" data-qa="tool-run" disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
+            <button className="btn btn--primary" data-qa="tool-run" disabled={!inputReady} aria-disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
           )}
           <span className="micro"><kbd>⌘</kbd><kbd>↵</kbd> {t("tool.runShortcut")}</span>
           {(status === "done" || files.length > 0 || text) && <button className="icon-btn" onClick={() => { setText(""); setFiles([]); }} aria-label={t("tool.resetInput")} title={t("tool.resetInput")}><RotateCcw size={15} /></button>}
@@ -809,7 +809,7 @@ function KeyValueField({ option, value, set, t }: { option: OptionSpec; value: u
 
 /* ------------------------------- preview ---------------------------------- */
 
-function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }) {
+export function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }) {
   const { t } = useApp();
   const kind: PreviewKind = result?.preview?.kind ?? spec.preview ?? "none";
   const urls = useMemo(() => (result?.files ?? []).filter((file) => /^(image|audio|video|application\/pdf)/.test(file.blob.type)).slice(0, 4)

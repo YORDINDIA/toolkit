@@ -7,6 +7,7 @@ export interface RunRequest {
   id: number;
   implId: string;
   input: ToolRunInput;
+  relativePaths?: string[];
   options: Record<string, unknown>;
 }
 

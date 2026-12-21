@@ -177,6 +177,7 @@ export function runInWorker(
       id,
       implId,
       input,
+      relativePaths: input.files?.map(file => file.webkitRelativePath || ""),
       options: mergedOptions(input, options),
     };
     try {
