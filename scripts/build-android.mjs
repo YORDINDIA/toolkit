@@ -13,6 +13,11 @@ const entry = "native/android/runtime/index.html";
 await mkdir(output, { recursive: true });
 await build({
   root, base: "/", publicDir: false,
+  // WebView versions shipped on Android may lack newer PDF.js built-ins.
+  resolve: { alias: [
+    { find: /^pdfjs-dist$/, replacement: "pdfjs-dist/legacy/build/pdf.mjs" },
+    { find: "pdfjs-dist/build/pdf.worker.min.mjs?url", replacement: "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url" },
+  ] },
   build: { outDir: runtime, emptyOutDir: true, target: "chrome107", reportCompressedSize: false,
     rollupOptions: { input: resolve(root, entry) } },
 });
