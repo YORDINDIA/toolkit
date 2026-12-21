@@ -191,7 +191,7 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
                 <Upload size={14} /> {tab === "create" ? t("tool.zip.addFiles") : t("tool.zip.chooseZip")}
               </button>
               {tab === "create" && (
-                <button type="button" className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}>
+                <button type="button" data-folder-picker className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}>
                   <FolderUp size={14} /> {t("tool.zip.addFolder")}
                 </button>
               )}

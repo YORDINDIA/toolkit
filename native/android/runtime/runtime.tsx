@@ -89,12 +89,15 @@ async function inputFile(source: Source, signal: AbortSignal) {
 }
 // WebView file chooser parameters lose the webkitdirectory flag.
 let directoryInput: HTMLInputElement | undefined;
+let directoryButton: HTMLButtonElement | null = null;
 document.addEventListener("click", event => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || input.type !== "file" || !input.hasAttribute("webkitdirectory")) return;
   event.preventDefault();
   if (!directoryInput) {
     directoryInput = input;
+    directoryButton = document.querySelector<HTMLButtonElement>("button[data-folder-picker]");
+    if (directoryButton) directoryButton.disabled = true;
     send("directory");
   }
 }, true);
@@ -110,6 +113,8 @@ async function deliverDirectory(files: Source[]) {
     input.dispatchEvent(new Event("change", { bubbles: true }));
   } finally {
     directoryInput = undefined;
+    if (directoryButton) directoryButton.disabled = false;
+    directoryButton = null;
   }
 }
 function reset() {

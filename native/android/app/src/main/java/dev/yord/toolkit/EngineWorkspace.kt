@@ -100,7 +100,7 @@ internal fun EngineWorkspace(tool: Entry, initialText: String, open: (String) ->
             scope.launch {
                 try {
                     val items = withContext(Dispatchers.IO) { engine.files(selected, true) }
-                    if (selected.isNotEmpty() && items.length() == 0) error = "No files in this folder."
+                    error = if (selected.isNotEmpty() && items.length() == 0) "No files in this folder." else null
                     engine.send("directory", JSONObject().put("files", items))
                 } catch (_: Exception) {
                     engine.send("directory")
@@ -138,7 +138,7 @@ internal fun EngineWorkspace(tool: Entry, initialText: String, open: (String) ->
         when (msg.getString("type")) {
             "connected" -> engine.send("open", JSONObject().put("id", tool.id).put("dark", dark))
             "ready" -> { ready = true; editor = msg.getBoolean("editor"); error = null }
-            "directory" -> if (editor) folder.launch(null)
+            "directory" -> if (editor) { error = null; folder.launch(null) }
             "navigate" -> open(msg.getString("id"))
             "progress" -> progress = msg.optDouble("value", 0.0).toFloat().coerceIn(0f, 1f)
             "result" -> { result = msg; busy = false }

@@ -48,7 +48,7 @@ async function connect() {
         if (reply.type === "error") reject(new Error(reply.message));
         else resolve(reply);
       };
-      if (message.type === "chooseFolder") document.querySelector("input[webkitdirectory]").click();
+      if (message.type === "chooseFolder") document.querySelector("button[data-folder-picker]").click();
       else if (message.type === "connect") window.postMessage("toolkit", location.origin, [port2]);
       else port1.postMessage(JSON.stringify(message));
     });
@@ -86,9 +86,11 @@ try {
       if (ready.editor) await page.locator(".custom-surface").waitFor({ state: "visible", timeout: 4000 });
       if (id === "zip-create") {
         assert.equal((await rpc({type:"chooseFolder"})).type, "directory");
+        assert.ok(await page.locator("button[data-folder-picker]").isDisabled());
         request.files[0].relative = "nested/sample.png";
         await rpc({type:"directory", files:request.files});
         await page.getByText("nested/sample.png", {exact:true}).first().waitFor({timeout:8000});
+        assert.ok(await page.locator("button[data-folder-picker]").isEnabled());
       }
       if (id === "photo-editor") {
         await page.locator('input[type="file"]').first().setInputFiles(join(fixtures, "sample.png"), { timeout: 8000 });
